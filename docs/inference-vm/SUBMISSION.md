@@ -38,7 +38,7 @@ claims equals the invoice date plus the stated terms.
 | One-container deployment (devnet, two Fiber nodes, app) | built and verified end to end in a fresh container |
 | `inference-vm` toolkit package (`npm install`, typings) | **designed only** |
 | Testnet deployment | **not done**; everything is devnet |
-| Demo video | **not recorded** |
+| Demo video | recorded against the hosted page; `app/data/clauseproof-demo.mp4`, 1 min 50 s, title card, settled run and tamper refusal |
 
 This table is the mock disclosure. Do not soften it.
 
@@ -65,8 +65,21 @@ This table is the mock disclosure. Do not soften it.
 - Technical breakdown: `DESIGN.md` plus the deployed code hash, header offsets and error codes, and
   `../research/metered.md` for the competitive comparison.
 - Roadmap and GTM: `DESIGN.md` section 12 and `ECONOMICS.md` section 5.
-- AI allowance claim: itemise API spend.
+- AI allowance claim: itemise API spend (see below).
 - Mock disclosure: the table in section 3.
+
+### Allowance claim
+
+We claim the $20 AI tooling allowance. Spend to date is model calls on Nebius Token Factory
+(`zai-org/GLM-5.3-Flash`) during development: 11 model-backed checks recorded in
+`app/data/sessions`, each a short document plus a structured answer, plus the prompts and
+documentation written with an AI coding agent. The per-check model cost is cents; the allowance
+covers those calls, the recorded demo, and the remaining test runs before submission.
+
+### Team
+
+Name and members are placeholders until supplied: `TEAM_NAME`, `MEMBER_1`, `MEMBER_2`. The build
+and every artifact in this repo were produced by the agent session that wrote them.
 
 ## 6. Judging criteria mapping
 

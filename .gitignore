@@ -15,3 +15,11 @@ data/shot-*.png
 
 # local hosting artefacts: logs, tunnel key, current URL
 run/
+
+# video scratch: keep only the finished cut
+app/data/demo-raw.mp4
+app/data/intro.mp4
+app/data/outro.mp4
+app/data/f[0-9]*.png
+app/data/v[0-9]*.png
+app/data/frame*.png
