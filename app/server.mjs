@@ -24,7 +24,7 @@ const PUBLIC_DIR = path.join(HERE, "public");
 const DATA_DIR = path.join(HERE, "data", "sessions");
 const PORT = Number(process.env.PORT ?? 8801);
 const PRICE_SHANNONS = BigInt(process.env.PRICE_SHANNONS ?? "100000000"); // 1 CKB on devnet
-const PRICE_USD = process.env.PRICE_USD ?? "0.75";
+const PRICE_USD = process.env.PRICE_USD ?? "0.25";
 const INVOICE_EXPIRY_SECONDS = Number(process.env.INVOICE_EXPIRY_SECONDS ?? 900);
 
 fs.mkdirSync(DATA_DIR, { recursive: true });

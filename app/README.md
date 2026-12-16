@@ -61,7 +61,7 @@ reloaded on boot; delete that directory for a clean slate.
 |---|---|---|
 | `PORT` | `8801` | HTTP port |
 | `PRICE_SHANNONS` | `100000000` | 1 CKB test payment per answer |
-| `PRICE_USD` | `0.75` | list price shown in the UI |
+| `PRICE_USD` | `0.25` | test list price shown in the UI, anchored to per-unit vendor pricing, not to labour |
 | `CKB_RPC_URL` | `http://127.0.0.1:8114` | devnet RPC |
 | `FIBER_PAYER_RPC` | `http://127.0.0.1:21714` | node that pays |
 | `FIBER_PAYEE_RPC` | `http://127.0.0.1:21715` | node that issues the hold invoice |

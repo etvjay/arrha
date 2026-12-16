@@ -25,15 +25,17 @@ clause check. At $25/hour that is $4-8 of labour. An answer priced at **$0.50-$2
 verifiable receipt is an easy comparison, and it is the range where per-answer Fiber payments make
 sense.
 
-Suggested list price for the reference product: **$0.75 per verified answer**, with a free first
-answer and a $29/month plan for 100 answers. That keeps the buyer in "expense it" territory and
-avoids procurement.
+Suggested list price for the reference product: **$0.25 per verified check** (one invoice plus one
+terms clause), with a 100-check pilot at $25. That is anchored to per-unit vendor pricing, not to
+labour: Veryfi lists $0.16 per invoice for extraction alone. A blockchain receipt premium is not
+proven; a conjoint study of 234 procurement managers found no significant willingness to pay for
+blockchain over self-disclosure, so the check must stand on price and speed.
 
 ## 3. Revenue models for the toolkit
 
 | Model | Mechanics | Revenue at modest volume | Verdict |
 |---|---|---|---|
-| Settlement fee | 1-2% of each paid answer routed through the SDK | 10k answers × $0.75 × 2% = **$150/mo** | Thin alone; useful as a long-term take rate |
+| Settlement fee | 1-2% of each paid answer routed through the SDK | 10k checks × $0.25 × 2% = **$50/mo** | Thin alone; useful as a long-term take rate |
 | Provider SaaS | $99-$499/mo per provider for anchoring, dashboards, key custody, SLA | 10 providers × $199 = **$1,990/mo** | Best early revenue; predictable |
 | Platform licence | white-label the product to a factoring/accounting platform | $5k-$25k ACV | Strongest, needs a sales motion |
 | Verification API | per-call verification for third parties | near zero; verification is local | Skip |

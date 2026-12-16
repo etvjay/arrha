@@ -1,0 +1,693 @@
+{
+  "run_id": "trun_97c2e9de8acc4f3cae69f382c5aa0033",
+  "interaction_id": "trun_97c2e9de8acc4f3cae69f382c5aa0033",
+  "result_url": "https://platform.parallel.ai/play/deep-research/trun_97c2e9de8acc4f3cae69f382c5aa0033",
+  "status": "completed",
+  "output": {
+    "basis": [
+      {
+        "field": "answer",
+        "reasoning": "Analysis: I evaluated whether the provided field answer fully addresses the user query and whether the excerpts back it up. The field answer delivers a comprehensive, multi-item analysis aligned with the long, multi-part deliverable in the query (cost data, regulatory requirements, historical attempts, live product status, Fiber capabilities, and a verdict with a narrow follow-on pilot). It also explicitly states what is mocked, what remains unproven, and what the devnet/demo boundaries are. The excerpts cover relevant data: World Bank RPW and WB6 B2B costs, ICC discrepancy rates, MAS/PS Act licensing, historical trade platforms (Contour, Marco Polo, we.trade, Bolero, Komgo, Traydstream), Traydstream automation, Fiber network capabilities, and Thai/ Singapore regulatory context. Therefore, the field answer appears complete with respect to the field description and the query, and the excerpts support the assertions made. Minor caveat: some numeric specifics in the field answer are sourced to general references (e.g., [56]), but the excerpts do provide the core supporting material for the claims. Overall: completeness = true, supported = true.",
+        "citations": [
+          {
+            "url": "https://fastpayments.worldbank.org/sites/default/files/2026-02/WB6%20Report%20on%20B2B%20Costs_February%202026.pdf",
+            "excerpts": [
+              "As part of the Western Balkans Payment Modernization Project\u2014implemented by the World Bank and funded by the European Commission (EC) \u00b9 \u2014the World Bank developed a methodology in 2022 to monitor and benchmark the costs of cross-border payments in euro (\u20ac) for micro, small, and medium-sized enterprises (MSMEs) in the Western Balkans.",
+              "This report presents the third edition of the monitoring and benchmarking exercise on cross-border business-to-business (B2B) payment costs \u2074 in the Western Balkans Six (Albania, Bosnia and Herzegovina, Kosovo, Montenegro, North Macedonia and Serbia).",
+              "3 rd Edition - February 2026 **Measuring the cost of cross-border business-to-business payments in the Western Balkans** As part of the Western Balkans Payment Modernization Project\u2014implemented by the World Bank and funded by the European Commission (EC) \u00b9 \u2014the World Bank developed a methodology in 2022 to monitor and benchmark the costs of cross-border payments in euro (\u20ac) for micro, small, and medium-sized enterprises (MSMEs) in the Western Balkans. \u00b2 This methodology was also adopted by the FSB in the 2023 Annual Progress Report on Meeting the Targets for cross-border payments. \u00b3 This report presents the third edition of the monitoring and benchmarking exercise on cross-border business-to-business (B2B) payment costs \u2074 in the Western Balkans Six (Albania, Bosnia and Herzegovina, Kosovo, Montenegro, North Macedonia and Serbia). It builds on the findings of the firs \u2075 and second editions \u2076 published in 2024 and 2025, extending the analysis to capture recent developments and observed trends in the region\u2019s payment landscape.",
+              "As part of the Western Balkans Payment Modernization Project\u2014implemented by the World Bank and funded by the European Commission (EC) \u00b9 \u2014the World Bank developed a methodology in 2022 to monitor and benchmark the costs of cross-border payments in euro (\u20ac) for micro, small, and medium-sized enterprises (MSMEs) in the Western Balkans. \u00b2 This methodology was also adopted by the FSB in the 2023 Annual Progress Report on Meeting the Targets for cross-border payments. \u00b3 This report presents the third edition of the monitoring and benchmarking exercise on cross-border business-to-business (B2B) payment costs \u2074 in the Western Balkans Six (Albania, Bosnia and Herzegovina, Kosovo, Montenegro, North Macedonia and Serbia).",
+              "4 Business-to-business (B2B) transfer costs refer to the fees associated with transferring money or making payments (from herein referred to as transfers) between MSMEs (from herein referred to as businesses). The cost of cross-border B2B transfers typically includes transaction fees, foreign exchange margins, and any additional charges imposed by the banks or financial institutions involved in the transfer. Under this study, costs capture only transaction fees for euro-to-euro cross-border bank transfers between businesses and include credit transfer as the underlying payment instrument/method.",
+              "The cost of cross-border B2B transfers typically includes transaction fees, foreign exchange margins, and any additional charges imposed by the banks or financial institutions involved in the transfer.",
+              "5 The data covers (i) transfers among all intra-Western Balkans corridors (Albania, Bosnia and Herzegovina, Kosovo, Montenegro, North Macedonia, Serbia), (ii) transfers from the Western Balkans to the four EU countries (Austria, Croatia, France, Germany, Greece, Italy); (iii) transfers from the four EU countries to the Western Balkans; (iv) transfers among the four EU countries.",
+              "A total of 69 banks were surveyed (refer to Annex 1), with at least five banks per country, constituting at least 75 percent market share in each destination country.",
+              "Across key corridors, average costs declined remarkably between 2024 and 2025. \u2022 For \u20ac5,000 transfers from the Western Balkans to the European Union, the average cost declined from 0.58 percent to 0.27 percent. \u2022 For \u20ac5,000 transfers from the EU to the Western Balkans, the average declined from 0.67 percent to 0.43 percent.",
+              "For \u20ac5,000 transfers, the average transaction cost in SEPA-operational corridors declined from around 0.76 percent in 2024 to 0.08 percent in 2025, representing a reduction of roughly 90 percent. For \u20ac20,000 transfers, the average transaction cost fell from 0.47 percent in 2024 to 0.02 percent in 2025 once the sending economy became SEPA-operational.",
+              "For \u20ac5,000 transfers, costs in the EU to Albania, EU to Montenegro and EU to North Macedonia corridors were consistently low, typically at or below 0.05 percent, regardless of the EU sending country. By contrast, costs in the EU to Bosnia and Herzegovina, EU to Kosovo, and EU to Serbia corridors remained among the highest, frequently ranging between 0.77 and 0.96 percent.",
+              "For \u20ac5,000 transfers, average costs in the Albania\u2013EU and Montene- gro\u2013EU corridors were consistently the lowest, generally around 0.04 to 0.05 percent across all EU destinations The cost for transfers from North Macedonia to the EU also reduced significantly down to 0.15 percent. In contrast, costs in the Serbia\u2013EU and Bosnia and Herzegovina\u2013EU corridors remained significantly higher, typically ranging between 0.36 and 0.59 percent, with limited variation by EU destination.",
+              "For \u20ac5,000 transfers, corridors where both the sending and receiving economies were SEPA operational, consistently recorded very low costs, often below 0.05 percent where caps were introduced. By contrast, when at least one economy was non SEPA, average costs rose sharply. Corridors such as Bosnia and Herzegovina\u2013Serbia, Serbia\u2013Bosnia and Herzegovina, and Kosovo\u2013Serbia typically ranged between 0.36 and 0.81 percent, with the highest levels observed in those involving Bosnia and Herzegovina and Serbia."
+            ],
+            "title": "WB6 REPORT ON B2B - 2nd Edition - 2026"
+          },
+          {
+            "url": "https://www.mas.gov.sg/regulation/payments/licensing-for-payment-service-providers/types-of-payment-services",
+            "excerpts": [
+              "|Cross-border money transfer service |Providing inbound or outbound remittance service in Singapore, as well as facilitating remittance between entities in different countries even if monies are not accepted or received in Singapore. |",
+              "Payment service providers must hold a licence to provide these payment services in Singapore, unless exempted:"
+            ],
+            "title": "Types of Payment Services"
+          },
+          {
+            "url": "https://docs.fiber.so/faq",
+            "excerpts": [
+              "USDT on Base isn't supported.",
+              "Other listed assets, such as ETH or CADC, are under **Receive > More assets**.",
+              "USDC on Polygon, Monad, Arc, HyperEVM, and Stellar takes seconds.",
+              "Standard USDC from Ethereum, Arbitrum, or Unichain takes 15\u201319 minutes, or seconds with Fast deposit."
+            ],
+            "title": "FAQ"
+          },
+          {
+            "url": "https://www.mas.gov.sg/contact-us/faqs/payments-faqs/payments-service-licensing-faqs",
+            "excerpts": [
+              "Refer to Part 1 of the First Schedule to the [PS Act](https://www.mas.gov.sg/regulation/acts/payment-services-act) for services that are payment services and Part 2 of the First Schedule to the PS Act for services that are not payment services.",
+              "MAS regulates 7 types of payment services under the PS Act.",
+              "[Payment service providers](https://www.mas.gov.sg/regulation/payments) **must** hold a licence to provide these payment services in Singapore:",
+              "Cross-border money transfer service.",
+              "What are the payment services regulated under the Payment Services Act (PS Act) that require a licence?"
+            ],
+            "title": "Payments Service Licensing FAQs"
+          },
+          {
+            "url": "https://traydstream.com/for-exporters",
+            "excerpts": [
+              "Our AI-powered platform digitizes trade finance documents, extracts structured and unstructured data, and validates it against 250,000+ trade and compliance rules.",
+              "Multiple File Formats",
+              "SWIFT Messages",
+              "Backend Integrations",
+              "Automated Global Trade Rules (UCP, ISBP)",
+              "Letter of Credit (LC) Conditions",
+              "Sanctions Screening",
+              "Dual-Use Goods (DUGs) Checks",
+              "Vessel Tracking",
+              "As a Microsoft-approved partner, we provide an award-winning cloud platform powered by artificial intelligence and deep learning.",
+              "Check",
+              "Our team brings together experts from trade documentation, export finance, banking, and technology to deliver practical, reliable support."
+            ],
+            "title": "Trade Finance Solutions for Exporters | Traydstream"
+          },
+          {
+            "url": "https://www.mas.gov.sg/contact-us/faqs/payments-faqs/payment-systems-faqs",
+            "excerpts": [
+              "MAS may designate a [payment system](https://www.mas.gov.sg/regulation/payments/payment-systems) under the [PS Act](https://www.mas.gov.sg/regulation/acts/payment-services-act) if any of the following applies:",
+              "Where a disruption in the operations of the payment system could trigger, cause or transmit further disruption to participants or systemic disruption to the financial system of",
+              "The criteria used to determine when to designate a payment system may include any of the following:",
+              "Number and value of transactions processed.",
+              "Number and type of participants.",
+              "The type of markets served.",
+              "The market share.",
+              "The interconnectedness with other payment systems and financial institutions.",
+              "Available alternatives to using the payment system at short notice.",
+              "Yes, an entity may concurrently hold a payment service licence and operate a payment system that is designated under the PS Act."
+            ],
+            "title": "Payment Systems"
+          },
+          {
+            "url": "https://www.bolero.net/resources/news/bolero-international-partners-with-traydstream-to-automate-scrutiny-and-compliance-checking-of-trade-documents",
+            "excerpts": [
+              "Bolero International partners with Traydstream to automate scrutiny and compliance checking of trade documents",
+              "**London, 17th September 2019:** Bolero International is partnering with Traydstream, the leader in Trade document scrutiny using artificial intelligence (AI), to provide a powerful automatic document checking service for both its corporate and bank customers saving them time and resources as well as mitigate trade finance risks.",
+              "data analytics and integrated AI tools to validate transaction documentation against the underlying trade transaction as well as a vast, evolving library of ICC trade rules."
+            ],
+            "title": "\n    Bolero International partners with Traydstream to automate scrutiny and compliance checking of trade documents | Bolero\n"
+          },
+          {
+            "url": "https://docs.fiber.world/docs",
+            "excerpts": [
+              "[Fiber network](https://www.fiber.world/) is a peer-to-peer payment/swap network (like [Lightning",
+              "[Fiber Network Node (FNN)](https://github.com/nervosnetwork/fiber) is a reference node implementation of Fiber Network Protocol (FNP).",
+              "**Multiple assets support** , e.g. stable coins, RGB++ assets issued on Bitcoin ledger, and UDT assets issued on CKB ledger;",
+              "Updated 2025-02-10",
+              "stable",
+              "**Instant swap between any asset pairs** , as long as there's available channel paths;",
+              "**Cross-network asset payment/swap** , e.g. from Lightning network to Fiber network, and vice versa;"
+            ],
+            "title": "What is Fiber Network?"
+          },
+          {
+            "url": "https://library.iccwbo.org/content/tfb/BRIEFINGS/20220627_TA_Briefing_No3_reducing_discrepancy_rates.pdf",
+            "excerpts": [
+              "**ISSUE** It is estimated that the global percentage of documents refused on first presentation under documentary credits ranges between 65-80%.",
+              "27 June 2022"
+            ],
+            "title": "International Chamber of Commerce Banking Commission Technical Advisors Briefing n\u00b03"
+          },
+          {
+            "url": "https://sso.agc.gov.sg/Act/PSA2019?PrintType=html&ProvIds=Sc1-&ViewType=Print",
+            "excerpts": [
+              "Except where Part 2 of this Schedule provides otherwise, each of the following services is a payment service for the purposes of this Act:",
+              "|( _a_ ) |an account issuance service; |",
+              "|( _b_ ) |a domestic money transfer service; |",
+              "|( _c_ ) |a cross\u2011border money transfer service; |",
+              "|( _d_ ) |a merchant acquisition service; |",
+              "|( _e_ ) |an e-money issuance service; |",
+              "|( _f_ ) |a digital payment token service; |",
+              "|( _g_ ) |a money\u2011changing service. |",
+              "\u201ccross\u2011border money transfer service\u201d means any of the following services:",
+              "|( _a_ ) |any service of accepting money in Singapore, whether as principal or agent, for the purpose of transmitting, or"
+            ],
+            "title": "Payment Services Act 2019 - Singapore Statutes Online"
+          },
+          {
+            "url": "https://docs.fiber.so/chains",
+            "excerpts": [
+              "|Ethereum |Yes |Yes |USDC 15\u201319 min \u00b7 USDT 20\u201330 min |",
+              "|Ethereum, Arbitrum, Polygon, Monad, HyperEVM |Yes |Yes |",
+              "|Base, Unichain, Arc, Solana |Yes |No |",
+              "|BNB Smart Chain (BEP-20), Plasma |No |Yes |",
+              "**More assets** in Receive accepts other listed assets, such as ETH, BNB, CADC, and tokenized stocks, on the networks it shows.",
+              "In **Receive** , pick the stablecoin, then the network.",
+              "Both must match what you send.",
+              "Times are estimates. Congestion and exchange withdrawal queues add to them.",
+              "Most routes are free.",
+              "Supported Assets & Networks",
+              "Which stablecoins work on which networks, and where your private balance lives.",
+              "On this page",
+              "Deposits",
+              "If the app and this page disagree, trust the app.",
+              "|Network |USDC |USDT |Typical time (Standard) |",
+              "Sending to outside wallets",
+              "|Network |USDC |USDT |"
+            ],
+            "title": "Supported Assets & Networks \u00b7 Fiber Docs"
+          },
+          {
+            "url": "https://remittanceprices.worldbank.org/sites/default/files/2026-04/RPW_main_report_and_annex_Q325.pdf",
+            "excerpts": [
+              "This Report reflects the latest trends observed",
+              "in the data published in September 2025.",
+              "The cost of remitting from G20 countries experienced a decrease to 6.39 percent in Q3 2025, as shown in Figure 6 (also see Table 3 in the Annex).",
+              "Costs for sending remittances to India Indonesia, T\u00fcrkiye, and Mexico were recorded below 6 percent.",
+              "In Q3 2025, the Global Average cost for sending remittances was 6.36 percent, a decrease from 6.49 in 1 The G8 (L\u2019Aquila, 2010) and the G20 (Cannes, 2011 and Brisbane, 2014) committed to reduce the Global Average Total Cost to 5 percent. The G20 aligned with the UN\u2019s 2030 Agenda to include cost reduction targets set under SDG 10.c. In addition, through the G20 Roadmap for Enhancing Cross-Border Payments, the G20 reaffirmed SDG 10.c for remittance costs. World Bank\u2019s _Remittance Prices Worldwide_ database will be used to monitor several targets on remittances in the Roadmap, including those on cost, speed and transparency. See FSB (2021), _Targets for addressing the four challenges of cross-border payments_ (https://www.fsb.org/wp-content/uploads/P131021-2.pdf) and FSB (2022), _Developing the Implementation Approach for the Cross-Border Payments Targets_ (https://www.fsb.org/wp-content/uploads/P171122.pdf). Until now, RPW has been reporting on the G8/G20 remittance target of 5%. In line with the G20 affirmation of the SDG 10.c remittance price targets, starting with Q1 2023 edition of the RPW Quarterly Reports, the reporting is being adjusted to keep only SDG 10.c. There has been no change in the methodology. Remittance Prices Worldwide - Issue 54, September 2025 **7** Official Use Only Q1 2025. The Global Average has remained below 7.00 percent since Q1 2019 (see Figure 1 below and Table 1 in the Annex). Overall, this represents a decline of 3.31 percentage points since Q1 2009, when the figure was recorded at 9.67 percent. In Q3 2025, the global average for digital remittances was recorded at 4.59 percent, while the global average for non-digital remittances was 7.30 percent. Digital",
+              "services account for 35% of all services RPW collected in Q3 2025. \u00b2 **Figure 1 Trends in the global cost of sending $200 in remittances** **3**",
+              "3 Figures for the global average were adjusted in Q1 2014 following a clean-up of the entire database. Some values slightly vary from figures published prior to Q1 2014.",
+              "**Overview** Remittance Prices Worldwide (RPW) monitors remittance prices across all geographic regions of the world. Launched in September 2008, RPW monitors the cost incurred by remitters when sending money along major remittance corridors. RPW is used as a reference for measuring progress towards global cost reduction objectives, including the G20 commitment to reduce the global average to 5 percent, which is being pursued in partnership with governments, service providers, and other stakeholders. Since Q2 2016, RPW covers 48 remittance sending countries and 105 receiving countries, for a total of 367 country corridors worldwide. RPW tracks the cost of sending remittances for four main RSP types: Banks, MTOs, Mobile Operators, and Post Offices. MTOs include both traditional providers and innovative/fintech players. On average, 21.7 services per corridor are tracked. This Report uses data from RPW\u2019s most recent release to analyze the global, regional, and country specific trends in the average cost of migrant remittances. FXC Intelligence provides the underlying data used in the RPW. **Overview** Remittance Prices Worldwide (RPW) monitors remittance prices across all geographic regions of the world. Launched in September 2008, RPW monitors the cost incurred by remitters when sending money along major remittance corridors. RPW is used as a reference for measuring progress towards global cost reduction objectives, including the G20 commitment to reduce the global average to 5 percent, which is being pursued in partnership with governments, service providers, and other stakeholders. Since Q2 2016, RPW covers 48 remittance sending countries and 105 receiving countries, for a total of 367 country corridors worldwide. RPW tracks the cost of sending remittances for four main RSP types: Banks, MTOs, Mobile Operators, and Post Offices. MTOs include both traditional providers and innovative/fintech players. On average, 21.7 services per corridor are tracked. This Report uses data from RPW\u2019s most recent release to analyze the global, regional, and country Remittance Prices Worldwide - Issue 54, September 2025 **4** Official Use Only APIs were not employed. Due to this deviation in data collection methodology, these services were not included in the main analysis in Q3 2025; instead, the data are presented in Annex V."
+            ],
+            "title": "Print"
+          },
+          {
+            "url": "https://library.iccwbo.org/content/tfb/briefings/20220627_ta_briefing_no3_reducing_discrepancy_rates.pdf",
+            "excerpts": [
+              "**ISSUE** It is estimated that the global percentage of documents refused on first presentation under documentary credits ranges between 65-80%.",
+              "**ICC Banking Commission**",
+              "**Technical Advisory Briefing No.",
+              "3**",
+              "**Subject: Reducing discrepancy rates under Documentary Credits**",
+              "27 June 2022"
+            ],
+            "title": "International Chamber of Commerce Banking Commission Technical Advisors Briefing n\u00b03"
+          },
+          {
+            "url": "https://www.fiber.world/docs",
+            "excerpts": [
+              "Fiber Network is a peer-to-peer payment and swap network built on Nervos CKB.",
+              "Unlike single-asset payment networks, Fiber is designed to support multi-asset payments, stablecoin transfers, asset swaps, and Bitcoin-aligned financial applications.",
+              "**Multi-asset payments and swaps** : Fiber supports multiple asset types, including stablecoins, RGB++ assets issued on the Bitcoin ledger, and UDT assets issued on the CKB ledger. Users can transfer supported assets through payment channels and perform swaps when a channel path with sufficient liquidity is available.",
+              "> **Stablecoin testing:** Stablecoin experiments are currently recommended on Testnet only.",
+              "**Cross-network interoperability** : Fiber is designed to support payments and swaps across compatible payment channel networks, including flows between the Lightning Network and Fiber Network."
+            ],
+            "title": "What is Fiber Network? | Fiber Network"
+          },
+          {
+            "url": "https://sso.agc.gov.sg/Act/PSA2019?PrintType=html&ProvIds=pr5-,pr6-&ViewType=Print",
+            "excerpts": [
+              "**5\\.** \u2014(1) A person must not carry on a business of providing any type of payment service in Singapore, unless the person \u2014 |( _a_ ) |has in force a licence that entitles the person to carry on a business of providing that type of payment service; or |",
+              "|(iii) |a cross\u2011border money transfer service; |",
+              "providing one of the following payment services:",
+              "|(i) |an account issuance service; |",
+              "|(ii) |a domestic money transfer service; |"
+            ],
+            "title": "Payment Services Act 2019 - Singapore Statutes Online"
+          },
+          {
+            "url": "https://traydstream.com/news/traydstreams-ai-driven-trade-solution",
+            "excerpts": [
+              "1. Automated document checking: Automated software can be used to check documents for compliance with LC conditions, reducing the need for manual verification and speeding up the process. However, our platform still requires the confirmation and oversight of humans as additional verification \u2013 further",
+              "LC processing can be complex due to the various parties involved and the many conditions that must be met in order for the seller to receive payment.",
+              "The seller must provide documents to the bank that prove they have fulfilled the conditions of the LC, such as extensive documentation requirements, including bills of lading, invoices, proof of shipment or delivery, and other trade documents.",
+              "These documents must be reviewed and verified to ensure compliance with the terms of the LC, which can be time-consuming and complex."
+            ],
+            "title": "UCP 600 and ISBP trade rules | Traydstream"
+          },
+          {
+            "url": "https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2561/EngPDF/25610082.pdf",
+            "excerpts": [
+              "Payment System Act B.E. 2560 (2017), the Bank of Thailand hereby issues the General Regulations on Supervision of Undertaking Designated Payment Service Business, as prescribed in this notification.",
+              "**4\\.2.5** **Providing the payment services to payment service providers from abroad**",
+              "If business providers of designated payment services intend to provide the",
+              "payment services or any operations relating to payment services to support payment service providers from other countries, who wish to provide cross-border payment services in Thailand, such business providers shall comply with the following regulations:",
+              "(1) The provision of payment services to service providers from abroad",
+              "must not be any arrangements to avoid comply with the regulations under payment systems law.",
+              "(2) Such arrangements to provide designated payment services to the"
+            ],
+            "title": "1 Unofficial Translation This translation is for convenience of those unfamiliar with Thai language. Please refer to the Thai official"
+          },
+          {
+            "url": "https://traydstream.com/fbnuk-document-checking",
+            "excerpts": [
+              "Traydstream is pleased to announce that FBNUK has agreed a multi-year full production mandate of its platform for use by their document checking teams.",
+              "FBNUK fully implements Traydstream\u2019s cloud based automated document checking with key partner integrations",
+              "Overall, end to end processing time for Letter of Credit as well as document scrutiny and compliance reviews has been reduced by almost half."
+            ],
+            "title": "FBNUK Enhances Efficiency with Traydstream"
+          },
+          {
+            "url": "https://traydstream.com/wp-content/uploads/2021/06/2021_icc_automation_issuebrief.pdf",
+            "excerpts": [
+              "Entire document examination",
+              "process is executed manually using",
+              "paper documents.",
+              "> None",
+              "> Challenge to find skilled specialists to handle manual document",
+              "examination in mid-/long-term.",
+              "document examination process are",
+              "manually executed.",
+              "> Complex rules",
+              "> Analytics",
+              "> Machine",
+              "Learning",
+              "> Natural",
+              "Processing",
+              "(NLP)",
+              "presentedNonliteral comparison (examples):",
+              "executed STP without human",
+              "intervention.",
+              "June 2021 | ICC ISSUES BRIEF | Automation of Document Examination under Documentary Credits | 4"
+            ],
+            "title": "2021 Icc Automation Issuebrief"
+          },
+          {
+            "url": "https://traydstream.com/news/from-document-checking-to-business-growth-the-real-impact-of-traydcheck-for-banks",
+            "excerpts": [
+              "Instead of highly skilled trade professionals spending significant amounts of time manually comparing documents, technology can perform the repeatable checks and present exceptions for human review.",
+              "Automating repeatable checks gives banks another layer of control while also creating a more structured record of how transactions have been reviewed.",
+              "It is often the difference between getting goods released, receiving payment, securing financing or resolving an exception."
+            ],
+            "title": "From Document Checking to Business Growth: The Real Impact of TraydCheck for Banks"
+          },
+          {
+            "url": "https://uob.com.sg/business/help-support/rates-fees/trade-finance-services.page",
+            "excerpts": [
+              "Import Letters of Credit (LC)",
+              "|**Discrepancy Fee** |S$100 flat |",
+              "|**Import Letters of Credit (LC)** |**Fees** |",
+              "|**Issuance of LCs** |1/8% per month, min 1/4% or S$75 whichever is higher |",
+              "|**LC Amendments** |**Increase of LC value:** 1/8% per month, min 1/4% or S$75 whichever is higher **Extension of LC Expiry Date:** 1/8% per month of outstanding balance, min.",
+              "|**Inward Documentary Bills** |**Fees** |",
+              "|**Usance LC Acceptance** |1/8% per month from LC expiry date to due date, min. S$75 |",
+              "|**LC Overdrawn** |1/8% per month, min 1/4% or S$75 whichever is higher |",
+              "Shipping Guarantees",
+              "|**Shipping Guarantees** |**Fees** |",
+              "|**Advising LC Amendment** |**UOB Customers:** S$30 flat **Non-UOB Customers:** S$50 flat |",
+              "|**Confirmation of Letters of Credit (LC)** |Subject to bank arrangement |",
+              "Negotiation under Letters of Credit",
+              "|**Negotiation under Letters of Credit** |**Fees** |"
+            ],
+            "title": "Trade Finance Services Fees | UOB  Business"
+          },
+          {
+            "url": "https://www.business.hsbc.com.sg/-/media/media/singapore/pdfs/campaigns/hsbc-corporate-tariff-19-oct-2026.pdf",
+            "excerpts": [
+              "**Import Documentary Collections**",
+              "Discrepancy fee \u00b3",
+              "**Import Documentary Collections** Discrepancy fee \u00b3",
+              "**Import Documentary Credits** **(\u201cDC\u201d)** **or** **Letters of Credit** **2** **Import DC bills**",
+              "**Export Documentary Trade** **Export Documentary Credits** **(\u201cDC\u201d)** **or Letters of Credit** **Export DC bills**",
+              "Commercial Bank Tariffs 2026 (effective 19 October 2026)"
+            ],
+            "title": "Commercial Bank Tariffs 202 6"
+          },
+          {
+            "url": "https://www.bot.or.th/content/dam/bot/documents/th/our-services/public-handbook/fx/exchange-control-reg/outsourceandsubcontractforsfi.pdf",
+            "excerpts": [
+              "**\u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e1b\u0e23\u0e30\u0e0a\u0e32\u0e0a\u0e19 : \u0e01\u0e32\u0e23\u0e02\u0e2d\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15\u0e43\u0e0a\u0e49\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23\u0e08\u0e32\u0e01\u0e1a\u0e38\u0e04\u0e04\u0e25\u0e20\u0e32\u0e22\u0e19\u0e2d\u0e01 (** **outsourcing)** **\u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e23\u0e31\u0e1a\u0e08\u0e49\u0e32\u0e07\u0e0a\u0e48\u0e27\u0e07\u0e07\u0e32\u0e19\u0e15\u0e48\u0e2d (** **subcontract)** **\u0e43\u0e19\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e1b\u0e31\u0e08\u0e08\u0e31\u0e22\u0e0a\u0e33\u0e23\u0e30\u0e40\u0e07\u0e34\u0e19\u0e15\u0e48\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e02\u0e2d\u0e07\u0e19\u0e34\u0e15\u0e34\u0e1a\u0e38\u0e04\u0e04\u0e25\u0e23\u0e31\u0e1a\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19 \u0e2a\u0e16\u0e32\u0e1a\u0e31\u0e19\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e01\u0e34\u0e08** **\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e07\u0e32\u0e19\u0e17\u0e35\u0e48\u0e43\u0e2b\u0e49\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23** **:** \u0e1d\u0e48\u0e32\u0e22\u0e19\u0e42\u0e22\u0e1a\u0e32\u0e22\u0e41\u0e25\u0e30\u0e01 \u0e32\u0e01\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e41\u0e25\u0e01\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e40\u0e07\u0e34\u0e19 \u0e18\u0e19\u0e32\u0e04\u0e32\u0e23\u0e41\u0e2b\u0e48\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e44\u0e17\u0e22",
+              "\u0e01\u0e32\u0e23\u0e41\u0e25\u0e01\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e40\u0e07\u0e34\u0e19 (\u0e09\u0e1a\u0e31\u0e1a\u0e17\u0e35\u0e48 33) \u0e25\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 7 \u0e1e\u0e24\u0e29\u0e20\u0e32\u0e04\u0e21 \u0e1e.\u0e28. 2567 \u0e01 \u0e32\u0e2b\u0e19\u0e14\u0e2b\u0e25\u0e31\u0e01\u0e40\u0e01\u0e13\u0e11\u0e4c\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23\u0e08\u0e32\u0e01 \u0e1a\u0e38\u0e04\u0e04\u0e25\u0e20\u0e32\u0e22\u0e19\u0e2d\u0e01 (outsourcing) \u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e23\u0e31\u0e1a\u0e08\u0e49\u0e32\u0e07\u0e0a\u0e48\u0e27\u0e07\u0e07\u0e32\u0e19\u0e15\u0e48\u0e2d (subcontract) \u0e43\u0e19\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a \u0e1b\u0e31\u0e08\u0e08\u0e31\u0e22\u0e0a \u0e32\u0e23\u0e30\u0e40\u0e07\u0e34\u0e19\u0e15\u0e48\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28 \u0e2a \u0e32\u0e2b\u0e23\u0e31\u0e1a\u0e19\u0e34\u0e15\u0e34\u0e1a\u0e38\u0e04\u0e04\u0e25\u0e23\u0e31\u0e1a\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19\u0e2a\u0e16\u0e32\u0e1a\u0e31\u0e19\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e01\u0e34\u0e08 (\u0e19\u0e34\u0e15\u0e34\u0e1a\u0e38\u0e04\u0e04\u0e25\u0e23\u0e31\u0e1a\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15\u0e2f) \u0e42\u0e14\u0e22\u0e21\u0e35\u0e02\u0e2d\u0e1a\u0e40\u0e02\u0e15\u0e41\u0e25\u0e30\u0e40\u0e07\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e02\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23 \u0e14\u0e31\u0e07\u0e19\u0e35\u0e49 1.1 \u0e43\u0e19\u0e01\u0e23\u0e13\u0e35\u0e17\u0e35\u0e48\u0e19\u0e34\u0e15\u0e34\u0e1a\u0e38\u0e04\u0e04\u0e25\u0e23\u0e31\u0e1a\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15\u0e2f \u0e1b\u0e23\u0e30\u0e2a\u0e07\u0e04\u0e4c\u0e08\u0e30\u0e43\u0e0a\u0e49\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23 (outsourcing) \u0e41\u0e25\u0e30 subcontract",
+              "\u0e32\u0e18\u0e38\u0e23\u0e01\u0e23\u0e23\u0e21\u0e40\u0e07\u0e34\u0e19\u0e15\u0e23\u0e32\u0e15\u0e48\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28 \u0e01\u0e32\u0e23\u0e42\u0e2d\u0e19\u0e40\u0e07\u0e34\u0e19\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28 \u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e04\u0e27\u0e32\u0e21\u0e40\u0e2a\u0e35\u0e48\u0e22\u0e07\u0e2d\u0e31\u0e15\u0e23\u0e32 \u0e41\u0e25\u0e01\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e17\u0e35\u0e48\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e02\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e1a\u0e40\u0e07\u0e34\u0e19\u0e1a\u0e32\u0e17 \u0e19\u0e34\u0e15\u0e34\u0e1a\u0e38\u0e04\u0e04\u0e25\u0e23\u0e31\u0e1a\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15\u0e2f \u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e27\u0e48\u0e32\u0e08\u0e49\u0e32\u0e07 \u0e21\u0e2d\u0e1a\u0e2b\u0e21\u0e32\u0e22 \u0e2b\u0e23\u0e37\u0e2d\u0e41\u0e15\u0e48\u0e07\u0e15\u0e31\u0e49\u0e07 outsourcing \u0e2b\u0e23\u0e37\u0e2d subcontract"
+            ],
+            "title": "\u0e41\u0e1a\u0e1a\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01"
+          },
+          {
+            "url": "https://www.cimb.com.sg/content/dam/cimbsg/business/documents/help-support/others/standard-trade-finance-tariffs-guide.pdf",
+            "excerpts": [
+              "Import Bills for Documentary Credit (Overseas/Local)",
+              "Payment fees",
+              "Note: To be borne by beneficiary unless otherwise stated by applicant.",
+              "S$150",
+              "Commission in lieu 0.125% or minimum S$75, whichever is higher",
+              "Acceptance commission for usance documentary credit only (from expiry date of the letter of credit until maturity date) 0.125% per month (or part thereof) or minimum S$75, whichever is higher",
+              "Advising and Amendments to Documentary Credit",
+              "Pre-advise fee (SWIFT/telex) S$30",
+              "Advising S$60",
+              "Amendment S$60",
+              "Confirmation of Documentary Credit",
+              "Financial 2.00% p.a. or minimum S$150, whichever is higher, subject to bank arrangement",
+              "Non-Standard Text S$100 flat (this charge is in addition to Issuance fee)",
+              "General amendment S$75"
+            ],
+            "title": "Standard Trade Finance Tariffs"
+          },
+          {
+            "url": "https://remittanceprices.worldbank.org/corridor/US/PH",
+            "excerpts": [
+              "200\\.00 USD",
+              "|Total Average Third Quarter 2025 4\\.52 |Total Average Second Quarter 2025 0 |Total Average |Fee 6\\.23 |Exchange Rate Margin (%) 1\\.40 |Total Cost Percent (%) 4\\.52 |Total Cost (USD) 9\\.03 |",
+              "1\\.16",
+              "35\\.00"
+            ],
+            "title": "Remittance Prices Worldwide | Remittance"
+          },
+          {
+            "url": "https://remittanceprices.worldbank.org/corridor/US/IN",
+            "excerpts": [
+              "Collection period for Third Quarter 2025 Second Quarter 2025 First Quarter 2025 Fourth Quarter 2024 Third Quarter 2024 Second Quarter 2024 First Quarter 2024 Fourth Quarter 2023 Third Quarter 2023 Second Quarter 2023 First Quarter 2023 Fourth Quarter 2022 Third Quarter 2022 Second Quarter 2022 First Quarter 2022 Fourth Quarter 2021 Third Quarter 2021 Second Quarter 2021 First Quarter 2021 Fourth Quarter 2020 Third Quarter 2020 Second Quarter 2020 First Quarter 2020 Fourth Quarter 2019 Third Quarter 2019 Second Quarter 2019 First Quarter 2019 Fourth Quarter 2018 Third Quarter 2018 Second Quarter 2018 First Quarter 2018 Fourth Quarter 2017 Third Quarter 2017 Second Quarter 2017 First Quarter 2017 Fourth Quarter 2016 Third Quarter 2016 Second Quarter 2016 First Quarter 2016 Fourth Quarter 2015 Third Quarter 2015 Second Quarter 2015 First Quarter 2015 Fourth Quarter 2014 Third Quarter 2014 Second Quarter 2014 First Quarter 2014 Fourth Quarter 2013 Third Quarter 2013 Second Quarter 2013 First Quarter 2013 Fourth Quarter 2012 Third Quarter 2012 Second Quarter 2012 First Quarter 2012 Fourth Quarter 2011 Third Quarter 2011 Second Quarter 2011 First Quarter 2011 Fourth Quarter 2010 Third Quarter 2010 Second Quarter 2010 First Quarter 2010 Fourth Quarter 2009 Third Quarter 2009 Second Quarter 2009 First Quarter 2009 Fourth Quarter 2008",
+              "200\\.00 USD 500\\.00 USD",
+              "1\\.18 [Total cost (USD) sort descending](https://remittanceprices.worldbank.org/corridor/United%20States/India?order=field_cc1_total_cost_calc&sort=desc) 2\\.35",
+              "|Total Average Third Quarter 2025 3\\.68 |Total Average Second Quarter 2025 0 |Total Average |Fee 5\\.64 |Exchange Rate Margin (%) 0\\.85 |Total Cost Percent (%) 3\\.68 |Total Cost (USD) 7\\.35 |",
+              "Data collected on: Aug 04, 2025 - Aug 28, 2025 Collection period for Third Quarter 2025 Second Quarter 2025 First Quarter 2025 Fourth Quarter 2024 Third Quarter 2024 Second Quarter 2024 First Quarter 2024 Fourth Quarter 2023 Third Quarter 2023 Second Quarter 2023 First Quarter 2023 Fourth Quarter 2022 Third Quarter 2022 Second Quarter 2022 First Quarter 2022 Fourth Quarter 2021 Third Quarter 2021 Second Quarter 2021 First Quarter 2021 Fourth Quarter 2020 Third Quarter 2020 Second Quarter 2020 First Quarter 2020 Fourth Quarter 2019 Third Quarter 2019 Second Quarter 2019 First Quarter 2019 Fourth Quarter 2018 Third Quarter 2018 Second Quarter 2018 First Quarter 2018 Fourth Quarter 2017 Third Quarter 2017 Second Quarter 2017 First Quarter 2017 Fourth Quarter 2016 Third Quarter 2016 Second Quarter 2016 First Quarter 2016 Fourth Quarter 2015 Third Quarter 2015 Second Quarter 2015 First Quarter 2015 Fourth Quarter 2014 Third Quarter 2014 Second Quarter 2014 First Quarter 2014 Fourth Quarter 2013 Third Quarter 2013 Second Quarter 2013 First Quarter 2013 Fourth Quarter 2012 Third Quarter 2012 Second Quarter 2012 First Quarter 2012 Fourth Quarter 2011 Third Quarter 2011 Second Quarter 2011 First Quarter 2011 Fourth Quarter 2010 Third Quarter 2010 Second Quarter 2010 First Quarter 2010 Fourth Quarter 2009 Third Quarter 2009 Second Quarter 2009 First Quarter 2009 Fourth Quarter 2008",
+              "0\\.99",
+              "0\\.76",
+              "1\\.51",
+              "7\\.00",
+              "4\\.43 [Total cost (USD) sort descending](https://remittanceprices.worldbank.org/corridor/United%20States/India?order=field_cc1_total_cost_calc&sort=desc) 8\\.86"
+            ],
+            "title": "Remittance Prices Worldwide | Remittance"
+          },
+          {
+            "url": "https://remittanceprices.worldbank.org/corridor/US/MX",
+            "excerpts": [
+              "Collection period for Third Quarter 2025 Second Quarter 2025 First Quarter 2025 Fourth Quarter 2024 Third Quarter 2024 Second Quarter 2024 First Quarter 2024 Fourth Quarter 2023 Third Quarter 2023 Second Quarter 2023 First Quarter 2023 Fourth Quarter 2022 Third Quarter 2022 Second Quarter 2022 First Quarter 2022 Fourth Quarter 2021 Third Quarter 2021 Second Quarter 2021 First Quarter 2021 Fourth Quarter 2020 Third Quarter 2020 Second Quarter 2020 First Quarter 2020 Fourth Quarter 2019 Third Quarter 2019 Second Quarter 2019 First Quarter 2019 Fourth Quarter 2018 Third Quarter 2018 Second Quarter 2018 First Quarter 2018 Fourth Quarter 2017 Third Quarter 2017 Second Quarter 2017 First Quarter 2017 Fourth Quarter 2016 Third Quarter 2016 Second Quarter 2016 First Quarter 2016 Fourth Quarter 2015 Third Quarter 2015 Second Quarter 2015 First Quarter 2015 Fourth Quarter 2014 Third Quarter 2014 Second Quarter 2014 First Quarter 2014 Fourth Quarter 2013 Third Quarter 2013 Second Quarter 2013 First Quarter 2013 Fourth Quarter 2012 Third Quarter 2012 Second Quarter 2012 First Quarter 2012 Fourth Quarter 2011 Third Quarter 2011 Second Quarter 2011 First Quarter 2011 Fourth Quarter 2010 Third Quarter 2010 Second Quarter 2010 First Quarter 2010 Fourth Quarter 2009 Third Quarter 2009 Second Quarter 2009 First Quarter 2009 Fourth Quarter 2008",
+              "200\\.00 USD",
+              "|Total Average Third Quarter 2025 4\\.54 |Total Average Second Quarter 2025 0 |Total Average |Fee 6\\.51 |Exchange Rate Margin (%) 1\\.28 |Total Cost Percent (%) 4\\.54 |Total Cost (USD) 9\\.07 |",
+              "1\\.71 [Total cost (USD) sort descending](https://remittanceprices.worldbank.org/corridor/United%20States/Mexico?order=field_cc1_total_cost_calc&sort=desc) 3\\.42",
+              "35\\.00 |Total Average Third Quarter 2025 4\\.54 |Total Average Second Quarter 2025 0 |Total Average |Fee 6\\.51 |Exchange Rate Margin (%) 1\\.28 |Total Cost Percent (%) 4\\.54 |Total Cost (USD) 9\\.07 |",
+              "1\\.25",
+              "0\\.39",
+              "0\\.77",
+              "17\\.50",
+              "35\\.00"
+            ],
+            "title": "Remittance Prices Worldwide | Remittance"
+          },
+          {
+            "url": "https://remittanceprices.worldbank.org/",
+            "excerpts": [
+              "**NEW!** Q3 2025 [report and annex now available](https://remittanceprices.worldbank.org/sites/default/files/2026-04/RPW_main_report_and_annex_Q325.pdf) **now available** **NEW!** **Q3 2025 data are now available for download**",
+              "Globally, sending remittances costs an average of **6\\.36** **percent** of the amount sent.",
+              "Last update: August 18, 2025",
+              "This website provides data on the cost of sending and receiving relatively small amounts of money from one country to another. The site covers [367 \"country corridors\"](https://raddrupaldev.worldbank.org/CountryCorridors) worldwide, from 48 remittance sending countries to 105 receiving countries . [Read more...](https://remittanceprices.worldbank.org/about-remittance-prices-worldwide) Last update: August 18, 2025"
+            ],
+            "title": "Homepage | Remittance"
+          },
+          {
+            "url": "http://www.komgo.io/about",
+            "excerpts": [
+              "Komgo provides SaaS business applications that improve connectivity across the trade ecosystem and digitalize the management of all trade finance instruments, such as bank guarantees and letters of credit.",
+              "Komgo is a fintech that digitalizes and automates trade finance operations for corporates and financial institutions."
+            ],
+            "title": "About Komgo  | Trade Finance Platform & Solutions"
+          },
+          {
+            "url": "https://www.bot.or.th/content/dam/bot/documents/en/laws-and-rules/laws-and-regulations/legal-department/4-payment-act/4.1%20LAW04_PaymentSystemAct.pdf",
+            "excerpts": [
+              "issue the notification prescribing the following provisions of the payment services as the designated payment services which shall apply for a license: (1) provision of credit card, debit card, or",
+              "business provider of the payment systems licensed by the Minister, the BOT shall propose its recommendation to the Minister for considering permission. In giving permission, the Minister may impose any condition for such business provider to comply.",
+              "**Section 16** **.** The Minister with the advice of the BOT shall have the power to"
+            ],
+            "title": "Unofficial Translation PAYMENT SYSTEM ACT B.E 2560 (2017) HIS MAJESTY KING MAHA VAJIRALONGKORN BODINDRADEBAYAVARANGKUN Given on the 16th Day of"
+          },
+          {
+            "url": "https://www.komgo.io/newsroom/gtc-acquisition",
+            "excerpts": [
+              "Date: 01/12/2022",
+              "Swiss-headquartered Komgo announced today that it has acquired Canadian GlobalTrade Corporation (GTC).",
+              "management of letters of credit, bank guarantees, documentary collections; integrated with a trade finance marketplace.\"_**",
+              "Jointly Komgo and GTC provide trade finance digitalisation solutions to over 120 multinational clients and their 11,000+ subsidiaries, connecting them to their financial institutions and trade service providers on a global basis."
+            ],
+            "title": "KomGo acquires GTC to create the world's largest platform for digitalisation of trade finance."
+          },
+          {
+            "url": "https://www.bot.or.th/content/dam/bot/documents/th/our-services/public-handbook/payments/english-version/05-10204-license-provision-of-a-service-of-transferring-money-by-electronic-means.pdf",
+            "excerpts": [
+              "**Public Handbook** **:** **Application for a license to undertake a designated payment services business** **\u2013**",
+              "**Provision of a service of transferring money by electronic means**",
+              "Payment Systems Act B .",
+              "E .",
+              "2560 ( 2017 )",
+              "2 ) having qualifications and must not have prohibited characteristics as prescribed in Section 18",
+              "and Section 14 of the Payment Systems Act BE 2560 (2017)."
+            ],
+            "title": "05 10204 License Provision Of A Service Of Transferring Money By Electronic Means"
+          },
+          {
+            "url": "https://www.gtreview.com/news/top-stories/we-trade-calls-it-quits-after-running-out-of-cash",
+            "excerpts": [
+              "we.trade calls it quits after running out of cash",
+              "June 6, 2022 10:50 GMT",
+              "we.trade, a blockchain-based platform for open account trade, has closed its doors after being unable to secure further investment to continue as a going concern, **GTR** has learned.",
+              "In a memo dated May 26 and seen by **GTR** , the company told its shareholders that it had been \u201cforced to discontinue\u201d its activities.",
+              "A source close to we.trade tells **GTR** that at that time, the company appointed PwC as liquidators, but an eleventh-hour funding injection from IBM, [**which took a 7%",
+              "company and agreed to defer certain financial obligations owed to it by we.trade, enabled the platform to keep going.",
+              "At the same time, a potentially significant injection of funding from Euler Hermes (now Allianz Trade) \u2013 believed to be in the region of \u20ac2-3mn \u2013 did not materialise. A source close to we.trade tells **GTR** that at that time, the company appointed PwC as liquidators, but an eleventh-hour funding injection from IBM, [**which took a 7%"
+            ],
+            "title": "we.trade calls it quits after running out of cash | Global Trade Review (GTR)"
+          },
+          {
+            "url": "https://www.fiber.world/docs/quick-start/transfer-stablecoin",
+            "excerpts": [
+              "cWBTC: <https://faucet-cwbtc.ckb.dev/> \u2014 enter the public CKB Testnet address shown by `ckb-cli util key-info --privkey-path ./ckb/key` . The faucet sends 100 cWBTC directly to that address; no wallet connection is required.",
+              "The numeric multipliers happen to match, but cWBTC base units are not shannons."
+            ],
+            "title": "Transfer Stablecoins | Fiber Network"
+          },
+          {
+            "url": "https://www.irishtimes.com/business/2023/02/22/provisional-liquidators-appointed-to-software-company-with-52m-debts",
+            "excerpts": [
+              "Provisional liquidators appointed to software firm with \u20ac5.2m debts",
+              "The High Court has appointed joint provisional liquidators to Marco Polo Network Operations (Ireland) Limited.",
+              "At the High Court on Wednesday, Mr Justice Brian O\u2019Moore appointed insolvency practitioners Ken Fennell and Andrew O\u2019Leary, of Interpath Advisory Services, as provisional liquidators to the firm, on the grounds that it is insolvent and unable to pay its debts."
+            ],
+            "title": "Provisional liquidators appointed to software firm with \u20ac5.2m debts \u2013 The Irish Times"
+          },
+          {
+            "url": "https://www.gtreview.com/news/top-stories/marco-polo-brings-in-liquidators-as-funds-run-dry/",
+            "excerpts": [
+              "Trade finance blockchain consortium Marco Polo Network has filed for insolvency after failing to obtain a last-minute cash injection to continue as a going concern.",
+              "February 23, 2023 10:51 GMT",
+              "According to court reporting by the _Irish Examiner_ , during a hearing yesterday, the Irish High Court appointed Interpath Advisory Services as provisional liquidators to the company, which is in debt to the tune of \u20ac5.2mn.",
+              "Launched in [**September 2017**](https://www.gtreview.com/news/fintech/r3-and-tradeix-to-build-open-account-blockchain-application/) on R3\u2019s Corda framework, Marco Polo aimed to simplify and speed up the processes behind open account trade finance services, signing up more than 30 banks as members.",
+              "However, progress was slow."
+            ],
+            "title": "Marco Polo brings in liquidators as funds run dry | Global Trade Review (GTR)"
+          },
+          {
+            "url": "https://www.taylorwessing.com/en/insights-and-events/news/media-centre/press-releases/2022/07/advising-bolero-on-its-sale-to-wisetech-global",
+            "excerpts": [
+              "11 July 2022",
+              "Advising Bolero on its sale to WiseTech Global",
+              "We advised the shareholders of Bolero.net Limited (Bolero), a leading provider of electronic Bills of Lading (eBL) and digital documentation capabilities to facilitate global trade, on its sale to WiseTech Global, the Australian listed logistics technology group.",
+              "This removes rekeying of paper-based and scanned documents with accurate, efficient digital documentation.",
+              "11 July 2022\n\n# Advising Bolero on its sale to WiseTech Global\n\nWe advised the shareholders of Bolero.net Limited (Bolero), a leading provider of electronic Bills of Lading (eBL) and digital documentation capabilities to facilitate global trade, on its sale to WiseTech Global, the Australian listed logistics technology group.",
+              "This removes rekeying of paper-based and scanned documents with accurate, efficient digital documentation.\n\nWith a network of more than 200 carriers across the globe and some of the world\u2019s biggest financial institutions directly connected, the vision for both WiseTech and Bolero is to enable end-to-end, digital first trade documentation. The sale was led by majority investor Azini Capital.\n\nCommenting on the transaction, **corporate finance partner Tandeep Minhas** said: _\"We are delighted to have",
+              "The transaction was led by corporate finance partner Tandeep"
+            ],
+            "title": "Advising Bolero on its sale to WiseTech Global"
+          },
+          {
+            "url": "https://github.com/nervosnetwork/fiber/releases",
+            "excerpts": [
+              "`v0.11.0-rc2` is a release candidate:",
+              "It is intended for devnet/testnet evaluation only \u2014 see Not for mainnet .",
+              "**Do not use it on mainnet or with funds you are not prepared to lose.** Use",
+              "devnet/testnet, or small channels with a backed-up data directory."
+            ],
+            "title": "Releases \u00b7 nervosnetwork/fiber \u00b7 GitHub"
+          },
+          {
+            "url": "https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2561/EngPDF/25610195.pdf",
+            "excerpts": [
+              "2\\.4 Provision of a service of transferring money by an electronic means that is",
+              "a fund transfer between bank accounts of a sender and a receiver, or money remittance",
+              "4",
+              "without bank accounts (either one or both sides), regardless of a domestic or cross-border transfer.",
+              "Those who wish to continue the service shall submit the application to the Bank of Thailand within 120 days from the effective date of this Notification.",
+              "Notification, are required to apply for a license or a registration under this Notification, as the case may be.",
+              "Article 2: Undertaking of the payment services business having the following characteristics or types of services is the designated payment services which shall apply for a license.",
+              "2\\.4 Provision of a service of transferring money by an electronic means that is a fund transfer between bank accounts of a sender and a receiver, or money remittance 4 without bank accounts (either one or both sides), regardless of a domestic or cross-border transfer."
+            ],
+            "title": "Unofficial Translation This translation is for convenience of those unfamiliar with Thai language Please refer to the Thai official version"
+          },
+          {
+            "url": "https://library.iccwbo.org/content/tfb/news/dcwn_31October2023113133.htm",
+            "excerpts": [
+              "One of the best known developers of digital letters of credit (L/Cs), the Contour blockchain trade finance network, is terminating its operations, Global Trade Review (GTR) has reported.",
+              "Contour has been unable to raise sufficient funds from its bank shareholders to continue to sustain itself according to GTR, which says it has seen a memo to its members dated 27 October in which the network says it will be discontinuing operations permanently as of 30 November."
+            ],
+            "title": "library.iccwbo.org"
+          },
+          {
+            "url": "https://thailand.go.th/issue-focus-detail/001_03_399",
+            "excerpts": [
+              "Application for a License to Operate as an International Money Transfer Agent",
+              "Created 2023-08-09",
+              "The international money transfer agent must possess at least one of the following qualifications: being a limited company or a public limited company registered in Thailand, with a fully paid-up registered capital of no less than 100 million baht.",
+              "Reasons for denial, withdrawal, or non-renewal of the license: The officer may propose an opinion to the Minister",
+              "The international money transfer agent must qualify and not have the prohibited characteristics as announced by the authority.",
+              "Must have a reliable network for providing international money transfer services."
+            ],
+            "title": "Application for a License to Operate as an International Money Transfer Agent - THAILAND.GO.TH"
+          },
+          {
+            "url": "https://d2b8hn823db72v.cloudfront.net/news/top-stories/exclusive-contour-to-shut-down-as-bank-shareholders-pull-funding",
+            "excerpts": [
+              "October 27, 2023 0:58 GMT",
+              "In a memo to its members dated October 27 and seen by **GTR** , the network says it will be discontinuing operations permanently as of November 30, and that users have until then to complete or",
+              "Exclusive: Contour to shut down as bank shareholders pull funding"
+            ],
+            "title": "Exclusive: Contour to shut down as bank shareholders pull funding | Global Trade Review (GTR)"
+          },
+          {
+            "url": "https://www.fiber.world/docs/quick-start/network-resources",
+            "excerpts": [
+              "|fiber-mainnet-public-ca |`03a8d7da8d0934363dbc17f52c872e8d833016415266eabb3527439c5dd17adc6b` |`/dns4/ca.fiber.channel/tcp/443/wss/p2p/QmZCfzENZqWrWwifJj9BFDvxQWFyYw5GjdB4vN7Ynd4FxY` |\u2265 500 CKB |",
+              "Testnet",
+              "|Name |Pubkey |Native TCP address |Browser WSS address |Minimum funding |",
+              "Public Nodes",
+              "Mainnet",
+              "|Name |Pubkey |WSS Address |Minimum channel funding |",
+              "For new channels, verify that the selected public peer supports 0.10.x V2 channels.",
+              "A successful peer connection alone does not prove channel-version compatibility.",
+              "Faucets",
+              "|Resource |URL |Notes |",
+              "|CKB Testnet Faucet |[https://faucet.nervos.org](https://faucet.nervos.org/) |Get testnet CKB |"
+            ],
+            "title": "Network Resources | Fiber Network"
+          },
+          {
+            "url": "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2023/imda-partners-industry-to-conduct-worlds-first-live-electronic-transferable-record-cross-border-trade",
+            "excerpts": [
+              "ExxonMobil Asia Pacific shipped liquid chemicals from Singapore to Thailand.",
+              "VLK issued an electronic Bill of Lading (eBL) using Bunkerchain, a TradeTrust-enabled",
+              "digital platform.",
+              "This fully paperless, live cross-border trade involved the use of an ETR, that is functionally equivalent to a paper Bill of Lading (BL) using Singapore\u2019s TradeTrust \u00b9 framework.",
+              "across different systems, that is compliant to the UNCITRAL MLETR requirements.",
+              "**SINGAPORE \u2013 30 MAR 2023**"
+            ],
+            "title": "IMDA Partners Industry for World\u2019s First ETR Trade | IMDA"
+          },
+          {
+            "url": "https://www.dbs.com.sg/corporate/forms-and-guides/trade-finance-service-fees",
+            "excerpts": [
+              "|**Discrepancy Fee** |US$80 (or S$110) | |"
+            ],
+            "title": "Trade Finance Service Fees & Pricing Guide | DBS Corporate"
+          },
+          {
+            "url": "https://uob.com.my/assets/web-resources/business/pdf/tnc/disclosure-biz/pds-letter-of-credit-0126.pdf",
+            "excerpts": [
+              "**Discrepancies Fee** RM 100 for RM denominated LC.",
+              "USD 75 or equivalent, for foreign currency denominated LC"
+            ],
+            "title": "PRODUCT DISCLOSURE SHEET"
+          },
+          {
+            "url": "http://www.dbs.com.sg/sme/trade/trade-finance-service-fees",
+            "excerpts": [
+              "Import Letter of Credit",
+              "| |Standard Bank Fees |EFS Bank Fees |",
+              "|**Discrepancy Fee** |US$80 (or S$110) |US$95 (or S$130) |",
+              "### Drawings under Import Letter of Credit\n\n| |Standard Bank Fees |EFS Bank Fees |\n| --- | --- | --- |\n|**Excess Drawing** |1/8 % per month on excess portion. Min 2 month but not less than S$80.",
+              "|**Amendments** |Increase in amount: Same charges as LC transfer Text only: S$80 |\n\nDocumentary Collection\n\n|### Import Documentary Collection | |\n| --- | --- |\n|**Commission** |1/8 % flat. Min S$80."
+            ],
+            "title": "DBS Trade Finance Service Fees"
+          },
+          {
+            "url": "https://www.hkbea.com.sg/pdf/en/trade_finance_charges.pdf",
+            "excerpts": [
+              "**IMPORT SERVICES**",
+              "**Letter of Credit**",
+              "\\- Discrepancy fee",
+              "S$120",
+              "1 of 3 **Information updated as at October 2025**"
+            ],
+            "title": "Tariffs and Service Charges"
+          },
+          {
+            "url": "https://www.mas.gov.sg/regulation/guidelines/guidelines-on-outsourcing-financial-institutions-other-than-banks",
+            "excerpts": [
+              "and merchant banks) in Singapore, and set out MAS\u2019 expectations of an institution that has entered into any outsourcing agreement or is planning to outsource its business activities to a service provider.",
+              "Guidelines on risk management practices pertaining to the management of outsourcing arrangements for Financial Institutions other than Banks.",
+              "These guidelines are effective on 11 December 2024 and apply to all financial institutions (with the exception of banks and merchant banks) in Singapore, and set out MAS\u2019 expectations of an institution that has entered into any outsourcing agreement or is planning to outsource its business activities to a service provider.",
+              "Published Date: 11 December 2023",
+              "Guidelines Last Revised Date: 24 January 2025"
+            ],
+            "title": "Guidelines on Outsourcing (Financial Institutions other than Banks) "
+          },
+          {
+            "url": "https://www.bot.or.th/content/dam/bot/documents/th/our-services/public-handbook/fx/exchange-control-reg/outsourceandsubcontractforbank.pdf",
+            "excerpts": [
+              "\u0e1a\u0e38\u0e04\u0e04\u0e25\u0e20\u0e32\u0e22\u0e19\u0e2d\u0e01 (outsourcing) \u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e23\u0e31\u0e1a\u0e08\u0e49\u0e32\u0e07\u0e0a\u0e48\u0e27\u0e07\u0e07\u0e32\u0e19\u0e15\u0e48\u0e2d (subcontract) \u0e43\u0e19\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a \u0e1b\u0e31\u0e08\u0e08\u0e31\u0e22\u0e0a \u0e32\u0e23\u0e30\u0e40\u0e07\u0e34\u0e19\u0e15\u0e48\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28 \u0e43\u0e2b\u0e49\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e43\u0e0a\u0e49\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23\u0e44\u0e14\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e43\u0e19\u0e07\u0e32\u0e19\u0e17\u0e35\u0e48\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e07\u0e32\u0e19\u0e2b\u0e25\u0e31\u0e01\u0e17\u0e35\u0e48\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e02\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e15\u0e31\u0e14\u0e2a\u0e34\u0e19\u0e43\u0e08",
+              "\u0e23\u0e31\u0e1a\u0e08\u0e49\u0e32\u0e07\u0e0a\u0e48\u0e27\u0e07\u0e07\u0e32\u0e19\u0e15\u0e48\u0e2d (subcontract) \u0e43\u0e19\u0e07\u0e32\u0e19\u0e2b\u0e25\u0e31\u0e01\u0e17\u0e35\u0e48\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e02\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e15\u0e31\u0e14\u0e2a\u0e34\u0e19\u0e43\u0e08\u0e40\u0e0a\u0e34\u0e07\u0e01\u0e25\u0e22\u0e38\u0e17\u0e18\u0e4c\u0e43\u0e19\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08 \u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e1b\u0e31\u0e08\u0e08\u0e31\u0e22\u0e0a \u0e32\u0e23\u0e30\u0e40\u0e07\u0e34\u0e19\u0e15\u0e48\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28 \u0e42\u0e14\u0e22\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e43\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e07\u0e32\u0e19\u0e01\u0e32\u0e23\u0e17 \u0e32\u0e18\u0e38\u0e23\u0e01\u0e23\u0e23\u0e21\u0e40\u0e07\u0e34\u0e19\u0e15\u0e23\u0e32\u0e15\u0e48\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28 \u0e01\u0e32\u0e23\u0e42\u0e2d\u0e19\u0e40\u0e07\u0e34\u0e19"
+            ],
+            "title": "\u0e41\u0e1a\u0e1a\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01"
+          },
+          {
+            "url": "https://www.citigroup.com/global/news/press-release/2023/citi-india-completes-first-blockchain-enabled-letter-of-credit-transaction-on-contour",
+            "excerpts": [
+              "India/Hong Kong \u2013 Citi India has completed its first blockchain-enabled Letter of Credit (LC) transaction on Contour for its client Cummins India Limited (Cummins), a diversified industrials manufacturing company.",
+              "The transaction is a first for both Cummins and Citi India on Contour, as Citi continues to advance its trade digitization efforts and further enhance client experience.",
+              "This also marked the first domestic end-to-end blockchain enabled LC transaction completed on Contour in India.",
+              "Under the LC, document presentation usually takes 5-10 days, while for Cummins it was completed in three hours."
+            ],
+            "title": "Citi India completes first Blockchain Enabled Letter of Credit Transaction on Contour"
+          },
+          {
+            "url": "https://www.wisetechglobal.com/news/evergreen-line-ebls-reach-more-trade-participants-through-wisetech-global-s-bolero-galileo-platform",
+            "excerpts": [
+              "**MEDIA RELEASE:** [WiseTech Global](https://www.wisetechglobal.com/ \"WiseTech Global\") (ASX:WTC), the leading developer of logistics execution software and supply chain technology, today announced that [Evergreen Line](https://www.evergreen-line.com/ \"www.evergreen-line.com\") , a global leader in sea, land, air and logistics solutions, has expanded its long-standing electronic Bills of Lading (eBL) partnership with [Bolero](https://www.bolero.net/ \"www.bolero.net\") , a WiseTech Group company, making Evergreen Line eBLs available through Bolero\u2019s Galileo platform.",
+              "WiseTech operates Galileo, Bolero\u2019s trusted digital platform that connects logistics and trade participants together to securely exchange, manage, and control the lifecycle of eBLs and related trade finance documents."
+            ],
+            "title": "\n    Evergreen Line eBLs reach more trade participants through WiseTech Global\u2019s Bolero Galileo platform | WiseTech Global\n"
+          },
+          {
+            "url": "https://komgo.io/newsroom/everllence-goes-live-on-komgos-gtk-as-its-global-multi-bank-trade-finance-platform",
+            "excerpts": [
+              "Date: 08/12/2026 - Geneva",
+              "**Geneva,** Everllence, the Augsburg-based company providing technological solutions for shipping, power generation and industrial production, has gone live on Komgo's GTK (Global Trade Konnect) as its multi-bank trade finance platform.",
+              "GTK replaces a system Everllence had relied on for 20 years and gives the company full ownership of its trade finance data, processes and connectivity with its financial institutions.",
+              "Guarantees issued and received, export letters of credit and documentary collections are all managed in GTK.",
+              "Each instrument runs digitally from request and approval through to closure.",
+              "Its secure, multi-bank platform connects corporates and financial institutions worldwide, enabling the digital management of trade instruments such as guarantees, standby LCs, and documentary credits."
+            ],
+            "title": "Everllence goes live on Komgo's GTK as its global multi-bank trade finance platform"
+          },
+          {
+            "url": "https://www.gtreview.com/news/digital-trade/banks-start-using-we-trade-blockchain-platform-for-open-account-trade-finance",
+            "excerpts": [
+              "we.trade is a solution for managing, tracking and protecting open account trade transactions between SMEs in Europe.",
+              "Powered by Hyperledger Fabric and built by IBM, the platform gives full visibility on transaction and shipment status and digitalises the whole process from order creation to payment execution.",
+              "SMEs, who will be able to use we.trade via their banks, can also use the platform to access financial services.",
+              "UniCredit in Italy and KBC Bank in Belgium have announced they have used the platform to facilitate a tinplate trade between metal packaging producer Gruppo ASA and its supplier, Steelforce.",
+              "The aim is to onboard several thousand SMEs by the end of the year, we.trade tells **GTR** ."
+            ],
+            "title": "Banks start using we.trade blockchain platform for open account trade finance | Global Trade Review (GTR)"
+          },
+          {
+            "url": "https://remittanceprices.worldbank.org/corridor/SG/TH",
+            "excerpts": [
+              "Collection period for Third Quarter 2025 Second Quarter 2025 First Quarter 2025 Fourth Quarter 2024 Third Quarter 2024 Second Quarter 2024 First Quarter 2024 Fourth Quarter 2023 Third Quarter 2023 Second Quarter 2023 First Quarter 2023 Fourth Quarter 2022 Third Quarter 2022 Second Quarter 2022 First Quarter 2022 Fourth Quarter 2021 Third Quarter 2021 Second Quarter 2021 First Quarter 2021 Fourth Quarter 2020 Third Quarter 2020 Second Quarter 2020 First Quarter 2020 Fourth Quarter 2019 Third Quarter 2019 Second Quarter 2019 First Quarter 2019 Fourth Quarter 2018 Third Quarter 2018 Second Quarter 2018 First Quarter 2018 Fourth Quarter 2017 Third Quarter 2017 Second Quarter 2017 First Quarter 2017 Fourth Quarter 2016 Third Quarter 2016 Second Quarter 2016 First Quarter 2016 Fourth Quarter 2015 Third Quarter 2015 Second Quarter 2015 First Quarter 2015 Fourth Quarter 2014 Third Quarter 2014 Second Quarter 2014 First Quarter 2014 Fourth Quarter 2013 Third Quarter 2013 Second Quarter 2013 First Quarter 2013 Fourth Quarter 2012 Third Quarter 2012 Second Quarter 2012 First Quarter 2012 Fourth Quarter 2011 Third Quarter 2011 Second Quarter 2011 First Quarter 2011 Fourth Quarter 2010 Third Quarter 2010 Second Quarter 2010 First Quarter 2010 Fourth Quarter 2009",
+              "|Total Average Third Quarter 2025 4\\. 49 |Total Average Second Quarter 2025 0 |Total Average |Fee 6\\.56 |Exchange Rate Margin (%) 1\\.97 |Total Cost Percent (%) 4\\.49 |Total Cost (SGD) 11\\.67 |",
+              "1\\.01",
+              "10\\.40",
+              "The total cost of sending a remittance transfer includes: the fee charged to the sender plus the exchange rate margin.",
+              "Sending money from SINGAPORE to THAILAND Data collected on: Aug 19, 2025 - Aug 25, 2025 Collection period for Third Quarter 2025 Second Quarter 2025 First Quarter 2025 Fourth Quarter 2024 Third Quarter 2024 Second Quarter 2024 First Quarter 2024 Fourth Quarter 2023 Third Quarter 2023 Second Quarter 2023 First Quarter 2023 Fourth Quarter 2022 Third Quarter 2022 Second Quarter 2022 First Quarter 2022 Fourth Quarter 2021 Third Quarter 2021 Second Quarter 2021 First Quarter 2021 Fourth Quarter 2020 Third Quarter 2020 Second Quarter 2020 First Quarter 2020 Fourth Quarter 2019 Third Quarter 2019 Second Quarter 2019 First Quarter 2019 Fourth Quarter 2018 Third Quarter 2018 Second Quarter 2018 First Quarter 2018 Fourth Quarter 2017 Third Quarter 2017 Second Quarter 2017 First Quarter 2017 Fourth Quarter 2016 Third Quarter 2016 Second Quarter 2016 First Quarter 2016 Fourth Quarter 2015 Third Quarter 2015 Second Quarter 2015 First Quarter 2015 Fourth Quarter 2014 Third Quarter 2014 Second Quarter 2014 First Quarter 2014 Fourth Quarter 2013 Third Quarter 2013 Second Quarter 2013 First Quarter 2013 Fourth Quarter 2012 Third Quarter 2012 Second Quarter 2012 First Quarter 2012 Fourth Quarter 2011 Third Quarter 2011 Second Quarter 2011 First Quarter 2011 Fourth Quarter 2010 Third Quarter 2010 Second Quarter 2010 First Quarter 2010 Fourth Quarter 2009",
+              "49 |Total Average Second Quarter 2025 0 |Total Average |Fee 6\\.56 |Exchange Rate Margin (%) 1\\.97 |Total Cost Percent (%) 4\\.49 |Total Cost (SGD) 11\\.67 |"
+            ],
+            "title": "Remittance Prices Worldwide | Remittance"
+          },
+          {
+            "url": "https://www.fiber.world/docs/api-reference/payments/invoice",
+            "excerpts": [
+              "`payment_hash` \\- `Option<[Hash256](#type-hash256)>` , The hash of the preimage. If hash is set, preimage must be absent. This condition indicates a 'hold invoice'",
+              "Settles an invoice by saving the preimage to this invoice."
+            ],
+            "title": "Module `Invoice` | Fiber Network"
+          }
+        ],
+        "confidence": "high"
+      }
+    ],
+    "type": "text",
+    "beta_fields": null,
+    "mcp_tool_calls": null,
+    "content_file": "crossborder.md"
+  }
+}

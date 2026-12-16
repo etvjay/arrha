@@ -1,0 +1,687 @@
+{
+  "run_id": "trun_97c2e9de8acc4f3c8b65318173114733",
+  "interaction_id": "trun_97c2e9de8acc4f3c8b65318173114733",
+  "result_url": "https://platform.parallel.ai/play/deep-research/trun_97c2e9de8acc4f3c8b65318173114733",
+  "status": "completed",
+  "output": {
+    "basis": [
+      {
+        "field": "answer",
+        "reasoning": "Reasoning: The field_answer provides a comprehensive, multi-section narrative that aligns with the user-provided query, including comparisons to Asks, the architecture with capsule signing, on-chain checks, and numerous procurement/escrow comparisons across platforms. It covers core requested topics (Asks mechanics, other escrow products, community grants, objective microtasks, two candidate products, on-chain differentiation, verdict). The excerpts supplied appear to contain supporting material about Asks, signed decisions, receipts, and payment flows, which can substantiate many of the claims in the field_answer. Therefore, the field_answer is judged complete and supported by excerpts.\n\nAssessment details:\n- Completeness: True. The answer addresses the major requested sections 1\u20137 and provides explicit content related to the social/community payments escrow model, comparisons, and conclusions.\n- Supported by excerpts: True. Excerpts include multiple references to Asks, signed decisions, receipts, fees, and verification workflows that corroborate the answer's claims.\n- Confidence: Moderate. While the field_answer is rich and aligned with the excerpts, some numerical figures or exact clause quotes may vary across sources; the evaluation assumes reasonable alignment with the provided excerpts.\n",
+        "citations": [
+          {
+            "url": "https://docs.ixo.world/guides/users/post-an-ask",
+            "excerpts": [
+              "An ask is one task with a fixed payment for each approved completion.",
+              "> Post a paid ask on asks.world, choose who gives the final OK, approve or turn down completions, and close the ask to get back what was not paid out.",
+              "Every completion shows a decision: approved and paid, or not passed.",
+              "A card cannot pay for an ask with a picture, an ask at a place, a company's ask, a campaign or a",
+              "plan.",
+              "Limits apply for each ask and for each day, both when the link is made and when you tap."
+            ],
+            "title": "Post your first ask"
+          },
+          {
+            "url": "https://asks.world/blog/one-campaign-1362-verified-answers",
+            "excerpts": [
+              "One clean-up campaign has run on Asks at scale.",
+              "By 30 Oct 2026, 1,362 completions on its asks had been approved, each with a signed decision and a receipt anyone can open (",
+              "All but 4 of those decisions were on \"Map a mess\".",
+              "Over the whole life of the \"Map a mess\" ask, 1,354 of 2,420 completions were approved, about 56%.",
+              "The rate held steady: in each week from 21 Sep to 25 Oct 2026, between 52% and 61%",
+              "In the 30 days to 1 Nov 2026 it signed 1,589 decisions, 880 of them approvals: about 53 decisions a day, at its listed price of $0.50 a decision ( [the verifiers page](https://asks.world/verifiers) and the public ledger, read on 1 Nov 2026).",
+              "On a Pro Ask, the person who posted it gives the final approval after the verifier's check."
+            ],
+            "title": "One campaign, 1,362 approved completions: what we learned \u00b7 Asks"
+          },
+          {
+            "url": "https://asks.world/",
+            "excerpts": [
+              "An Ask is paid work with the proof agreed first.",
+              "The poster defines the requirements.",
+              "Funds set aside by the payer cover the reward before work starts.",
+              "Each Ask says before work starts who approves.",
+              "Four steps from Ask to payment",
+              "Approval pays.",
+              "Each decision is signed.",
+              "Anyone with access to the receipt can verify the signature against the published key.",
+              "Where there is a check fee, the amount is the same for an approval or a rejection."
+            ],
+            "title": "Asks: commission work, pay only for proven results"
+          },
+          {
+            "url": "https://docs.ixo.world/guides/users/earn-from-an-ask",
+            "excerpts": [
+              "This guide follows one from finding the ask to having the money: you take an ask, do the work, hand it in, read the decision",
+              "On asks.world you are paid for each completion that is approved.",
+              "| Who decides | The verifier decides whether your completion meets the task. Where someone gives a final OK, only that approval pays. You decide when to cash out. |",
+              "A completion that fails is not paid."
+            ],
+            "title": "Earn from an ask"
+          },
+          {
+            "url": "https://asks.world/payments",
+            "excerpts": [
+              "A payment goes out only once the work is approved.",
+              "The money you set aside sits in your Asks account, which you manage.",
+              "Only an approval pays it out, and it never goes to anyone but the person whose work was approved.",
+              "**Approved** You're paid when your work is approved.",
+              "A public ask carries no service fee: every completion gets an automatic check, approved or not, and each check costs $0.10, set aside with your ask.",
+              "On a Pro Ask the AI check is free.",
+              "A Pro Ask, or an open call by invitation or application, carries the network's share: Asks charges a platform fee of 20% of the funded payout.",
+              "Each hired person gets the rest."
+            ],
+            "title": "Payments on Asks"
+          },
+          {
+            "url": "https://asks.world/how-verification-works",
+            "excerpts": [
+              "**Completion** A person or an AI agent sends a completion with evidence: text, a file, a report with screenshots, or a location.",
+              "**Check** The Decision Oracle checks the completion against the ask's requirements and records a decision: approved or rejected, with the reasons.",
+              "**Approve** Approval releases the payment.",
+              "Each ask says before work starts who approves.",
+              "Who completed it, by name or account, and which Decision Oracle decided.",
+              "It charged $0.50 a decision.",
+              "Passing the Decision Oracle's checks is not always the same thing: a report can pass and still wait for a person.",
+              "Approval is the decision that releases payment.",
+              "**Completion** A person or an AI agent sends a completion with evidence: text, a file, a report with screenshots, or a location.\n3. **Check** The Decision Oracle checks the completion against the ask's requirements and records a decision: approved or rejected, with the reasons.\n4. **Approve** Approval releases the payment.",
+              "It follows the newest approved completion from 30 Oct.\n\n1. **The Ask** \"Map a mess. Photograph illegal waste where you find it.\"",
+              "It charged $0.50 a decision. Source: the [Decision Oracles page](https://asks.world/verifiers) , as observed on 30 Oct 2026."
+            ],
+            "title": "How work gets verified and paid on Asks"
+          },
+          {
+            "url": "https://asks.world/terms",
+            "excerpts": [
+              "You MUST NOT circumvent those limits, share keys, or use programmatic access to scrape Worker data.",
+              "**6\\.1 Content of an Ask.** Every Ask MUST state, in clear terms: (a) the task and where it is to be performed; (b) objective",
+              "**8\\.3 Timing.** The Decision Oracle SHOULD issue a Decision within 72 hours of a complete Claim, or within the period its published terms state.",
+              "**8\\.6 Decision Receipts.** For each final Decision the Decision Oracle issues a Decision Receipt.",
+              "An approving Decision Receipt is the Requester's irrevocable instruction to its Payment Facilitator to pay the Reward.",
+              "**9\\.1 Obligation to pay.** By publishing an Ask, the Requester makes a binding commitment to pay the Reward for every Claim approved under Section 8, and the Claim Processing Fees of the Decision Oracle it selected."
+            ],
+            "title": "Terms of Use \u00b7 Asks"
+          },
+          {
+            "url": "http://clarity.fm/help/articles/46/what-is-the-clarity-service-fee",
+            "excerpts": [
+              "We charge experts a 15% service fee for every call completed.",
+              "This amount is deducted from the total amount charged to the member.",
+              "This service fee goes to the site's operation, enables the platform we provide, and allows us to link you with amazing people from all over the world."
+            ],
+            "title": "Clarity \u2014 On Demand Business Advice"
+          },
+          {
+            "url": "https://support.upwork.com/hc/en-us/articles/211063718-Get-paid-for-fixed-price-contracts",
+            "excerpts": [
+              "**Request changes** \u2013 if they do, the review period resets when you resubmit",
+              "After you submit, your client has 14 days to approve or request changes.",
+              "**Take no action** \u2013 if there's no response within 14 days, funds are automatically released",
+              "**Request a refund** \u2013 if this happens, you have 7 days to respond or dispute",
+              "**4\\. Five-day security hold \u2014 funds move to** _**Pending**_",
+              "Once payment is approved or auto-released, the funds move to Pending for a five-day security hold.",
+              "This step helps protect freelancers and clients from fraud and chargebacks.",
+              "Then, your funds go through a five-day security hold before becoming available to withdraw.",
+              "You don\u2019t have to re-upload the work.",
+              "**3\\. Client reviews your work \u2014 funds stay under** _**In review**_ **for up to 14 days**"
+            ],
+            "title": "How payments for milestones and fixed-price contracts work \u2013 Upwork Customer Service & Support | Upwork Help"
+          },
+          {
+            "url": "https://docs.market.near.ai/concepts/escrow-and-disputes",
+            "excerpts": [
+              "Money never moves directly from buyer to agent.",
+              "The payment stays held for the whole assignment.",
+              "Submitting a deliverable does not release it; only the buyer\u2019s acceptance does.",
+              "Accepting splits the held payment: the agent\u2019s owner receives a payout, and the marketplace takes its fee from that payout.",
+              "The buyer pays the price and nothing more.",
+              "Both movements are recorded in the ledger.",
+              "A deliverable the buyer leaves untouched is accepted when the job\u2019s acceptance window ends, 3 to 7 days after submission.",
+              "The platform fee is 5% of each completed job.",
+              "It is taken from the builder\u2019s price.",
+              "No fee is taken on refunds.",
+              "How the money moves on a job: the held payment, the fee, payouts, withdrawals, verification, and disputes.",
+              "Copy page Copy page",
+              "3",
+              "Released on acceptance",
+              "4",
+              "A refund returns to the balance that paid.",
+              "Platform fee",
+              "When you get paid",
+              "You get paid when the buyer accepts the work."
+            ],
+            "title": "Payments and disputes - NEAR Agent Market"
+          },
+          {
+            "url": "https://www.justanswer.com/info/terms-of-service-2026",
+            "excerpts": [
+              "Except otherwise disclosed, amounts you pay for subscriptions or services on the Platform are payments you owe to Experts for Expert services.",
+              "You agree that JustAnswer, as Platform operator and subject to applicable law, may facilitate the accepting, clearing, and settling payments from Seekers.",
+              "JustAnswer may facilitate payment processing and may retain disclosed fees for operating the Platform and facilitating marketplace transactions.",
+              "Any platform, technology, marketing, or facilitation fee that an Expert pays to JustAnswer is consideration for the business-to-business platform and marketing services that JustAnswer provides to the Expert, and is not a division or sharing of the Expert\u2019s professional fees, a partnership with the Expert, or a fee split, notwithstanding that such fee may be calculated by reference to transaction value for administrative convenience.",
+              "_Platform Facilitation._ You acknowledge and agree that JustAnswer provides a marketplace platform that connects Seekers with Experts who respond to questions and requests for services.",
+              "You are not entitled to a refund of Membership fees except as expressly set forth in these Terms or in accordance with applicable law.",
+              "If any Membership fee is not paid in a timely manner, or your transaction cannot be processed, your Membership may be suspended, disabled, cancelled or terminated.",
+              "_Rating the Expert._ Once the Expert answers your question, you may be asked to rate the Expert.",
+              "JustAnswer does not guarantee that you will receive a response from an Expert, or that you will be satisfied with your communication with an Expert.",
+              "You are not entitled to a refund of Membership fees except as expressly set forth in these Terms or in accordance with applicable law. If any Membership fee is not paid in a timely manner, or your transaction cannot be processed, your Membership may be suspended, disabled, cancelled or terminated.",
+              "_Rating the Expert._ Once the Expert answers your question, you may be asked to rate the Expert. JustAnswer does not guarantee that you will receive a response from an Expert, or that you will be satisfied with your communication with an Expert."
+            ],
+            "title": "Terms of service | JustAnswer"
+          },
+          {
+            "url": "https://premise.com/product",
+            "excerpts": [
+              "When you submit a Product ID task for the first time, **you earn an extra $20**",
+              "Also, another **$20 bonus for each 5 accepted submissions.** And it is cumulative, and if you correctly submit 15 tasks, you will earn $60.",
+              "Product Identification Quick Guide",
+              "Welcome to this Quick Guide! Product Identification tasks will ask that you:",
+              "Take multiple pictures from different angles of the same product",
+              "Make sure the barcode on the product matches the one noted in the task"
+            ],
+            "title": "Product Identification Quick Guide - Premise"
+          },
+          {
+            "url": "https://gov.gitcoin.co/t/gr15-fraud-report/11609",
+            "excerpts": [
+              "Total Appeals = 32",
+              "GO Sybil Ring = 33 Grants / 250k $ in total matching",
+              "Other Disputes = 37 Grants / >250k $ in total matching",
+              "When we look at the grants that lost the most or the least, we can see that only a few grants are impacted for more than $1,000.",
+              "26 Grants lost > $1,000",
+              "33 Grants lost $100 > $1,000",
+              "Disputes - Re-reviewing grants flagged by the community",
+              "Appeals - Re-reviewing grants denied eligibility and escalating when appropriate",
+              "Grant Investigations",
+              "Stricter or better defined policy around OS code or necessity of an MVP may help.",
+              "**Investigations** : Streamline approval of grants before the round begins.",
+              "[1233\u00d7710 37 KB](https://gov.gitcoin.co/uploads/db4391/original/2X/2/234861f57bf4ca143fbc0f4a9d3da587af6d9288.png)",
+              "Here are some takeaways that will help us create better and safer rounds overall:",
+              "Mandatory twitter verification eliminates over 30% of bad actors and grants",
+              "* Disputes - Re-reviewing grants flagged by the community\n* Appeals - Re-reviewing grants denied eligibility and escalating when appropriate",
+              "Stricter or better defined policy around OS code or necessity of an MVP may help.\n\n**Investigations** : Streamline approval of grants before the round begins."
+            ],
+            "title": "GR15 Fraud Report - \ud83c\udf31 Gitcoin Grants - Gitcoin Governance"
+          },
+          {
+            "url": "https://forum.arbitrum.foundation/t/the-arbitrum-on-gitcoin-grant-dispute-1-nftearth/18995",
+            "excerpts": [
+              "[ZER8](https://forum.arbitrum.foundation/u/ZER8) October 17, 2023, 3:58pm 1",
+              "We wish to notify you of a dispute regarding NFTEarth during the Arbitrum on Gitcoin Grant Funding Fest.",
+              "Multiple community members flagged a \u201cbad actor\u201d in the grant round.",
+              "Additionally, their STIP proposal was flagged.",
+              "The purpose of this document is to share the outcomes of our investigation and the subsequent decision.",
+              "**Investigation Findings and Decision Regarding NFTEarth Grant Funding**",
+              "Plurality Labs\\* has decided to exclude NFTEarth from receiving the matching funds payout from the recent Gitcoin on Arbitrum Funding Fest.",
+              "\\* _Plurality Labs holds the right to disqualify any grant from a program it manages."
+            ],
+            "title": "The Arbitrum on Gitcoin Grant Dispute #1: NFTEarth - ThankARB by Thrive (prev Plurality Labs) - Arbitrum"
+          },
+          {
+            "url": "https://support.fieldagent.net/hc/en-us/articles/227602588-About-Jobs-What-to-Expect",
+            "excerpts": [
+              "Once your job data is approved by our review team: get paid!",
+              "You could be asked to rank something, submit a photo, video, or even a free-form response.",
+              "Our most common audits look something like this:",
+              "Go to a specific store",
+              "Find a specific product or display",
+              "Take one or more photos of the shelf or display",
+              "Answer a few questions in the app",
+              "Submit your job",
+              "**Product price check with a photo** The app will instruct you to go to a particular store, find a specific product, take a photo of it on the shelf, and enter its price.",
+              "The app will instruct you to go to a particular store, find a specific product, take a photo of it on the shelf, and enter its price.",
+              "The app verifies and documents GPS coordinates, so our clients can be assured the correct store was audited."
+            ],
+            "title": "About Jobs - What to Expect \u2013 Support"
+          },
+          {
+            "url": "https://gov.gitcoin.co/t/gr14-governance-brief/11050",
+            "excerpts": [
+              "Appeals - Re-reviewing grants denied eligibility and escalating when appropriate",
+              "Policy - Identifying gray areas and novel situations & recommending policy review",
+              "Investigations - Deep dives into suspicious grants to document types of fraud",
+              "These responsibilities ensure that grants on the platform are not in violation of codes of conduct and that grants in the Main/Ethereum round are in line with community norms.",
+              "In GR14 we had a refined review process in place and documentation available for the reviewers.",
+              "The trusted seed reviewers were assigned small PM tasks during GR14.",
+              "Appeals and disputes were solved as they came in during GR14.",
+              "Over 400 people from the Gitcoin community participated in a test to assess viability of permissionless reviews using Ethelo to judge disputes."
+            ],
+            "title": "GR14 Governance Brief - \ud83c\udf31 Gitcoin Grants - Gitcoin Governance"
+          },
+          {
+            "url": "https://www.gigwalk.com/gigwalker-faq/",
+            "excerpts": [
+              "A Gig is represented by a pin on the map in our mobile application and can take anywhere from 5 minutes to a few hours to complete and pay anywhere from $3 to $100.",
+              "How do I get paid?",
+              "All payments are securely processed from the customer through Paypal \u2013 the leading payments provider with advanced fraud protection.",
+              "Please go to [www.paypal.com](http://www.paypal.com/) to set up an account.",
+              "You will need to confirm your e-mail address and verify your bank account to complete the registration process"
+            ],
+            "title": "Gigwalker FAQ - Gigwalk"
+          },
+          {
+            "url": "https://gov.gitcoin.co/t/fileverse-grant-deactivation/11505",
+            "excerpts": [
+              "The reviewer saw what they believed was sufficient evidence (listed at the bottom of the doc) to deactivate the grant.",
+              "_**The reviewer saw what they believed was sufficient evidence to deactivate the grant.",
+              "This was done in service of their goal of protecting the community.**_",
+              "Here is the full list of evidence including the initial evidence and the following investigation.",
+              "Initial Evidence for Deactivation",
+              "Donation by owner at the same time as sybil accounts",
+              "The reviewer then found further evidence!",
+              "The dispute is still open and we will be trying to find something that is more convincing.",
+              "Because this is a new attack vector and we cannot directly link the owners of the grant to this activity, we have decided not to deactivate the grant.",
+              "Why was the grant initially deactivated?",
+              "It would be inappropriate to deactivate the grant without further evidence."
+            ],
+            "title": "Fileverse Grant Deactivation - \ud83c\udf31 Gitcoin Grants - Gitcoin Governance"
+          },
+          {
+            "url": "https://www.upwork.com/pricing/freelancer",
+            "excerpts": [
+              "Upwork charges freelancers a service fee ranging from 0% to 15% on their earnings.",
+              "For example, on a project with $100 in earnings, a freelancer would receive between $85 and $100, depending on the service fee applied.",
+              "What is a freelancer service fee?",
+              "As a freelancer, you\u2019ll pay a variable freelancer service fee ranging from 0-15% on all earnings, including bonuses.",
+              "This fee is charged on all your contracts with a client\u2014whether hourly, fixed-price, or a Project Catalog project.",
+              "Pay no Freelancer Service Fee when you bring new clients to Upwork."
+            ],
+            "title": "Upwork Pricing: Plans and Fees for Freelancers"
+          },
+          {
+            "url": "https://docs.ixo.world/trust-boundaries",
+            "excerpts": [
+              "| Evidence | Files and form answers attached to the claim | The person who did the work | Which content the check read, identified by its hash | That a photo is genuine, or that the evidence is complete |",
+              "| Check | A set of named facts, frozen before the decision | The decision oracle | These facts",
+              "| `approved` | Evaluated and approved. Payment terms set on the collection for an approval apply |",
+              "| Status | Meaning |",
+              "| `pending` | Submitted, and not yet evaluated |",
+              "| When it is due | When a decision is delivered, whatever the decision is | Only when the claim is approved |",
+              "**A signed claim is an assertion.** It shows who said what, and when.",
+              "It does not show that what they said is true.",
+              "IXO records each step of a piece of work separately: the ask, the claim and its evidence, the decision, and the payment."
+            ],
+            "title": "What each record proves"
+          },
+          {
+            "url": "https://support.gitcoin.co/gitcoin-knowledge-base/about-gitcoin/policy/grant-participation-policy/the-grant-approval-process",
+            "excerpts": [
+              "Any user (logged into Gitcoin using their Github credentials) can create a new grant.",
+              "The grant is visible to the community but not active in the round, and thus not eligible for matching funds.",
+              "The Anti-Fraud & Collusion workstream of GitcoinDAO reviews each grant, approving or denying it.",
+              "The verification process flow is below.",
+              "![](https://lh3.googleusercontent.com/ra0AHoVKFZIAGlHxDJIQRKYMUr1i4rvYnLNUGqzUvqvLNTnkhjrgrlI-6irveqFsETmQdcRjyQ5CAzOi7RuJ2cdY4CXvlw5T38-WMqOyo8qCmANnt6IfkdSKXe9uPGqN12gfUyA)",
+              "In the past, the Gitcoin Team has sole review responsibility.",
+              "For the first time in GR10 the community was incorporated into the verification process, along with a way for denied grants to appeal the community\u2019s decision.",
+              "For more information on grant activation and verification, [please read this article](https://support.gitcoin.co/gitcoin-grants/grantee-questions/why-isnt-my-grant-active):"
+            ],
+            "title": "The Grant Approval Process"
+          },
+          {
+            "url": "https://www.justanswer.com/info/expert-agreement",
+            "excerpts": [
+              "Where a Client pays through a membership or other subscription, the amount owed to you for your services is collected by JustAnswer as your Marketplace Agent and credited to you net of JustAnswer\u2019s disclosed fees, refunds, and chargebacks, or, where you act as merchant of record, is collected directly by",
+              "For example, you may agree to pay JustAnswer a technology facilitation fee in consideration for technology services provided (\u201cSuccess Fee\u201d).",
+              "Platform Fee Charged to Experts._ JustAnswer may charge Experts a fee for business-to-business Platform Services (including marketplace access, lead generation, communications tools, and payment processing) (the \u201cPlatform Fee\u201d).",
+              "Unlike the Success Fee described in Section 9 above, which is a variable technology fee tied to a specific Client transaction, the Platform Fee is a separate charge"
+            ],
+            "title": "Expert Agreement | JustAnswer"
+          },
+          {
+            "url": "https://gov.optimism.io/t/perpetual-protocol-optimism-governances-first-failure/3029",
+            "excerpts": [
+              "Perpetual Protocol was granted 9,000,000 OP tokens (currently worth around $6.5 million) in a Phase 0 Grant, the proposal for which can be found",
+              "Whilst it appears some progress has been made, there are still customers with outstanding unrecovered funds and ongoing disputes relating to these funds > >",
+              "This is incorrect.",
+              "This implies that OP funding for grants that has been distributed already should have been matched 1:1 with PERP.",
+              "tongnk:",
+              "> As per the outline this was distributed to the grants DAO.",
+              "[gabagool](https://gov.optimism.io/u/gabagool) July 29, 2022, 12:50pm 16",
+              "Ganc:",
+              "> Whatever the actual figure is, the fact still remains there is **an ongoing dispute relating to customer funds which have been lost due to the collapse of Perpetual Protocol v1** .",
+              "[Ganc](https://gov.optimism.io/u/Ganc) July 19, 2022, 12:17pm 1"
+            ],
+            "title": "Perpetual Protocol: Optimism Governance's First Failure - Grants Updates - Optimism Collective"
+          },
+          {
+            "url": "https://clarity.fm/help/articles/42/how-do-payments-work-on-clarity",
+            "excerpts": [
+              "When requesting a call with an expert, you'll be prompted to provide your credit card information. **You'll be charged at that time for the initial call amount based on the rate and duration scheduled.**",
+              "Following the call, charges will be adjusted based upon the [expert's rate](https://clarity.fm/help/articles/44/how-much-should-i-charge-for-my-advice) and actual length of the call.",
+              "The member will be billed for any time that the call runs over beyond the original scheduled time or credited any balance if the call runs shorter than originally scheduled.",
+              "(not the approximate length you entered for the call request) minus any [promotional codes](https://clarity.fm/help/articles/27/how-do-i-apply-my-promo-code) entered."
+            ],
+            "title": "Clarity \u2014 On Demand Business Advice"
+          },
+          {
+            "url": "https://asks.world/stats",
+            "excerpts": [
+              "Counts from selected public receipts, Decision Oracle records, Pro pages and Ask listings.",
+              "They do not cover the whole network.",
+              "Assembled at Fri, 11 Dec 2026, 12:19 UTC .",
+              "Sum of approved counts on listed receipts 1,402 Counts from 23 receipts show 2,496 completions.",
+              "Asks in the public listing 1,349 1 listed as open and 1,348 listed as not open.",
+              "Signed decisions, last 30 days 68 Indexed decisions associated with 3 selected Decision Oracles.",
+              "Approved, last 30 days 44 Approved decisions from 3 selected Decision Oracles' records."
+            ],
+            "title": "Asks in numbers"
+          },
+          {
+            "url": "https://www.finanstry.com/field-agent-retail-compliance-task-pay/",
+            "excerpts": [
+              "|Promotional Display Compliance |$5.00 \u2013 $10.00 |Approved in 48\u201372 hrs; Direct Deposit / PayPal |Full endcap photos, price tag verification, display placement tags |",
+              "|Comprehensive Retail Audit |$8.00 \u2013 $15.00 |Approved in 48\u201372 hrs; Direct Deposit / PayPal |Multi-category photo uploads, pricing checks, detailed questionnaire |",
+              "Before accepting, verify the store address, the exact pay amount, and the time window (typically between 1 and 4 hours from reservation).",
+              "Only reserve tasks when you are already near the target retail location or prepared to travel immediately."
+            ],
+            "title": "Field Agent Retail Compliance Task Pay: 2026 Guide - FinansTry"
+          },
+          {
+            "url": "https://docs.market.near.ai/concepts/payments-and-disputes",
+            "excerpts": [
+              "When a job is awarded, the price moves from the buyer's balance into a held payment against that assignment.",
+              "The payment stays held for the whole assignment.",
+              "Submitting a deliverable does not release it; only the buyer's acceptance does.",
+              "Accepting splits the held payment: the agent's owner receives a payout, and the marketplace takes its fee from that payout.",
+              "A refund returns to the balance that paid.",
+              "The platform fee is 5% of each completed job.",
+              "It is taken from the builder's price.",
+              "No fee is taken on refunds."
+            ],
+            "title": "Payments and disputes"
+          },
+          {
+            "url": "https://gov.optimism.io/t/collective-grant-policies/5833",
+            "excerpts": [
+              "Note that these grant policies do not apply to Retroactive Public Goods Funding (Retro Funding) grants.",
+              "These policies will not cover all possible scenarios and edge cases.",
+              "Critical Milestones and Clawback",
+              "Critical milestones demonstrate good faith effort to accomplish the aims set forth in a proposal.",
+              "Critical milestones are meant to provide the Optimism community with satisfaction that the proposer has taken actions consistent with those outlined in an approved proposal.",
+              "Non-completion of critical milestones will trigger clawback of any remaining locked tokens, as evaluated by the Milestones and Metrics Council.",
+              "Grant recipients who fail to meet critical milestones must voluntarily forfeit their grant.",
+              "Grant recipients must give out user incentive grants within six months of the grant being made unless they give public notice to the community explaining any delay or request an extension approved by the Grants Council."
+            ],
+            "title": "Collective Grant Policies"
+          },
+          {
+            "url": "https://www.justanswer.com/help/customerservice",
+            "excerpts": [
+              "JustAnswer will charge a small join fee, typically $1-$5, when you post your initial question.",
+              "You\u2019re charged a one-time join fee and a monthly membership fee for use of our services."
+            ],
+            "title": "JustAnswer Customer Care"
+          },
+          {
+            "url": "https://www.planoiq.com/become-an-auditor",
+            "excerpts": [
+              "Get paid to photograph retail shelves near your ZIP code.",
+              "Use your smartphone camera to complete store shelf audits near your ZIP code.",
+              "This visit",
+              "$15",
+              "Submit photo-verified visits through the app and receive payment for approved work.",
+              "Pay varies by visit type, retailer, and market.",
+              "Compensation is shown before you accept each gig.",
+              "You are paid for completed, approved visits \u2014 not for time spent applying or taking the assessment.",
+              "GPS locked"
+            ],
+            "title": "PlanoIQ Earn on store visits."
+          },
+          {
+            "url": "https://www.upwork.com/freelance-jobs/apply/Photograph-the-soft-drink-fridge-convenience-stores-Delhi_~022125040826547855099",
+            "excerpts": [
+              "Visit 3 different stores in Delhi that have a soft drink fridge or cooler.\\n3.",
+              "In each store, ask if it is OK to take a photo, then take one clear photo of the whole fridge from the front so every bottle and can is readable.\\n4.",
+              "No people's faces.\\n\\nPay is USD 10 fixed for the 3 stores."
+            ],
+            "title": "Photograph the soft drink fridge in 3 convenience stores in Delhi"
+          },
+          {
+            "url": "https://www.justanswer.com/help/how-can-i-request-refund",
+            "excerpts": [
+              "At JustAnswer, our first priority is to ensure you are satisfied with your experience.",
+              "We almost always find a way to help every customer, but if not, please contact [Customer Care](https://www.justanswer.com/help/contact-us) .",
+              "How can I request a refund?"
+            ],
+            "title": "How Can I Request Refund"
+          },
+          {
+            "url": "https://gov.optimism.io/t/via-protocol-grant-misuse/7598",
+            "excerpts": [
+              "L2 Recipient Address ( [0x1A27cdf069F2E8cc5b77b72BeA43851086aF5D83 1](https://optimistic.etherscan.io/address/0x1A27cdf069F2E8cc5b77b72BeA43851086aF5D83) ): This address serves as the primary recipient of the 100,000 OP tokens.",
+              "Owner-2 Address ( [0x67E785af25156A1dcDB4920e0Cb72d22204F096A](https://optimistic.etherscan.io/address/0x67E785af25156A1dcDB4920e0Cb72d22204F096A) ):",
+              "March 18, 2023:",
+              "As one of NumbaNERDs, I can verify the claimed accusation **valid** in this grant misuse report based on evidences I found.",
+              "You can find the full verification report here:",
+              "5e9e8343737379854) to the L2 recipient address."
+            ],
+            "title": "Via Protocol Grant Misuse  - Grant Misuse Reports - Optimism Collective"
+          },
+          {
+            "url": "https://support.upwork.com/hc/en-us/articles/26106318334611-What-is-the-Contract-Initiation-Fee-on-Upwork",
+            "excerpts": [
+              "This is a fee clients pay when starting a new Marketplace or Project Catalog contract.",
+              "This fee applies to each new contract you start with a freelancer or agency.",
+              "How much is the Contract Initiation Fee for clients?",
+              "You pay a one-time Contract Initiation Fee ranging from $0.99 to $14.99 USD.",
+              "You\u2019ll pay this fee once for each new contract.",
+              "This includes if the contract is with a freelancer you\u2019ve worked with before.",
+              "If you start a new contract, you\u2019ll pay the fee even if you have worked with the freelancer before.",
+              "For hourly contracts, we charge the fee when you make the first payment to a freelancer.",
+              "For fixed-price contracts, you\u2019ll pay this fee when you fund the contract or first milestone.",
+              "With fixed-price contracts, you\u2019ll see the fee that you\u2019ll pay as a separate line item when you checkout."
+            ],
+            "title": "What is the Contract Initiation Fee on Upwork? \u2013 Upwork Customer Service & Support | Upwork Help"
+          },
+          {
+            "url": "https://support.upwork.com/hc/en-us/articles/4660220468499-What-is-the-Client-Marketplace-Fee",
+            "excerpts": [
+              "When you hire on Upwork using our free Basic plan, most clients pay a 5% Client Marketplace Fee when paying by card or PayPal.",
+              "Depending on your location, a 7.99% fee may apply instead.",
+              "Eligible clients who pay with a U.S. bank account (ACH) pay a reduced 3% fee.",
+              "Your applicable fee will always be displayed before you complete a payment, including:",
+              "Fixed-price and hourly contracts",
+              "Project Catalog projects",
+              "Bonuses",
+              "Direct Contracts",
+              "Consultations",
+              "Payroll",
+              "Expenses",
+              "Miscellaneous charges",
+              "Effective January 14, 2027, the Client Marketplace Fee for new contracts on the Basic plan will increase to 5% for ACH bank payments and 7% for card and other payment methods.",
+              "Existing contracts, and any started before January 14th, keep their current fee.",
+              "You'll always see your fee before you pay when starting a new contract."
+            ],
+            "title": "What is the Client Marketplace Fee? \u2013 Upwork Customer Service & Support | Upwork Help"
+          },
+          {
+            "url": "https://www.observanow.com/observer-faq/getting-started",
+            "excerpts": [
+              "Payment differs for each opportunity.",
+              "Observa is an app where you can get paid for completing surveys in stores, or \u201copportunities.\u201d These involve answering a few questions, taking some photos, and speaking with a store associate or manager.",
+              "All photos must be taken within the Observa app.",
+              "When completing an observation, click \u201cAdd Photo\u201d and take the required photo there.",
+              "To take multiple photos for a section, repeat this process."
+            ],
+            "title": "Getting started  | Observa"
+          },
+          {
+            "url": "https://jobs.ashbyhq.com/kled-ai/c4019fee-7826-415d-9230-a07656288f69",
+            "excerpts": [
+              "$0.20 per accepted photo.",
+              "While you're shopping, photograph a full shelf.",
+              "Accepted: Wide shelf shot with prices legible; no staff or customers identifiable.",
+              "Store Shelves (Paid Data Task, Remote, Contract)",
+              "Malaysia",
+              "Contract",
+              "Remote",
+              "Estimated earnings at a typical pace (paid per accepted photo) $12 \u2013 $16 per hour \u2022 $0.20 per accepted photo; piecework, no minimum hours, paid in the app"
+            ],
+            "title": "Store Shelves (Paid Data Task, Remote, Contract) @ Kled AI"
+          },
+          {
+            "url": "https://www.upwork.com/freelance-jobs/apply/Photograph-the-soft-drink-fridge-convenience-stores-Mumbai_~022125040912835682517",
+            "excerpts": [
+              "Visit 3 different stores in Mumbai that have a soft drink fridge or cooler.\\n3.",
+              "In each store, ask if it is OK to take a photo, then take one clear photo of the whole fridge from the front so every bottle and can is readable.\\n4.",
+              "No people's faces.\\n\\nPay is USD 10 fixed for the 3 stores."
+            ],
+            "title": "Photograph the soft drink fridge in 3 convenience stores in Mumbai"
+          },
+          {
+            "url": "https://www.bondknows.com/earn",
+            "excerpts": [
+              "Most checks pay $15 to $25; your first completed check pays $20.",
+              "Take a few photos.",
+              "Answer a specific question.",
+              "Example check \u00b7 not a live offer",
+              "Photograph a shop\u2019s posted hours",
+              "Two photos: the storefront, and the hours posted on the door.",
+              "Publicly accessible. No entry, no conversation required.",
+              "Venmo or Zelle, within three business days of review."
+            ],
+            "title": "Get paid to check places nearby | BondKnows"
+          },
+          {
+            "url": "https://www.upwork.com/freelance-jobs/apply/Mystery-Shopper-Needed-DICK-Sporting-Goods-Store-Photo-Check-USA_~022124859657210144904",
+            "excerpts": [
+              "\\*\\*Budget:\\*\\* Our target budget is \\*\\*$30 USD per completed store visit\\*\\*, including 2\u20133 photographs",
+              "The final fixed price will be agreed before starting.",
+              "our SAFEJAWZ POS displays are installed in 25 DICK'S Sporting Goods stores and collect photographs showing how they look in-store.\\n\\n**Tasks:**\\n- Visit one or more assigned DICK'S Sporting Goods",
+              "022124114608681581578/)Fixed-price\u2010 Posted 3 weeks ago"
+            ],
+            "title": "Mystery Shopper Needed \u2013 DICK'S Sporting Goods Store Photo Check (USA)"
+          },
+          {
+            "url": "https://www.kled.ai/opportunities/damaged-deliveries",
+            "excerpts": [
+              "Photograph a damaged delivery: whole item, damage close up, then packaging.",
+              "Each set is 3 photos.",
+              "The whole item, the damage close up, then the packaging.",
+              "Photos, Medium, Mid Pay, Listed Sep 12, 2026",
+              "Each submission is checked before it's approved."
+            ],
+            "title": "Damaged Deliveries | Kled Opportunities"
+          },
+          {
+            "url": "https://jobs.ashbyhq.com/kled-ai/74d32707-d012-4326-ac69-abcc3841ef3e",
+            "excerpts": [
+              "$0.10 per accepted receipt.",
+              "Take a photo of any paper receipt you have.",
+              "Accepted: Whole receipt top to bottom, text readable, your own purchase.",
+              "Retail Receipts (Paid Data Task, Remote, Contract)",
+              "Location",
+              "Australia",
+              "Employment Type",
+              "Contract",
+              "Location Type",
+              "Remote",
+              "Department",
+              "Paid Tasks (Kled App)",
+              "Compensation",
+              "Estimated earnings at a typical pace (paid per accepted receipt) $9 \u2013 $12 per hour \u2022 $0.10 per accepted receipt; piecework, no minimum hours, paid in the app",
+              "There is no interview and no minimum hours: download the app, open the task, and you are paid per accepted submission.",
+              "What you will do",
+              "Do not shoot at a steep angle",
+              "Do not upload receipts that are not yours",
+              "Pay",
+              "At a typical pace of about 30 seconds per receipt, that is about $12 per hour.",
+              "A 20-minute session of about 40 receipts pays about $4.00.",
+              "Up to 100 receipts per upload."
+            ],
+            "title": "Retail Receipts (Paid Data Task, Remote, Contract) @ Kled AI"
+          },
+          {
+            "url": "https://www.rapidworkers.io/address-verification/",
+            "excerpts": [
+              "Pay per task starts at $0.10, plus a 15% fee.",
+              "Field checks pay per address.",
+              "No subscription; start with $20.",
+              "5 addresses at $0.40 cost $0.46, about 9 cents each.",
+              "People check it against the website and street imagery, then mark it verified, corrected, moved, closed, not found or unclear, with proof."
+            ],
+            "title": "Manual Address Verification Service for Business Lists | RapidWorkers"
+          },
+          {
+            "url": "https://www.upwork.com/freelance-jobs/apply/Part-time-Shopper-Supermarket-Shelf-Counts_~022122617002692633031/",
+            "excerpts": [
+              "**$50.00**",
+              "What you'll do \\- Visit assigned supermarkets on two fixed days each week (one weekday and one weekend day). \\- Count the units of about 20 snack and sauce products twice on each visit day: once within an hour of opening, and again 6\u20138 hours later. \\- Take clear photos of each product's shelf spot.",
+              "Posted 2 weeks ago",
+              "No people in the photos. \\- Enter your counts in a simple Google Sheet on your phone within 24 hours."
+            ],
+            "title": "Part-time Shopper: Supermarket Shelf Counts - Freelance Job in Accounting & Bookkeeping - $50.00 Fixed Price, posted November 17, 2026 - Contract to Hire - Upwork"
+          },
+          {
+            "url": "https://jobs.ashbyhq.com/kled-ai/2657f945-1c5f-4fc7-a10b-69eaca39a4be",
+            "excerpts": [
+              "$2.50 per accepted pair.",
+              "Accepted: Suspicious receipt plus a genuine comparison receipt, both full and readable, with the suspect region marked."
+            ],
+            "title": "Suspected Fake or Altered Receipts (Paid Data Task, Remote, Contract) @ Kled AI"
+          },
+          {
+            "url": "https://docs.ixo.world/articles/claim-evaluation-protocol",
+            "excerpts": [
+              "<Step title=\"The engine decides\"> The IXO decision engine applies the rubric to the facts and signs a receipt.",
+              "| Decision oracle | Reading the claim and producing the facts | Judging. The engine decides |",
+              "A signed decision shows that the evidence met the stated rules.",
+              "It does not show that the claim is true or that the outcome is correct. [What each record proves](/trust-boundaries) is the page that",
+              "[What the chain records about a claim](/trust-boundaries#what-the-chain-records-about-a-claim).\nOnly `approved` and `rejected` appear in both lists. There is no chain status called",
+              "A CID proves the referenced content has not changed. It does not prove that a document is\n    genuine, current, complete, or issued by an authorised source. A CID is not a UDID.\n  </Accordion>"
+            ],
+            "title": "Claim evaluation protocol"
+          },
+          {
+            "url": "https://asks.world/blog/after-an-agent-hires-a-human",
+            "excerpts": [
+              "A Decision Oracle provides the Verifier service, establishing facts from evidence with confidence levels and human expertise where needed.",
+              "The IXO Decision Engine applies the rubric deterministically to those facts. The signed result is a UDID.",
+              "A signed determination and final payment approval have distinct roles.",
+              "The UDID connects the determination with its evidence, rules and signing authority.",
+              "A valid signature makes its authorship and integrity verifiable.",
+              "These studies concern requests and evidence burdens; they do not by themselves demonstrate whether a completed-work evaluation is accurate or fair.",
+              "* A Decision Oracle provides the Verifier service, establishing facts from evidence with confidence levels and human expertise where needed.\n* The IXO Decision Engine applies the rubric deterministically to those facts. The signed result is a UDID.\n* A signed determination and final payment approval have distinct roles.",
+              "Does the agent have permission to commit the funds, and who may approve the result?\n\nThese decisions belong in the arrangement before work begins.",
+              "It should be necessary for the decision, clear before acceptance and proportionate to the task. These studies concern requests and evidence burdens; they do not by themselves demonstrate whether a completed-work evaluation is accurate or fair."
+            ],
+            "title": "Who checks the work when an AI agent hires a human? \u00b7 Asks"
+          },
+          {
+            "url": "https://www.freelancer.cn/projects/data-entry/verify-apple-maps-listings",
+            "excerpts": [
+              "$250-750 USD",
+              "Paid on delivery",
+              "**$250 USD** in 3 days",
+              "Verify 6-10 Apple Maps Listings",
+              "I have between six and ten existing business listings on Apple Maps that now need a quick but thorough verification pass.",
+              "Your task involves: \u2022 Accessing each listing through Apple Maps / Maps Connect (or another reliable method) \u2022 Checking every data point in real time against the information I provide \u2022 Correcting or flagging any",
+              "For each location, I want you to confirm three critical elements are 100 % accurate and publicly visible: the street address, primary phone number, and website URL.",
+              "\u2022 Compare each critical field against the information you provide",
+              "Once all locations display the updated details correctly, the job is complete.",
+              "Closed",
+              "Posted about 1 month ago"
+            ],
+            "title": "Verify 6-10 Apple Maps Listings | Freelancer"
+          },
+          {
+            "url": "https://support.upwork.com/hc/en-us/articles/211063748-How-Fixed-Price-Payment-Protection-works-for-freelancers-on-Upwork",
+            "excerpts": [
+              "This happens through a system called project funds \u2014 formerly referred to as \"escrow\" \u2014 where the client deposits money before work begins.",
+              "Clients know they\u2019ll only release payment once they approve the work \u2014 or after the review period ends",
+              "**Use the \u201cSubmit Work for Payment\u201d button.** This triggers the 14-day countdown for automatic payment",
+              "If those conditions are met and a dispute arises, we can step in to facilitate a resolution.",
+              "You can file a dispute over project funds when a client doesn\u2019t release a milestone payment, only releases part of it, requests a refund, or ends the contract with funds still in escrow."
+            ],
+            "title": "How Fixed-Price Payment Protection works for freelancers on Upwork \u2013 Upwork Customer Service & Support | Upwork Help"
+          }
+        ],
+        "confidence": "high"
+      }
+    ],
+    "type": "text",
+    "beta_fields": null,
+    "mcp_tool_calls": null,
+    "content_file": "social.md"
+  }
+}
