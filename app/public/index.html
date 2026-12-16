@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ClauseProof — pay per verified answer</title>
+<link rel="stylesheet" href="/styles.css" />
+<meta name="description" content="Ask whether an invoice matches its payment terms. Pay only for an answer that arrives with a receipt anyone can verify." />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">§</span>
+    <div>
+      <div class="wordmark">ClauseProof</div>
+      <div class="tagline">Pay per verified answer</div>
+    </div>
+  </div>
+  <div class="env">
+    <span class="pill pill-devnet">CKB devnet</span>
+    <span class="pill" id="reader-pill">Reader: stub</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Know whether the invoice matches the terms.<br /><span>Pay only if the answer checks out.</span></h1>
+    <p class="lede">
+      Paste a payment clause and an invoice, ask one question, and get a reading with a receipt
+      anchored on CKB. The payment is held until the receipt verifies. If it does not, the money
+      stays with you.
+    </p>
+  </section>
+
+  <div class="grid">
+    <div class="column main">
+
+      <section class="card" id="intake-card">
+        <div class="card-head">
+          <h2>1. The documents</h2>
+          <button class="link" id="load-sample" type="button">Reset sample</button>
+        </div>
+        <label class="field">
+          <span>Payment clause</span>
+          <textarea id="clause" rows="6" spellcheck="false"></textarea>
+        </label>
+        <label class="field">
+          <span>Invoice</span>
+          <textarea id="invoice" rows="6" spellcheck="false"></textarea>
+        </label>
+        <label class="field">
+          <span>Question</span>
+          <input id="question" type="text" />
+        </label>
+        <div class="actions">
+          <button class="primary" id="ask" type="button">Get price — $0.75</button>
+          <span class="hint" id="ask-hint">One answer. One receipt. One payment.</span>
+        </div>
+        <p class="fineprint" id="reader-fineprint">
+          The receipt names the reader that produced the answer, and the signature covers that
+          statement.
+        </p>
+      </section>
+
+      <section class="card hidden" id="answer-card">
+        <div class="card-head">
+          <h2>2. The reading</h2>
+          <span class="pill pill-sim" id="reader-badge">Stub reader · not a model</span>
+        </div>
+        <div class="verdict">
+          <div class="badge" id="verdict-badge">past due</div>
+          <h3 id="verdict-headline"></h3>
+        </div>
+        <dl class="facts">
+          <div><dt>Amount</dt><dd id="fact-amount">—</dd></div>
+          <div><dt>Terms</dt><dd id="fact-terms">—</dd></div>
+          <div><dt>Invoice date</dt><dd id="fact-invoice-date">—</dd></div>
+          <div><dt>Due date</dt><dd id="fact-due-date">—</dd></div>
+        </dl>
+        <ul class="findings" id="findings"></ul>
+        <div class="confidence">
+          <div class="confidence-label"><span>Reader confidence</span><span id="confidence-value">—</span></div>
+          <div class="meter"><div class="meter-fill" id="confidence-bar"></div></div>
+        </div>
+      </section>
+
+      <section class="card hidden" id="receipt-card">
+        <div class="card-head">
+          <h2>3. The receipt</h2>
+          <span class="pill" id="receipt-state">anchored</span>
+        </div>
+        <div class="hash-row">
+          <div>
+            <div class="label">Receipt fingerprint</div>
+            <code class="hash" id="receipt-hash">—</code>
+          </div>
+          <button class="ghost copy" data-copy="receipt-hash" type="button">Copy</button>
+        </div>
+        <div class="hash-row">
+          <div>
+            <div class="label">Network record</div>
+            <code class="hash" id="receipt-tx">—</code>
+          </div>
+          <button class="ghost copy" data-copy="receipt-tx" type="button">Copy</button>
+        </div>
+        <p class="receipt-line" id="receipt-line">—</p>
+
+        <details class="technical">
+          <summary>Technical details for reviewers</summary>
+          <dl class="tech-grid">
+            <div><dt>Capsule hash</dt><dd><code id="tech-capsule">—</code></dd></div>
+            <div><dt>Header version</dt><dd id="tech-version">—</dd></div>
+            <div><dt>Payment hash (offset 9)</dt><dd><code id="tech-payment">—</code></dd></div>
+            <div><dt>Source hash (offset 41)</dt><dd><code id="tech-source">—</code></dd></div>
+            <div><dt>Answer hash (offset 73)</dt><dd><code id="tech-output">—</code></dd></div>
+            <div><dt>Anchor block (offset 105)</dt><dd id="tech-block">—</dd></div>
+            <div><dt>Signed digest</dt><dd><code id="tech-digest">—</code></dd></div>
+            <div><dt>Provider lock args</dt><dd><code id="tech-provider">—</code></dd></div>
+            <div><dt>Frame</dt><dd id="tech-frame">—</dd></div>
+            <div><dt>Reader</dt><dd id="tech-model">—</dd></div>
+          </dl>
+        </details>
+
+        <div class="actions wrap">
+          <button class="secondary" id="verify" type="button">Verify this receipt</button>
+          <button class="danger-ghost" id="tamper" type="button">Try altering the answer</button>
+        </div>
+        <div class="checks hidden" id="checks"></div>
+        <div class="refusal hidden" id="refusal" role="status" aria-live="polite">
+          <div class="refusal-title" id="refusal-title">Refused</div>
+          <p id="refusal-body"></p>
+          <ul id="refusal-reasons"></ul>
+          <p class="refusal-foot">The payment was not released.</p>
+          <button class="link" id="restart" type="button">Start a new check</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="proof-card">
+        <h2>What this proves</h2>
+        <div class="two-col">
+          <div>
+            <h3 class="yes">It does prove</h3>
+            <ul>
+              <li>These answer bytes are the ones the provider signed.</li>
+              <li>The payment hash inside the signed receipt is the one that was paid.</li>
+              <li>The record was not edited after it was anchored.</li>
+              <li>The source and answer hashes match what the receipt commits to.</li>
+              <li>The due date equals the invoice date plus the payment terms, and the verdict agrees with those dates; the receipt script rejects a capsule whose own numbers contradict each other.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="no">It does not prove</h3>
+            <ul>
+              <li>That the answer is correct or legally sound.</li>
+              <li>That a particular model ran: there is no hardware attestation.</li>
+              <li>That the cited document came from a trusted server.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="fineprint" id="proof-reader-note">
+          This is provider accountability, not trustless inference. The signed receipt states which
+          reader produced the answer.
+        </p>
+      </section>
+    </div>
+
+    <aside class="column side">
+      <section class="card sticky" id="payment-card">
+        <div class="price-row">
+          <div>
+            <div class="label">Price for this answer</div>
+            <div class="price">$0.75</div>
+          </div>
+          <div class="price-network">
+            <span id="price-ckb">1 CKB</span>
+            <small>test payment</small>
+          </div>
+        </div>
+
+        <ol class="steps" id="steps">
+          <li data-step="requested"><span class="dot"></span><span>Request priced</span></li>
+          <li data-step="held"><span class="dot"></span><span>Payment held</span></li>
+          <li data-step="reading"><span class="dot"></span><span>Reading the documents</span></li>
+          <li data-step="anchored"><span class="dot"></span><span>Receipt anchored</span></li>
+          <li data-step="verified"><span class="dot"></span><span>Receipt verified</span></li>
+          <li data-step="paid"><span class="dot"></span><span>Payment released</span></li>
+        </ol>
+
+        <div class="paybox">
+          <div class="label">Payment request</div>
+          <code class="request" id="request-address">Waiting for a question…</code>
+          <button class="ghost copy" id="copy-request" type="button" disabled>Copy request</button>
+        </div>
+
+        <button class="primary wide" id="pay" type="button" disabled>Pay 1 CKB on devnet</button>
+        <button class="secondary wide hidden" id="release" type="button" disabled>Release payment</button>
+        <p class="hint" id="pay-hint">The pay button covers the two local Fiber nodes that act as payer and payee in this demo.</p>
+
+        <div class="status-line" id="status-line" role="status" aria-live="polite">Ready when you are.</div>
+        <p class="fineprint">
+          Held through a Fiber hold invoice. The payee cannot collect until the receipt verifies.
+        </p>
+      </section>
+
+      <section class="card disclosure">
+        <h2>Demo disclosure</h2>
+        <dl>
+          <div><dt>Network</dt><dd>CKB devnet, not mainnet</dd></div>
+          <div><dt>Reader</dt><dd id="reader-dd">Deterministic stub; no model call in this build</dd></div>
+          <div><dt>Payment</dt><dd>1 CKB test token across two local Fiber nodes; not real money</dd></div>
+          <div><dt>Attestation</dt><dd>Provider signature only; no TEE, no trustless inference</dd></div>
+          <div><dt>On-chain checks</dt><dd>Framing, provider signature, and the receipt's own arithmetic and verdict consistency (capsule v3)</dd></div>
+          <div><dt>Trust</dt><dd>Both Fiber nodes and the provider key are run by the same demo operator</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div>ClauseProof · reference product for the Inference VM build · 2026</div>
+  <div>The receipt is the product. The toolkit underneath is documented in the repo.</div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

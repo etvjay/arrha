@@ -1,0 +1,10 @@
+{
+  "tx_hash": "0x8daf82f60ed310032a3ed5127030e9340c753f5817bafb2e4059149bec057dbd",
+  "outpoint": "[object Object]",
+  "frame_bytes": 1321,
+  "type_code_hash": "0x92afd00dca722c7bd572eb3674da6a32bdf9a68c8bbafd4388df44f228293ee5",
+  "type_hash_type": "data2",
+  "provider_lock_args": "0xdfa85b0130547baae20e4ea3cda2e11967da6b7f",
+  "tampered_rejected": true,
+  "tampered_reason": "Client request error TransactionFailedToVerify: Verification failed Script(TransactionScriptError { source: Outputs[0].Type, cause: ValidationFailure: see error code 10 on page https://nervosnetwork.github.io/ckb-script-error-codes/by-data-hash/92afd00dca722c7bd572eb3674da6a32bdf9a68c8bbafd4388df44f228293ee5.html#10 })"
+}

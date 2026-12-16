@@ -1,0 +1,12 @@
+node_modules/
+app/node_modules
+demo/node_modules
+app/data/sessions/
+target/
+build/
+*.key
+.env
+.env.*
+!/.env.example
+*.log
+data/shot-*.png

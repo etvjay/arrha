@@ -1,0 +1,21 @@
+{
+  "name": "sandbox",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@ckb-ccc/connector-react": "^2.3.2",
+    "@ckb-ccc/core": "^1.25.0",
+    "@ckb-ccc/fiber": "^0.0.0-canary-20260505020844",
+    "@ckb-ccc/shell": "^1.4.1",
+    "@ckb-ccc/spore": "^1.6.18",
+    "@ckb-ccc/udt": "^0.2.18"
+  }
+}

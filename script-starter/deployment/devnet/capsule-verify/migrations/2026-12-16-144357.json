@@ -1,0 +1,12 @@
+{
+  "cell_recipes": [
+    {
+      "name": "capsule-verify",
+      "tx_hash": "0xadc9d6862445b0f35a2f753b80b62b58ba48bbaca03939bc5917e3acadf7b5b2",
+      "index": 0,
+      "occupied_capacity": 12805600000000,
+      "data_hash": "0xd22c08a0ae45a94f3842c18c4f73ac9147274e3d447f0d0f8cda42c4f1732fd7"
+    }
+  ],
+  "dep_group_recipes": []
+}

@@ -1,0 +1,4 @@
+{
+  "rejected": true,
+  "reason": "Client request error TransactionFailedToVerify: Verification failed Script(TransactionScriptError { source: Outputs[0].Type, cause: ValidationFailure: see error code 10 on page https://nervosnetwork.github.io/ckb-script-error-codes/by-data-hash/92afd00dca722c7bd572eb3674da6a32bdf9a68c8bbafd4388df44f228293ee5.html#10 })"
+}

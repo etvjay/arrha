@@ -1,0 +1,6 @@
+{
+  "capsule_outpoint": "0x8daf82f60ed310032a3ed5127030e9340c753f5817bafb2e4059149bec057dbd00000000",
+  "rewrite_capsule_hash": "0xeaf8f26bf6faf9e854b431679041e4718df7341429a847409d906f6b71abd9df",
+  "rejected": true,
+  "reason": "Client request error TransactionFailedToVerify: Verification failed Script(TransactionScriptError { source: Inputs[0].Type, cause: ValidationFailure: see error code 11 on page https://nervosnetwork.github.io/ckb-script-error-codes/by-data-hash/92afd00dca722c7bd572eb3674da6a32bdf9a68c8bbafd4388df44f228293ee5.html#11 })"
+}

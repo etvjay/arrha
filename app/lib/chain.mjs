@@ -1,0 +1,198 @@
+// Devnet chain access: the deployed capsule-verify type script, typed anchoring,
+// read-back, and a dry run that proves a tampered receipt is rejected.
+import fs from "node:fs";
+import { ccc } from "@ckb-ccc/core";
+
+const RPC_URL = process.env.CKB_RPC_URL ?? "http://127.0.0.1:8114";
+
+// Devnet uses a non-default secp256k1 cell dep; without this override lock
+// validation fails with -31 (ERROR_PUBKEY_BLAKE160_HASH).
+const DEVNET_SECP_OUTPOINT = {
+  txHash: "0xd4db254e9012470a7d7cb3035f164dc2c9968884005fe09a4072ce692c770818",
+  index: 0,
+};
+
+export const CODE_HASH = process.env.CAPSULE_CODE_HASH ?? "0xd22c08a0ae45a94f3842c18c4f73ac9147274e3d447f0d0f8cda42c4f1732fd7";
+export const CODE_OUTPOINT = {
+  txHash: process.env.CAPSULE_CODE_TX ?? "0xadc9d6862445b0f35a2f753b80b62b58ba48bbaca03939bc5917e3acadf7b5b2",
+  index: 0,
+};
+export const NETWORK = "ckb-devnet";
+
+const FEE = 200_000n;
+const SHANNON = 100_000_000n;
+const CAPSULE_OVERHEAD_BYTES = 400n;
+const MIN_CHANGE = 100n * SHANNON;
+const FUNDING_CEILING = 500_000n * SHANNON;
+const PROVIDER_KEY_PATH = process.env.PROVIDER_KEY_PATH ?? new URL("../../demo/provider.key", import.meta.url);
+
+export async function makeClient() {
+  const base = new ccc.ClientPublicTestnet({ url: RPC_URL });
+  const scripts = JSON.parse(JSON.stringify(base.scripts));
+  scripts[ccc.KnownScript.Secp256k1Blake160].cellDeps[0].cellDep.outPoint = DEVNET_SECP_OUTPOINT;
+  return new ccc.ClientPublicTestnet({ url: RPC_URL, scripts });
+}
+
+export function providerKey() {
+  return fs.readFileSync(PROVIDER_KEY_PATH, "utf8").trim();
+}
+
+export async function providerSigner(client) {
+  return new ccc.SignerCkbPrivateKey(client, providerKey());
+}
+
+export async function tip() {
+  const client = await makeClient();
+  const header = await client.getTipHeader();
+  return { client, number: header.number, hash: header.hash };
+}
+
+async function fundingCells(client, lock) {
+  const cells = [];
+  for await (const cell of client.findCells(
+    { script: lock, scriptType: "lock", scriptSearchMode: "exact" },
+    "asc",
+    100,
+  )) {
+    if (cell.cellOutput.type) continue; // never spend a typed cell
+    if (cell.outPoint.txHash === CODE_OUTPOINT.txHash) continue; // never spend the verifier
+    if (cell.cellOutput.capacity > FUNDING_CEILING) continue;
+    // A plain cell with data is not change: it may be a recorded demo capsule.
+    const live = await client.getCellLive(cell.outPoint, true);
+    if (!live || live.outputData !== "0x") continue;
+    cells.push(live);
+  }
+  return cells.sort((a, b) => (a.cellOutput.capacity < b.cellOutput.capacity ? -1 : 1));
+}
+
+function buildAnchorTx({ cell, frame, lock, type }) {
+  const dataHex = ccc.hexFrom(frame);
+  const capsuleCapacity = BigInt(frame.length) * SHANNON + CAPSULE_OVERHEAD_BYTES * SHANNON;
+  const remaining = cell.cellOutput.capacity - capsuleCapacity - FEE;
+  const outputs = [];
+  const outputsData = [];
+
+  if (remaining >= MIN_CHANGE) {
+    outputs.push({ capacity: capsuleCapacity, lock, type });
+    outputsData.push(dataHex);
+    outputs.push({ capacity: remaining, lock });
+    outputsData.push("0x");
+  } else if (remaining >= 0n) {
+    outputs.push({ capacity: capsuleCapacity + remaining, lock, type });
+    outputsData.push(dataHex);
+  } else {
+    return undefined;
+  }
+
+  const tx = ccc.Transaction.from({
+    inputs: [{ previousOutput: cell.outPoint }],
+    cellDeps: [ccc.CellDep.from({ outPoint: ccc.OutPoint.from(CODE_OUTPOINT), depType: "code" })],
+    outputs,
+    outputsData,
+  });
+  return tx;
+}
+
+// Anchoring spends real cells; serialize so two requests cannot pick the same
+// funding cell when the provider is serving more than one visitor.
+let anchorQueue = Promise.resolve();
+function serialized(task) {
+  const next = anchorQueue.then(task, task);
+  anchorQueue = next.catch(() => {});
+  return next;
+}
+
+export function anchorFrame(frame) {
+  return serialized(async () => {
+    const client = await makeClient();
+    const signer = await providerSigner(client);
+    const address = await signer.getAddressObjSecp256k1();
+    const lock = address.script;
+    const type = ccc.Script.from({ codeHash: CODE_HASH, hashType: "data2", args: lock.args });
+
+    const cells = await fundingCells(client, lock);
+    const capsuleCapacity = BigInt(frame.length) * SHANNON + CAPSULE_OVERHEAD_BYTES * SHANNON;
+    const pick = cells.find((c) => c.cellOutput.capacity >= capsuleCapacity + FEE + MIN_CHANGE)
+      ?? cells.slice().reverse().find((c) => c.cellOutput.capacity >= capsuleCapacity + FEE);
+    if (!pick) {
+      throw Object.assign(new Error("not enough capacity to anchor this receipt"), {
+        code: "INSUFFICIENT_CAPACITY",
+        detail: {
+          frameBytes: frame.length,
+          neededShannons: (capsuleCapacity + FEE).toString(),
+          availableShannons: cells.reduce((sum, c) => sum + c.cellOutput.capacity, 0n).toString(),
+        },
+      });
+    }
+
+    const tx = buildAnchorTx({ cell: pick, frame, lock, type });
+    if (!tx) throw Object.assign(new Error("funding cell is too small"), { code: "INSUFFICIENT_CAPACITY" });
+
+    const signed = await signer.signTransaction(tx);
+    const txHash = await client.sendTransaction(signed);
+    await client.waitTransaction(txHash, 0, 60_000);
+    const outpoint = { txHash, index: 0 };
+    const live = await client.getCellLive(outpoint, true);
+    if (!live) throw Object.assign(new Error("anchored record is not live"), { code: "CELL_NOT_FOUND" });
+
+    return {
+      txHash,
+      outpoint,
+      capacity: live.cellOutput.capacity,
+      frameBytes: frame.length,
+      typeArgs: lock.args,
+    };
+  });
+}
+
+export async function fetchFrame(outpoint) {
+  const client = await makeClient();
+  const cell = await client.getCellLive(ccc.OutPoint.from(outpoint), true);
+  if (!cell) throw Object.assign(new Error("receipt record not found on the network"), { code: "CELL_NOT_FOUND" });
+  return {
+    frame: Buffer.from(ccc.bytesFrom(cell.outputData)),
+    type: cell.cellOutput.type ? ccc.Script.from(cell.cellOutput.type) : null,
+    capacity: cell.cellOutput.capacity,
+  };
+}
+
+function scriptCodeFromError(error) {
+  if (typeof error?.errorCode === "number") return error.errorCode;
+  const match = String(error?.message ?? "").match(/error code (-?\d+)/);
+  return match ? Number(match[1]) : null;
+}
+
+/** Validate a frame against the deployed script without broadcasting it. */
+export async function dryRunFrame(frame) {
+  const client = await makeClient();
+  const signer = await providerSigner(client);
+  const address = await signer.getAddressObjSecp256k1();
+  const lock = address.script;
+  const type = ccc.Script.from({ codeHash: CODE_HASH, hashType: "data2", args: lock.args });
+  const cells = await fundingCells(client, lock);
+  const capsuleCapacity = BigInt(frame.length) * SHANNON + CAPSULE_OVERHEAD_BYTES * SHANNON;
+  const pick = cells.find((c) => c.cellOutput.capacity >= capsuleCapacity + FEE + MIN_CHANGE)
+    ?? cells.slice().reverse().find((c) => c.cellOutput.capacity >= capsuleCapacity + FEE);
+  if (!pick) throw Object.assign(new Error("not enough capacity for a dry run"), { code: "INSUFFICIENT_CAPACITY" });
+
+  const tx = buildAnchorTx({ cell: pick, frame, lock, type });
+  const signed = await signer.signTransaction(tx);
+  try {
+    const cycles = await client.sendTransactionDry(signed);
+    return { accepted: true, cycles: cycles?.toString?.() ?? String(cycles) };
+  } catch (error) {
+    return {
+      accepted: false,
+      scriptCode: scriptCodeFromError(error),
+      message: String(error?.message ?? error).split("\n")[0],
+      source: error?.source,
+    };
+  }
+}
+
+export async function providerAddress(client) {
+  client ??= await makeClient();
+  const signer = await providerSigner(client);
+  const address = await signer.getAddressObjSecp256k1();
+  return { address: address.toString(), lock: address.script };
+}

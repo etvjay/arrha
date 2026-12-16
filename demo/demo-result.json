@@ -1,0 +1,9 @@
+{
+  "payment_hash": "0x8c013085b948e53d5b46308157e9faf806ccbf820017a2f559b7a006044ae345",
+  "anchor_tx": "0xdd95220937579c742582a6bdaa962af3eb8d76293c8aab5675359aa6b16ded07",
+  "outpoint": "0xdd95220937579c742582a6bdaa962af3eb8d76293c8aab5675359aa6b16ded0700000000",
+  "capsule_hash": "0xe4fa595b448d29d81e337b6b1680d62856cdc7fb69253fef61f3cfd34bf08190",
+  "anchored_verify": true,
+  "tampered_verify": false,
+  "settled": true
+}

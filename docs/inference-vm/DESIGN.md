@@ -1,0 +1,220 @@
+# Inference VM — toolkit design
+
+Status: design only. Nothing in `packages/` exists yet; this document is the build target.
+Author: session ending 2026-12-16. Companion docs: `API.md`, `ECONOMICS.md`, `SUBMISSION.md`,
+`HANDOFF.md`.
+
+## 1. What the toolkit is
+
+A library for building products where **payment is released only for a verified answer**.
+
+Three roles:
+
+- **Provider** runs a model, signs a capsule that commits to the answer, the cited source bytes,
+  the model revision, an anchor block and a payment hash, then anchors it in a CKB cell.
+- **Consumer** pays through a Fiber hold invoice, verifies the capsule against the invoice, and
+  settles only if it passes.
+- **Contract** reads the capsule's fixed header (payment hash, source hash, output hash, anchor
+  block) and enforces its own agreement rule without parsing JSON or trusting the reader.
+
+The toolkit packages the three surfaces that make that repeatable: `provider`, `consumer`,
+`verify`. The CKB type script (`capsule-verify`) is the enforcement layer and already exists.
+
+Positioning rule, for anything user-facing: the **product** is "pay per verified answer", the
+toolkit is the layer underneath. Do not lead a product submission with "SDK".
+
+## 2. Goals and non-goals
+
+Goals:
+
+1. A provider can go from "answer computed" to "capsule anchored" in a few calls.
+2. A consumer can go from "invoice" to "settled only on verified capsule" in a few calls, with a
+   hard failure path.
+3. A contract author can rely on fixed header offsets and a stable error-code table.
+4. The package is usable by someone who has never seen this repo: `npm install`, typed API,
+   quickstart, and a runnable example.
+
+Non-goals (state these in the docs, they are not oversights):
+
+- No model hosting, prompt orchestration or retrieval pipeline. The provider supplies the answer
+  and the source bytes.
+- No trustless inference. No TEE in the reference deployment, so trust is provider-accountable.
+- No custody, no wallet UI, no key management beyond accepting a signing key or a CCC signer.
+- No mainnet deployment configuration until the script is audited.
+
+## 3. Trust model
+
+| Claim | Proven by | Not proven |
+|---|---|---|
+| These bytes are what the provider signed | type script: recovered pubkey hash equals type args | that the provider is honest |
+| The payment hash in the header is the one paid | Fiber hold invoice + header inside the signed digest | that the price was fair |
+| The capsule was not edited after anchoring | type script: input capsule must reappear with identical data | that the provider did not create a second, different capsule |
+| Source bytes were the ones cited | source hash in header, signed | that the source is authentic (no TLS attestation) |
+| The answer follows from the source | nothing | correctness, legal meaning, model compliance |
+
+Consumers get attribution and evidence, not truth. Every user-facing doc says this once, plainly.
+
+## 4. Data formats
+
+### 4.1 Frame (on-chain cell data, version 2)
+
+```
+0        4     5          9          41         73         105      113
++--------+-----+----------+----------+----------+----------+--------+---------------+----+
+| "ICAP" | ver | body_len | payment  | source   | output   | anchor | body          |sig |
++--------+-----+----------+----------+----------+----------+--------+---------------+----+
+```
+
+- `ver` = 2, `body_len` u32 LE, max 64 KiB.
+- `payment_hash`, `source_hash`, `output_hash` are 32 bytes each; `anchor` is u64 LE.
+- The signed digest is `blake2b256(header || body)` with CKB blake2b (personalization
+  `ckb-default-hash`), matching `@ckb-ccc/core`'s `HasherCkb` and `ckb-hash` on-chain.
+- Signature is 65 bytes `r || s || recid` over that digest (secp256k1, no prehashing).
+- Type script args are the provider's lock args: `blake160(compressed pubkey)`, 20 bytes.
+
+### 4.2 Capsule body (canonical JSON, sorted keys)
+
+Schema `inference-capsule/0`. Required fields: `schema`, `created_at`, `provider.pubkey`,
+`provider.lock_args`, `model.id`, `model.revision`, `request.prompt_hash`, `sources[]` with
+`content_hash`, `anchor.block_number`, `anchor.block_hash`, `output.hash`, `output.summary`,
+`payment.payment_hash`, `payment.amount_shannons`, `attestation.type`.
+
+`attestation.type` is `provider-signature` today; `quote_hash` stays null until a TEE exists.
+
+Canonicalization: recursive key sort, no whitespace, JSON string escaping. The header fields are
+derived from the body at signing time; after that the **header is authoritative for contracts**.
+Document that the JSON is evidence and the header is the commitment.
+
+## 5. Modules
+
+Target layout under `packages/inference-vm/`:
+
+| File | Responsibility | Source of truth today |
+|---|---|---|
+| `src/canonical.js` | canonical JSON, blake2b256/blake160 wrappers | `demo/capsule-lib.mjs` |
+| `src/frame.js` | header build/parse, frame encode/decode | `demo/capsule-lib.mjs` |
+| `src/sign.js` | sign/verify with secp256k1 recovered signatures | `demo/capsule-lib.mjs` |
+| `src/provider.js` | build capsule body, sign, encode frame | `demo/demo.mjs` step 3 |
+| `src/chain.js` | anchor frame in a typed cell, fetch cell, devnet script override | `demo/anchor-lib.mjs`, `demo/anchor-capsule.mjs` |
+| `src/fiber.js` | hold invoice, pay, wait, settle, invoice status | `demo/demo.mjs` (CLI), replace with `@ckb-ccc/fiber` |
+| `src/consumer.js` | verify frame, gate settlement, return receipt | `demo/demo.mjs` steps 5-6 |
+| `src/errors.js` | typed errors, script error code table | `contracts/capsule-verify/src/main.rs` |
+| `src/index.js` | public exports | — |
+| `index.d.ts` | hand-written declarations (no build step) | — |
+
+Dependencies: `@ckb-ccc/core`, `@ckb-ccc/fiber` (canary, pinned exactly), `@noble/curves`
+(secp256k1). ESM only, Node 20+. No bundler, no compile step: ship JS + `.d.ts` so the package
+audits as source.
+
+Why `@ckb-ccc/fiber` rather than shelling out to `fnn-cli`: the SDK exposes typed
+`newInvoice`, `getInvoice`, `settleInvoice`, `sendPayment`, `getPayment` over the node's JSON-RPC
+and serializes bigints correctly. `newInvoice` takes a **payment preimage**, not a hash, and
+derives the hash with `ckb_hash` by default, which matches the on-chain digest function.
+
+## 6. Flows
+
+### 6.1 Happy path
+
+```
+consumer                      provider                     CKB                 Fiber
+   |  request (prompt, source)     |                          |                    |
+   |----------------------------->|                          |                    |
+   |                              | newInvoice(preimage)     |                    |
+   |                              |----------------------------------------------->|
+   |  invoice address             |                          |                    |
+   |<-----------------------------|                          |                    |
+   |  pay invoice                 |                          |                    |
+   |---------------------------------------------------------------------------->|
+   |                              | fetch + hash source      |                    |
+   |                              | run model -> output      |                    |
+   |                              | build body -> sign       |                    |
+   |                              | anchor frame             |                    |
+   |                              |----------------------------------------------->|
+   |  frame + outpoint            |                          |                    |
+   |<-----------------------------|                          |                    |
+   |  read cell, verify frame     |                          |                    |
+   |  header.payment_hash == invoice.payment_hash             |                    |
+   |  settle(preimage)            |                          |                    |
+   |---------------------------------------------------------------------------->|
+```
+
+### 6.2 Failure path
+
+If verification fails (digest, provider args, payment hash, source hash, output hash), the
+consumer does **not** settle. The invoice expires and the provider is unpaid. The SDK's
+`settleOnVerified` must make this the default and require an explicit opt-out flag to settle
+anything unverified.
+
+## 7. Configuration
+
+| Setting | Devnet (today) | Testnet | Mainnet |
+|---|---|---|---|
+| CKB RPC | `http://127.0.0.1:8114` (proxy `:28114`) | public node | own node |
+| Script code hash | `0x92af…3ee5` (v2, `data2`) | redeploy, no public hash yet | not deployed |
+| Secp cell dep | devnet outpoint override required | default `KnownScript` | default |
+| Fiber currency | `Fibd` | `Fibt` / `Fibb` | per asset |
+| Fiber endpoints | `:21714` payer, `:21715` payee | own nodes | own nodes |
+
+The devnet secp override is not optional: without it, lock validation fails with `-31`
+(`ERROR_PUBKEY_BLAKE160_HASH`). `src/chain.js` must expose it as a first-class option, not a
+hack buried in a demo.
+
+## 8. Errors
+
+Two layers, kept separate in the API:
+
+- **SDK errors** (`InferenceVmError` with `code`): `FRAME_INVALID`, `BODY_INVALID`,
+  `DIGEST_MISMATCH`, `SIGNATURE_INVALID`, `PROVIDER_MISMATCH`, `PAYMENT_HASH_MISMATCH`,
+  `SOURCE_HASH_MISMATCH`, `OUTPUT_HASH_MISMATCH`, `PAYMENT_NOT_INFLIGHT`, `SETTLE_FAILED`,
+  `INSUFFICIENT_CAPACITY`, `CELL_NOT_FOUND`.
+- **Script errors** (i8 exit codes the chain returns): 1 system, 5 bad args, 6 bad magic, 7 bad
+  version, 8 bad length, 9 bad signature, 10 provider mismatch, 11 capsule mutated, 12 missing
+  capsule, 13 zeroed header hash.
+
+The docs must show the mapping, because a consumer debugging a rejected transaction sees the
+script code.
+
+## 9. Security notes to carry into the docs
+
+- **Replay:** a capsule is bound to a payment hash, so reusing it for a second payment fails the
+  header comparison. Do not weaken this to "any capsule proves any payment".
+- **Expiry:** hold invoices expire; the SDK waits for `Inflight` before settling and surfaces
+  invoice expiry as an error rather than hanging.
+- **Provider rotation:** the provider identity is in the type args; rotating keys means a new
+  type args value and new capsules. No revocation registry yet; that is roadmap.
+- **Keys:** the provider key in this repo is a devnet key. The package must never log a private
+  key, and must accept a CCC signer for deployments that keep keys elsewhere.
+- **Anchor cost:** 1 CKB per byte. A 1.3 KB frame locks ~1.4 KB of capacity; document the
+  economics so integrators do not discover it in production.
+- **Deployment hazard:** never fund an anchor from the code cell. Spending it destroys the
+  deployment and makes typed capsules unspendable. The chain module filters candidate cells.
+
+## 10. Testing plan
+
+- Unit: canonicalization stability, digest vectors, frame round-trip, header tamper, body tamper,
+  wrong provider, truncated frame, expected-hash mismatches.
+- Gate: `settleOnVerified` calls settle only on pass, never on fail (fake Fiber client).
+- Integration (env-gated): anchor against devnet, read back, verify; reject a tampered frame;
+  create a hold invoice, pay, settle. Skip when `CKB_RPC_URL` / `FIBER_*` are unset.
+- Contract: the existing `ckb-testtool` suite (7 tests) is the reference; the package must not
+  duplicate it, only call it in CI.
+
+## 11. Packaging and release
+
+- `package.json`: `"name": "inference-vm"`, `"version": "0.1.0"`, `"type": "module"`,
+  `"exports": { ".": { "import": "./src/index.js", "types": "./index.d.ts" } }`, `files` limited
+  to `src`, `index.d.ts`, `README.md`, `LICENSE`, `CHANGELOG.md`.
+- `engines.node >= 20`.
+- `CHANGELOG.md` starts at 0.1.0 with the v2 frame contract.
+- Publish only with explicit approval; for the hackathon, `npm pack` and hand judges the tarball
+  plus a private repo link satisfies "code privately available".
+- Semver rule: any change to header offsets, digest composition or error codes is a major bump,
+  because contracts hardcode those.
+
+## 12. Roadmap after 0.1
+
+1. `0.2`: provider-side HTTP service helper (request, invoice, anchor, respond) so a provider is
+   a single process.
+2. `0.3`: contract-side helper crate + example escrow that reads header offsets.
+3. `0.4`: bonded optimistic challenge (stake, dispute window) to move beyond pure provider trust.
+4. `1.0`: optional TEE attestation path, `attestation.type = tee-quote` with `quote_hash`.
