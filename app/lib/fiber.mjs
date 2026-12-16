@@ -9,15 +9,22 @@ const run = promisify(execFile);
 const FNN_BIN = process.env.FNN_BIN ?? "/root/.fiber/fnn-cli";
 export const PAYER_RPC = process.env.FIBER_PAYER_RPC ?? "http://127.0.0.1:21714";
 export const PAYEE_RPC = process.env.FIBER_PAYEE_RPC ?? "http://127.0.0.1:21715";
+// The supplier runs on its own node so the money is paid to the party that is
+// owed it, not to the provider that wrote the receipt.
+export const SUPPLIER_RPC = process.env.FIBER_SUPPLIER_RPC ?? "http://127.0.0.1:21716";
 export const CURRENCY = process.env.FIBER_CURRENCY ?? "Fibd";
 
-async function cli(url, args) {
+async function cli(url, args, { raw = false } = {}) {
   try {
-    const { stdout } = await run(FNN_BIN, ["-u", url, ...args, "-o", "json"], {
+    const extra = raw ? ["-o", "json", "--raw-data"] : ["-o", "json"];
+    const { stdout } = await run(FNN_BIN, ["-u", url, ...args, ...extra], {
       timeout: 20_000,
       maxBuffer: 8 * 1024 * 1024,
     });
-    return JSON.parse(stdout);
+    const payload = JSON.parse(stdout);
+    // --raw-data returns the JSON-RPC envelope; the pretty printer unwraps it and
+    // drops fields such as the invoice status, so reads use the envelope.
+    return raw ? (payload.result ?? payload) : payload;
   } catch (error) {
     const detail = (error.stderr || error.stdout || error.message || "").trim();
     throw new Error(`fiber ${args[0]} ${args[1] ?? ""} failed: ${detail}`);
@@ -26,8 +33,8 @@ async function cli(url, args) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export async function createHoldInvoice({ paymentHash, amountShannons, description, expirySeconds = 900 }) {
-  const result = await cli(PAYEE_RPC, [
+export async function createHoldInvoice({ paymentHash, amountShannons, description, expirySeconds = 900, rpc = PAYEE_RPC }) {
+  const result = await cli(rpc, [
     "invoice", "new_invoice",
     "--amount", amountShannons.toString(),
     "--currency", CURRENCY,
@@ -44,35 +51,35 @@ export async function createHoldInvoice({ paymentHash, amountShannons, descripti
   return { invoiceAddress: address, paymentHash };
 }
 
-export async function sendPayment(invoiceAddress) {
-  const result = await cli(PAYER_RPC, ["payment", "send_payment", "--invoice", invoiceAddress]);
+export async function sendPayment(invoiceAddress, { rpc = PAYER_RPC } = {}) {
+  const result = await cli(rpc, ["payment", "send_payment", "--invoice", invoiceAddress]);
   return result;
 }
 
-export async function paymentStatus(paymentHash) {
-  const result = await cli(PAYER_RPC, ["payment", "get_payment", "--payment-hash", paymentHash]);
+export async function paymentStatus(paymentHash, { rpc = PAYER_RPC } = {}) {
+  const result = await cli(rpc, ["payment", "get_payment", "--payment-hash", paymentHash], { raw: true });
   return result.status;
 }
 
-export async function invoiceStatus(paymentHash) {
-  const result = await cli(PAYEE_RPC, ["invoice", "get_invoice", "--payment-hash", paymentHash]);
+export async function invoiceStatus(paymentHash, { rpc = PAYEE_RPC } = {}) {
+  const result = await cli(rpc, ["invoice", "get_invoice", "--payment-hash", paymentHash], { raw: true });
   return result.status;
 }
 
-export async function settleInvoice({ paymentHash, preimage }) {
-  return cli(PAYEE_RPC, [
+export async function settleInvoice({ paymentHash, preimage, rpc = PAYEE_RPC }) {
+  return cli(rpc, [
     "invoice", "settle_invoice",
     "--payment-hash", paymentHash,
     "--payment-preimage", preimage,
   ]);
 }
 
-export async function waitForPayment({ paymentHash, want = ["Inflight", "Success"], timeoutMs = 90_000, intervalMs = 1_500 }) {
+export async function waitForPayment({ paymentHash, want = ["Inflight", "Success"], timeoutMs = 90_000, intervalMs = 1_500, rpc = PAYER_RPC }) {
   const start = Date.now();
   let last = "unknown";
   while (Date.now() - start < timeoutMs) {
     try {
-      last = await paymentStatus(paymentHash);
+      last = await paymentStatus(paymentHash, { rpc });
     } catch (error) {
       last = `error: ${error.message}`;
     }

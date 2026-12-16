@@ -1,0 +1,146 @@
+{
+  "schema": "settlement-receipt/1",
+  "issued_at": "2026-12-16T23:25:32.086Z",
+  "session": "stmxqrcvpdyrbn44",
+  "sheet": {
+    "outpoint": {
+      "txHash": "0x3b9819a64ea1c2e6b97a5348a0d1925312460da7f33c9a7e97e7fb82d68bcb1e",
+      "index": 0
+    },
+    "digest": "0xa68b0ec15b77559ca4eba9cff07b2ba1d9afef3cabe4fc6352977cb88b168030",
+    "anchor_block": "7971",
+    "frame_bytes": 3210,
+    "header": {
+      "version": 3,
+      "paymentHash": "0xdf0163259c12fc62aaa8ed96176ba20e79e9357ab973c481e44c10cadbbbec74",
+      "sourceHash": "0x2a3aa8dfe9093bce3019fa4bc91cec0f3533188d172aa6474864287bd62dfea3",
+      "outputHash": "0xa68b0ec15b77559ca4eba9cff07b2ba1d9afef3cabe4fc6352977cb88b168030",
+      "anchorBlock": "7971",
+      "frameBytes": 3210,
+      "bodyBytes": 3009
+    },
+    "ratified_by": [
+      {
+        "role": "buyer",
+        "lock_args": "0x391957642c386c81518647bdc605221d9f55ae51",
+        "public_key": "0x03a8f68b2d11d12120b8e1f59cf7da0cc0e8eba1e1f41484a123f256233a13f377"
+      },
+      {
+        "role": "supplier",
+        "lock_args": "0x27cf5f9514e369bf1ef5ecc8941f39c884432479",
+        "public_key": "0x02f19487d89425cd0c5c51cec8bda53b7693d25b2994dc819ffcae20fbe580a0e3"
+      }
+    ],
+    "terms": {
+      "amount": {
+        "cents": 1250000,
+        "rule": "exactly"
+      },
+      "as_of_date": "2026-12-16",
+      "currency": "USD",
+      "delivery": {
+        "condition": "40 pallets delivered to the buyer's depot in Leeds and signed for by the depot supervisor on arrival"
+      },
+      "due": {
+        "days": 30,
+        "rule": "net_days"
+      },
+      "late_fee": {
+        "rule": "none"
+      },
+      "parties": {
+        "buyer": {
+          "name": "Northwind Factors"
+        },
+        "supplier": {
+          "name": "Harbour Logistics"
+        }
+      },
+      "reference": "PO-4417",
+      "schema": "settlement-terms/1",
+      "source": {
+        "compiler": "model:zai-org/GLM-5.3-Flash",
+        "text_hash": "0x2a3aa8dfe9093bce3019fa4bc91cec0f3533188d172aa6474864287bd62dfea3"
+      }
+    },
+    "text": "TERM SHEET PO-4417\n\nBuyer: Northwind Factors\nSupplier: Harbour Logistics\nReference: PO-4417 dated 2026-12-16\n\nAmount: Exactly $12,500.00 USD\nPayment: Net 30 days from the invoice date.\nLate fee: No late fee.\nDelivery: 40 pallets delivered to the buyer's depot in Leeds and signed for by the depot supervisor on arrival\n\nCompiled from: model:zai-org/GLM-5.3-Flash\nCompiled text hash: 0x2a3aa8dfe9093bce3019fa4bc91cec0f3533188d172aa6474864287bd62dfea3\nSheet digest: 0xa68b0ec15b77559ca4eba9cff07b2ba1d9afef3cabe4fc6352977cb88b168030"
+  },
+  "check": {
+    "outpoint": {
+      "txHash": "0x48c271a451a2d5d79bc4aece166caa8b2b7ed3a2b99850d0c325d29cad4a1986",
+      "index": 0
+    },
+    "anchor_block": "7974",
+    "sheet_digest": "0xa68b0ec15b77559ca4eba9cff07b2ba1d9afef3cabe4fc6352977cb88b168030",
+    "verdict": "past_due",
+    "claim": {
+      "amount_cents": 1250000,
+      "as_of": "2027-01-20",
+      "as_of_days": 20838,
+      "due_date": "2027-01-15",
+      "due_days": 20833,
+      "invoice_date": "2026-12-16",
+      "invoice_days": 20803,
+      "terms_days": 30,
+      "verdict": "past_due",
+      "verdict_code": 0
+    },
+    "invoice": {
+      "amount_cents": 1250000,
+      "invoice_date": "2026-12-16",
+      "reader": {
+        "id": "zai-org/GLM-5.3-Flash",
+        "revision": "zai-org/GLM-5.3-Flash",
+        "simulated": false
+      },
+      "stated_terms_days": 30,
+      "text_hash": "0xb443acd8b0af1b477d806c72768925a5bfd6d34f10bc1d07e9cea4c1fb048b19"
+    },
+    "checks": [
+      {
+        "detail": "equals $12,500.00",
+        "id": "amount",
+        "ok": true
+      },
+      {
+        "detail": "2027-01-15 = 2026-12-16 + 30d",
+        "id": "due_date",
+        "ok": true
+      },
+      {
+        "detail": "net 30",
+        "id": "terms",
+        "ok": true
+      }
+    ],
+    "frame_bytes": 2041
+  },
+  "payment": {
+    "rail": "fiber",
+    "payment_hash": "0xdf0163259c12fc62aaa8ed96176ba20e79e9357ab973c481e44c10cadbbbec74",
+    "amount_shannons": "2500000000",
+    "currency": "Fibd",
+    "usd_cents": 1250000,
+    "fx": {
+      "pair": "CKB/USD",
+      "ckb_per_usd": 0.002,
+      "source": "operator constant for the devnet demo, not a market rate"
+    },
+    "payee": {
+      "role": "supplier",
+      "rpc": "http://127.0.0.1:21716"
+    },
+    "invoice_address": "fibd25000000001pcuuvwwfjc6gfw0pmm6vkaqzu8n6hzdfp4dtsv9mv8fml5wqr7pm5y3pz54yjxskg5mcckgm8lwghnzhkuwxx8k4whkyn8kpay897fgtfhp2y9rjyuawm58txknrcrl9y4dv8qv5amz4hnrk3jun929t5ztlxz57szkec4k87nkv7e7zt9wfda9t3am2asxp42x2fkweskzcgpgesgkttyxym3zyxyf9phaznkwhxf5yrrteyw086w54rgamv2lqvgff0ky34p0kvlktd7g2srrtqdrjr5jgjqfnk2fxcw382cfphcfqcqe9al074uq8cafx6ygfktpv785gv4axh4nf4g5c83pphe27a2sqdl3zqu"
+  },
+  "settlement": {
+    "settled": true,
+    "invoice_status": "Paid",
+    "payment_status": "Success",
+    "at": "2026-12-16T23:25:31.582Z"
+  },
+  "not_judged_by_the_chain": [
+    "Whether the work described in the delivery condition was actually done is judged by the parties, not the chain.",
+    "The buyer and supplier keys are demo keys held in the browser; they prove agreement on these bytes, not legal identity.",
+    "The amount and dates are enforced by the deployed verifier, but only for the sheet and checks anchored with it."
+  ]
+}

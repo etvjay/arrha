@@ -8,6 +8,11 @@ build/
 .env
 .env.*
 !/.env.example
+# settlement runs hold demo keys and per-run sessions; keep the receipts that
+# are quoted in docs, drop the rest.
+app/data/keys/
+app/data/settlement/*.json
+!app/data/settlement/stmxqrcvpdyrbn44.receipt.json
 *.log
 data/shot-*.png
 # docker/bin holds the vendored fnn, fnn-cli, ckb and verifier binaries;

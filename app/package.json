@@ -6,7 +6,8 @@
   "description": "Pay per verified answer: a clause and invoice check with a receipt anchored on CKB.",
   "scripts": {
     "start": "node server.mjs",
-    "check": "node --check server.mjs && node --check provider.mjs && node --check lib/chain.mjs && node --check lib/fiber.mjs && node --check lib/model.mjs"
+    "test": "node --test 'test/*.test.mjs'",
+    "check": "node --check server.mjs && node --check provider.mjs && node --check lib/chain.mjs && node --check lib/fiber.mjs && node --check lib/model.mjs && node --check lib/terms.mjs && node --check lib/compiler.mjs && node --check lib/ratify.mjs && node --check lib/sheet.mjs && node --check lib/check.mjs && node --check lib/supplier.mjs && node --check lib/receipt.mjs && node --check cli/settlement.mjs"
   },
   "engines": {
     "node": ">=20"
