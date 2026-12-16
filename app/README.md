@@ -172,3 +172,29 @@ model ran, or that the source was authentic.
   not publish that directory.
 - Do not present this as an SDK. The product is the page and the receipt; the toolkit underneath is
   documented in `../docs/inference-vm/`.
+
+## One container
+
+The image runs the whole stack unattended: CKB devnet, verifier deployment, two Fiber nodes with a
+funded channel, a per-boot provider key and record cell, then the app on `$PORT`.
+
+```bash
+docker build -t clauseproof .
+docker run -p 8801:8801 -e PORT=8801 clauseproof
+```
+
+Cold start reaches healthy in about 95 s (verifier deploy, channel open, provider funding), and 43 s
+after a restart. On a fresh devnet the entrypoint deploys `capsule-verify` itself and exports the new
+outpoint, so the code cell does not need to exist beforehand. The image contains no model key and no
+provider key: pass `MODEL_PROVIDER`, `MODEL_BASE_URL`, `MODEL_ID` and `MODEL_API_KEY` at runtime for
+the real reader, otherwise the labelled stub runs.
+
+Mount a volume at `/app/app/data` to keep sessions across restarts and redeploys. The entrypoint
+writes its logs to `/app/run/` and tails them before exiting non-zero, so a failed boot is readable
+from the platform log stream.
+
+## Hosting
+
+`railway.json` sets the health check to `/api/health` with a 300 s timeout, because the cold start
+takes longer than a default probe allows. Any host that runs a Dockerfile works the same way; the
+only requirements are the port from `$PORT`, outbound network at build time, and the data volume.
