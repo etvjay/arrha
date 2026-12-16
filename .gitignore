@@ -12,3 +12,6 @@ build/
 data/shot-*.png
 # docker/bin holds the vendored fnn, fnn-cli, ckb and verifier binaries;
 # they are committed on purpose so a Docker build needs no downloads.
+
+# local hosting artefacts: logs, tunnel key, current URL
+run/
