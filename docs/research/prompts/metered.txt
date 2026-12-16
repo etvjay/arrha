@@ -1,0 +1,11 @@
+Deep research question: within METERED SERVICES AND PAY-AS-YOU-GO ACCESS, which specific product should this team ship in the remaining 2 days, for which named buyer, at what price, and why would that buyer choose it over the alternatives?
+
+Deliver, with citations and dates:
+1. A shortlist of 5 concrete metered products this primitive could become (each: buyer, job to be done, price, unit of billing, what the receipt changes). Examples to weigh include per-check AP document verification sold to AP automation integrators or BPO outsourcers, per-answer contract review for small firms, per-document KYC or KYB packet checks, per-report conformance or audit checks, and per-call data enrichment.
+2. For each shortlist item: evidence of existing willingness to pay (published per-unit prices from real vendors), the named incumbent, and the specific reason a buyer would pick a receipt-bearing version.
+3. The competitive picture as of late 2026: x402 signed offer/receipt extension, Cairn, Jurat, vet402, Portkey, and any product that verifies per-check output rather than only metering calls. For each, state exactly what its receipt proves and does not prove.
+4. Demand falsification: name 3 cheap tests that could disprove demand within 24 hours (who to ask, what to show, what answer kills the idea).
+5. The winner: one product, one buyer, one price, one sentence pitch, the 2-day build scope, what is mocked, and the strongest argument against it.
+6. A ranking of this area against merchant checkout/commerce and social/community payments for this specific primitive, with reasoning.
+
+Be skeptical. Where evidence is absent, say absent. Do not repeat generic market sizes without tying them to a buyer who pays per unit.

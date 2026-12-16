@@ -1,0 +1,9 @@
+Deep research question: within REGIONAL AND CROSS-BORDER PAYMENTS, is there any honest, shippable 2-day product where a payment is released only after an automated check of trade or payment documents? If not, identify the narrowest corridor-and-document pilot that could follow the hackathon, and what would have to be true.
+
+Deliver, with citations and dates:
+1. Current cost and failure data: World Bank Remittance Prices Worldwide latest quarters for $200 and for SME/B2B, corridor spreads for 3 specific corridors, documentary-credit first-presentation refusal rates from a primary ICC source, and bank discrepancy fee schedules.
+2. The regulatory floor: which licence or authorisation a two-person team would need to move money between two named countries (cite the regulator's own rulebook article), and which functions can be delegated to a licensed partner.
+3. Prior attempts and why they failed: Contour, Marco Polo, we.trade, Bolero, Komgo, Traydstream. Give acquisition or insolvency facts and dates. State what they got right.
+4. Whether any live product releases payment on an automated document check in trade, and how much human review remains (cite product documentation).
+5. Fiber's actual capabilities for this: supported asset types, stablecoin guidance, live corridors, and what a devnet demo can claim without lying.
+6. Verdict: is any version of this buildable in 2 days by 2 people? If yes, the exact pilot. If no, say so plainly, name the area that should take its place, and list the 3 facts that would change the answer.

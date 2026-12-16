@@ -1,0 +1,10 @@
+Deep research question: within SOCIAL AND COMMUNITY PAYMENTS, does a 2-day product exist where payment is held until an objectively checkable piece of work is verified, and how does it avoid being a worse version of Asks (asks.world)?
+
+Deliver, with citations and dates:
+1. A precise account of how Asks works: who funds, who decides, what the signed decision contains, fees, published volume or completion counts, and its stated limits. Include verbatim quotes from its own documentation where they define what approval does and does not prove.
+2. Other escrow-on-acceptance products for paid work or advice (Upwork fixed price, NEAR Agent Market, Clarity.fm, JustAnswer), their fees, and where the decision is human judgement rather than a rule.
+3. Community treasuries and grant programmes: what evidence of work they require, documented fraud or dispute cases with outcomes, and how much human review remains in the payout path.
+4. The objectively checkable task classes where a rule can decide: examples with real prices paid today (data collection, photo verification, address or hours confirmation, receipt or delivery checks). Give per-task prices from real platforms.
+5. Two candidate 2-day products, each with payer, contributor, price, the rule that decides, what the receipt proves, and what is mocked.
+6. Counter-positioning: what we can do that Asks cannot (on-chain claim arithmetic enforced by a script, payment hash inside the signed receipt), and whether a buyer would care.
+7. Verdict: build it, or rank it below metered services. State the strongest reason to skip this area.

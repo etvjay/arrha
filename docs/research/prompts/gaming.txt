@@ -1,0 +1,9 @@
+Deep research question: within GAMING AND DIGITAL GOODS, is there a real 2-day-buildable product where the hold-invoice payment gate and the on-chain claim check are central, or is this area a dead end for this primitive? Answer with evidence, and be willing to say dead end.
+
+Deliver, with citations and dates:
+1. Platform economics that constrain the design: current store commissions, minimum price points and bundling behaviour, and the effective fee on sub-dollar transactions.
+2. Where an auditable result record has monetary value: real-money skill contests, tournament integrity, provably fair systems, publisher anti-cheat. For each, who requires the record, what format they accept, and whether cryptographic proof is accepted or merely tolerated.
+3. Regulatory texts on loot boxes and randomised items that specify record-keeping duties, with the exact obligation and who it binds.
+4. What shipped on Fiber/CKB in gaming in 2025-2026 and what happened to it (include FiberSurvivors, OpenStrike, UTXOPlay, WarSpore, FiberQuest). State honestly how many are testnet prototypes.
+5. Any product where two mutually distrusting players pay each other and a server is the only judge of the result, and what such an organiser currently pays for escrow or refereeing.
+6. Verdict: dead end or narrow niche. If narrow, give the product, the buyer, the price, and the 2-day scope. If dead end, state the single fact that would revive it.

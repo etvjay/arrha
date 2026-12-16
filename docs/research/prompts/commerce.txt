@@ -1,0 +1,9 @@
+Deep research question: within MERCHANT CHECKOUT AND COMMERCE, is there a specific product this team can ship in 2 days where the signed, chain-anchored receipt of a paid check is central to the buyer's workflow rather than decorative? Name it precisely, or argue that this area loses to metered services.
+
+Deliver, with citations and dates:
+1. Three candidate products (e.g. pre-submission chargeback evidence check, invoice-financing document pack check, three-way match exception review for marketplaces). For each: the buyer's name and role, the money at stake per case, the current cost of the manual step, and the evidence the buyer must produce.
+2. Published prices for adjacent tools and services (dispute management percentages and per-dispute fees, document verification per-document prices, AP matching software seat prices), with the vendor and date.
+3. Evidence about whether an independently verifiable record of what was checked changes outcomes or purchase decisions. Include the strongest counter-evidence that buyers only care about delivery proof and platform dashboards.
+4. What is already shipping on Fiber/CKB in commerce (FiberFlow, fiber-checkout, Fiber402, others) and what gap remains that a 2-day build could fill without duplicating them.
+5. The winner, if any: buyer, price, the exact check performed, what the receipt proves, what is mocked, and the top reason it fails.
+6. A direct comparison against the metered-services option (per-check AP document verification sold to an outsourcer), including which has a shorter path to a paying pilot after the hackathon.
