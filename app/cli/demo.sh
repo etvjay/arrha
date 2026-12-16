@@ -5,18 +5,25 @@
 #
 #   MODEL_PROVIDER=openai MODEL_BASE_URL=... MODEL_ID=... MODEL_API_KEY=... ./cli/demo.sh
 #
+# The default fixtures are the case the research supports best: an agency settling
+# the fixed balance of a video job with a freelance studio. See
+# docs/settlement-problem.md for why that trade, and for the cases this product
+# does not fit.
+#
 # Requires: CKB devnet on 127.0.0.1:8114, payer node on 21714, supplier node on
 # 21716 with a channel from the payer, and a provider key at demo/provider.key.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-NEGOTIATION=${NEGOTIATION:-/tmp/neg1.txt}
-INVOICE_PASS=${INVOICE_PASS:-/tmp/inv_pass.txt}
-INVOICE_REFUSE=${INVOICE_REFUSE:-/tmp/inv_terms.txt}
-AS_OF=${AS_OF:-2027-01-20}
-BUYER=${BUYER:-"Northwind Factors"}
-SUPPLIER=${SUPPLIER:-"Harbour Logistics"}
-REFERENCE=${REFERENCE:-PO-4417}
+FIXTURES=${FIXTURES:-cli/fixtures/agency}
+NEGOTIATION=${NEGOTIATION:-$FIXTURES/negotiation.txt}
+INVOICE_PASS=${INVOICE_PASS:-$FIXTURES/invoice-pass.txt}
+INVOICE_REFUSE=${INVOICE_REFUSE:-$FIXTURES/invoice-terms-conflict.txt}
+INVOICE_WRONG_AMOUNT=${INVOICE_WRONG_AMOUNT:-$FIXTURES/invoice-amount-mismatch.txt}
+AS_OF=${AS_OF:-2027-01-06}
+BUYER=${BUYER:-"Northlight Studio"}
+SUPPLIER=${SUPPLIER:-"Ferraro Films Ltd"}
+REFERENCE=${REFERENCE:-KESTREL-01}
 
 step() { printf '\n=== %s ===\n' "$1"; }
 
@@ -43,8 +50,11 @@ node cli/settlement.mjs anchor "$ID" --payment-hash "$PH"
 step "dry run through the deployed verifier"
 node cli/settlement.mjs dryrun "$ID"
 
-step "check refused: invoice states net 60 against a ratified net 30"
+step "check refused: invoice states net 30 against a ratified net 14"
 node cli/settlement.mjs check "$ID" --invoice-file "$INVOICE_REFUSE" --as-of "$AS_OF" || true
+
+step "check refused: invoice adds editing hours the sheet never ratified"
+node cli/settlement.mjs check "$ID" --invoice-file "$INVOICE_WRONG_AMOUNT" --as-of "$AS_OF" || true
 
 step "check passes and anchors"
 node cli/settlement.mjs check "$ID" --invoice-file "$INVOICE_PASS" --as-of "$AS_OF"

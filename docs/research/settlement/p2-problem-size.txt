@@ -1,0 +1,19 @@
+How large and how expensive is the failure of negotiated terms to survive into the invoice and the payment, with hard numbers?
+
+Context: see common.txt in this folder. The product checks an invoice against a term sheet both parties signed, and releases held money only when the check passes.
+
+Quantify, with sources and dates:
+1. Invoice exception and mismatch rates in accounts payable. How often does an invoice fail matching, what causes it, and what does one exception cost in labour and delay? Include first-pass match rates, touchless invoice rates, and cost per invoice.
+2. Payment-term behaviour. Published shares of invoices paid late, average days late, and the effect on suppliers, especially small ones. Include days sales outstanding distributions and the cost of financing the gap.
+3. Deductions, short payments, and disputes. Volumes, recovery rates, and the share caused by terms disagreements rather than quality disputes.
+4. Contract leakage and value erosion. Evidence on how much agreed value is lost between contract signature and payment, including the share of invoices never checked against the contract.
+5. Recovery audit economics. What contingency-fee invoice and freight audit firms recover, what percentage they keep, and how large the market is.
+6. Litigation and arbitration. Case volumes for payment disputes, average duration and cost, and the share involving small claims.
+7. The supplier side: how much time small suppliers spend chasing terms, what late or contested payment does to their working capital, and evidence of them refusing or pricing for bad payers.
+8. Any published estimate of total addressable spend: global B2B invoice volume, value, and the share that is services rather than goods.
+
+Then answer directly:
+- Is this a hair-on-fire problem or a chronic irritant? Cite the strongest evidence for each view.
+- Which single number best proves severity, and which single number most undercuts the pitch?
+- What share of the pain would a terms-verification-and-conditional-release product actually remove, versus the parts caused by process, master data, or fraud?
+Every number needs a URL and a date. Flag estimates that are vendor marketing.

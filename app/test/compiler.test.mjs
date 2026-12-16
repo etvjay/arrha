@@ -147,6 +147,43 @@ test("a model output the validator rejects is sent back as a question", async ()
   assert.ok(result.errors.some((e) => e.code === "amount_invalid"));
 });
 
+test("a delivery condition that wraps across lines is still one condition", async () => {
+  const result = await compileTerms({
+    ...HINTS,
+    negotiation: "Fixed fee USD 2,250 for the final cut. Payment net 14 from the invoice date.\n"
+      + "Delivery: the final cut delivered with both revision rounds included and the\n"
+      + "music licence cleared for web and paid social.",
+  }, stub);
+  assert.equal(result.status, "compiled");
+  assert.equal(
+    result.terms.delivery.condition,
+    "the final cut delivered with both revision rounds included and the music licence cleared for web and paid social",
+  );
+});
+
+test("the caller's reference and parties outrank the model's reading", async () => {
+  const result = await compileTerms({
+    ...HINTS,
+    negotiation: "Subject: Kestrel Foods customer story - final cut confirmed. Fixed fee USD 2,250, net 14.",
+  }, {
+    config: { ...compilerConfig({}), mode: "openai", apiKey: "k" },
+    callModel: async () => ({
+      status: "compiled",
+      terms: {
+        reference: "Kestrel Foods customer story - final cut confirmed",
+        currency: "USD",
+        parties: { buyer: { name: "Northlight" }, supplier: { name: "Ferraro Films" } },
+        amount: { cents: 225_000, rule: "exactly" },
+        due: { rule: "net_days", days: 14 },
+        delivery: { condition: "the final cut" },
+      },
+    }),
+  });
+  assert.equal(result.status, "compiled");
+  assert.equal(result.terms.reference, "PO-4417");
+  assert.equal(result.terms.parties.supplier.name, "Harbour Logistics");
+});
+
 test("a model failure falls back to the deterministic read and says so", async () => {
   const result = await compileTerms({
     ...HINTS,

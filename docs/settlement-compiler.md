@@ -25,7 +25,7 @@ is one uninterrupted devnet execution of all of them.
 ```bash
 cd app
 node cli/settlement.mjs compile --negotiation-file neg.txt \
-  --buyer "Northwind Factors" --supplier "Harbour Logistics" --reference PO-4417
+  --buyer "Northlight Studio" --supplier "Ferraro Films Ltd" --reference KESTREL-01
 node cli/settlement.mjs ratify <id>
 node cli/settlement.mjs hold <id>
 node cli/settlement.mjs pay <id>
@@ -36,7 +36,14 @@ node cli/settlement.mjs receipt <id>
 node cli/settlement.mjs verify-receipt <id>
 ```
 
-`cli/demo.sh` runs all of it in order, including one deliberate refusal.
+`cli/demo.sh` runs all of it in order, including two deliberate refusals. It
+defaults to the agency case in `cli/fixtures/agency/`.
+
+The compiler asks the model for JSON and gives it a token budget wide enough for
+its reasoning plus the sheet (`COMPILER_MAX_TOKENS`, default 8192). A 1500-token
+budget spent every token on reasoning for this negotiation and returned no
+content at all, which is why the budget is explicit and why an empty response
+reports its `finish_reason`.
 
 ## Why the sheet needs no new script
 
@@ -76,26 +83,27 @@ Not enforced, and stated in every receipt under `not_judged_by_the_chain`:
 
 ## Evidence (devnet)
 
-From `docs/evidence/settlement-run.txt`, session `stmxqrcvpdyrbn44`:
+From `docs/evidence/settlement-run.txt`, session `stmxqs6j08mcmhxl`, the agency
+case, with the model doing both reads:
 
 | What | Value |
 |---|---|
-| Compiled sheet | digest `0xa68b0ec1…8030`, compiler `zai-org/GLM-5.3-Flash` |
-| Sheet anchor | tx `0x3b9819a6…cb1e`, block 7971, 3,210-byte frame |
-| Dry run of the deployed script on the sheet frame | accepted, 8,603,600 cycles |
-| Check refused | `terms_conflict`, ratified net 30 against an invoice claiming net 60 |
-| Check anchored | tx `0x48c271a4…1986`, block 7974, verdict `past_due`, due 2027-01-15 = 2026-12-16 + 30 |
-| Held payment | `0xdf016325…ec74`, 2,500,000,000 shannons (25 CKB at the demo constant), payee = supplier node `127.0.0.1:21716` |
+| Compiled sheet | KESTREL-01, exactly $2,250.00, net 14 from the invoice date, digest `0x1896ede6…ce16f`, compiler `zai-org/GLM-5.3-Flash` (`simulated: false`) |
+| Sheet anchor | tx `0x0b50a479…eb7a`, block 8247, 3,224-byte frame, commits the held payment hash |
+| Dry run of the deployed script on the sheet frame | accepted, 8,612,341 cycles |
+| Refusal 1 | `terms_conflict`, ratified net 14 against an invoice claiming net 30 |
+| Refusal 2 | `amount_mismatch`, $2,250.00 ratified against $2,800.00 invoiced, both numbers printed |
+| Check anchored | tx `0xb018c5c6…1fb5`, block 8251, verdict `past_due`, due 2027-01-01 = 2026-12-18 + 14 |
+| Held payment | `0xc341730d…adf1`, 450,000,000 shannons (4.5 CKB at the demo constant), payee = supplier node `127.0.0.1:21716` |
 | Settlement | invoice `Paid`, payment `Success` |
 | Receipt re-verification | ok, from the two outpoints alone |
 
-A second refusal, from the earlier session on the same sheet: an invoice of
-$15,900 against a ratified $12,500 is refused as `amount_mismatch`, with both
-numbers printed.
+An earlier session (`stmxqrcvpdyrbn44`) ran the same flow on a pallet-supply
+negotiation and produced the same result; its records are still on devnet.
 
 ## Unit and integration tests
 
-`cd app && npm test` — 68 tests, all passing. They cover the schema and every
+`cd app && npm test` — 70 tests, all passing. They cover the schema and every
 rejection reason, the five compiler fixtures (clean, discount window, explicit
 date, ambiguous, contradiction), ratification (missing party, wrong key, same
 key twice, signature over another sheet), the sheet record (edited terms,

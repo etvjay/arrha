@@ -127,8 +127,8 @@ function extractDiscount(text) {
 }
 
 function extractDelivery(text) {
-  const labelled = text.match(/delivery(?:\s+(?:condition|terms?))?\s*[:\-]\s*([^\n]{5,400})/i);
-  if (labelled) return labelled[1].trim().replace(/[.;]+$/, "");
+  const labelled = text.match(/delivery(?:\s+(?:condition|terms?))?\s*[:\-]\s*([^.]{5,400})/i);
+  if (labelled) return labelled[1].trim().replace(/[;,]+$/, "");
   const sentence = text.match(/([^.\n]*\bdeliver(?:y|ed|s|ing)?\b[^.\n]{5,300})\./i);
   if (sentence) return sentence[1].trim();
   return null;
@@ -147,7 +147,9 @@ function extractLateFee(text) {
 
 /** Assemble a sheet from structured hints plus what the text states. */
 function stubCompile(input) {
-  const text = String(input.negotiation ?? "");
+  // Threads and forwarded emails wrap mid-sentence; a delivery condition that
+  // spans a line break is still one condition.
+  const text = String(input.negotiation ?? "").replace(/\s*\n\s*/g, " ");
   const questions = [];
   const refusal = [];
 
@@ -246,7 +248,10 @@ async function defaultCallModel({ system, user, cfg }) {
       body: JSON.stringify({
         model: cfg.model,
         temperature: 0,
-        max_tokens: 1500,
+        // Room for the model's reasoning plus the JSON: a 1500-token budget was
+        // spent on reasoning alone for a full negotiation, which returned no
+        // content at all.
+        max_tokens: Number(process.env.COMPILER_MAX_TOKENS ?? 8192),
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: system },
@@ -256,9 +261,12 @@ async function defaultCallModel({ system, user, cfg }) {
     });
     if (!response.ok) throw new Error(`model endpoint returned ${response.status}: ${(await response.text()).slice(0, 200)}`);
     const json = await response.json();
-    const message = json?.choices?.[0]?.message ?? {};
+    const choice = json?.choices?.[0] ?? {};
+    const message = choice.message ?? {};
     if (message.refusal) throw new Error(`model refused: ${String(message.refusal).slice(0, 120)}`);
-    if (!message.content) throw new Error("model returned no content");
+    if (!message.content) {
+      throw new Error(`model returned no content (finish_reason: ${choice.finish_reason ?? "unknown"})`);
+    }
     return JSON.parse(String(message.content).trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""));
   } finally {
     clearTimeout(timer);
@@ -285,13 +293,16 @@ function interpretModelOutput(raw, input, cfg) {
 
 /** Coerce shape only. Values are never changed, only re-typed where the schema needs integers. */
 function normaliseModelTerms(raw, input) {
+  // Values the caller supplies (the parties of record and the reference the
+  // buyer will quote) outrank the model's reading of a subject line.
+  const pick = (supplied, read) => String(supplied ?? "").trim() || String(read ?? "").trim();
   const terms = {
     schema: TERMS_SCHEMA,
-    reference: String(raw.reference ?? input.reference ?? "").trim(),
+    reference: pick(input.reference, raw.reference),
     currency: String(raw.currency ?? "USD").toUpperCase(),
     parties: {
-      buyer: { name: String(raw.parties?.buyer?.name ?? input.buyer ?? "").trim() },
-      supplier: { name: String(raw.parties?.supplier?.name ?? input.supplier ?? "").trim() },
+      buyer: { name: pick(input.buyer, raw.parties?.buyer?.name) },
+      supplier: { name: pick(input.supplier, raw.parties?.supplier?.name) },
     },
     amount: {
       cents: Number.isInteger(raw.amount?.cents) ? raw.amount.cents : Math.round(Number(raw.amount?.cents ?? 0)),

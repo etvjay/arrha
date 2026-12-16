@@ -1,0 +1,50 @@
+# Shared context for all four settlement research prompts
+
+The product under test compiles a commercial agreement made in plain words into
+a structured term sheet (amount, due-date rule, late fee, delivery condition).
+Both parties sign the sheet. The invoice is then checked against the ratified
+sheet by a deterministic rule (amount matches, due date equals invoice date plus
+the ratified terms, terms in range) with a model only reading the documents. The
+money is held in a payment channel (Fiber on CKB) with the supplier as payee and
+is released only when that check passes. The output is a receipt that carries
+both party signatures, the anchored sheet and check, the held payment hash, and
+an explicit list of what the chain does not judge (whether the work was done,
+legal identity, document authenticity). The buyer of the product negotiates and
+settles in ordinary language and never touches a blockchain UI.
+
+Rules for every answer:
+
+- Separate published fact from inference. Cite every number with a URL and a date.
+- Prefer primary sources: filings, regulator statistics, vendor pricing pages,
+  industry association surveys, court data, government procurement data.
+- Say plainly where evidence is thin, where the problem is already solved well,
+  and where the problem is smaller than the pitch suggests.
+- Quantify in the currency the buyer uses: dollars per invoice, hours per week,
+  days of DSO, percent of spend, contingency fees, salaries.
+- Name buyer roles and company sizes, not "businesses" or "SMBs".
+- Do not recommend the product. Rank the evidence.
+
+
+---
+
+Give me twelve concrete use cases where an agreement in plain words becomes a signed term sheet, an invoice is checked against it, and held money is released only when the check passes. Rank them by evidence of pain and by fit.
+
+Context: see common.txt in this folder. The chain enforces due date arithmetic and verdict consistency, not whether work was done.
+
+For each use case give:
+1. The transaction: who buys, who sells, what is delivered, typical amount, typical payment terms, and how often it repeats.
+2. The exact moment the agreement is made in words (a call, an email thread, a WhatsApp message, a marketplace chat) and why no formal contract exists.
+3. What goes wrong today that this changes, with a source.
+4. What the term sheet would contain in that trade, and which clause would matter most.
+5. What the check can and cannot establish, stated honestly.
+6. The trigger event that would make someone adopt it in the next quarter.
+7. Why it might fail there: regulation, tax, accounting treatment, credit risk, or the fact that one side has all the power.
+
+Cover at least: a mid-market manufacturer buying tooling work from a small machine shop; a marketing agency subcontracting video production; a freight forwarder settling demurrage with a carrier; a construction subcontractor and a materials supplier; a staffing agency and a client with timesheet disputes; a SaaS reseller and a vendor with volume rebates; a cross-border services freelancer paid by a foreign client; a franchise paying a local supplier; an insurer settling a repair invoice from an approved garage; a marketplace paying a seller on delivery confirmation; a property manager settling maintenance invoices; and an AI agent buying a service on behalf of a company with no human in the loop.
+
+Then answer:
+- The three with the strongest evidence of pain and the shortest path to a first paying buyer.
+- The three where the legal or accounting reality makes the mechanism useless.
+- What the first ten design partners should look like, and what question would disqualify each one in the first call.
+- Specifically for the AI-agent case: what evidence exists in 2026 that machine-initiated purchases need verified settlement, and what is still speculation.
+Cite sources and dates for every factual claim about pain.

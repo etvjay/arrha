@@ -1,0 +1,25 @@
+# Shared context for all four settlement research prompts
+
+The product under test compiles a commercial agreement made in plain words into
+a structured term sheet (amount, due-date rule, late fee, delivery condition).
+Both parties sign the sheet. The invoice is then checked against the ratified
+sheet by a deterministic rule (amount matches, due date equals invoice date plus
+the ratified terms, terms in range) with a model only reading the documents. The
+money is held in a payment channel (Fiber on CKB) with the supplier as payee and
+is released only when that check passes. The output is a receipt that carries
+both party signatures, the anchored sheet and check, the held payment hash, and
+an explicit list of what the chain does not judge (whether the work was done,
+legal identity, document authenticity). The buyer of the product negotiates and
+settles in ordinary language and never touches a blockchain UI.
+
+Rules for every answer:
+
+- Separate published fact from inference. Cite every number with a URL and a date.
+- Prefer primary sources: filings, regulator statistics, vendor pricing pages,
+  industry association surveys, court data, government procurement data.
+- Say plainly where evidence is thin, where the problem is already solved well,
+  and where the problem is smaller than the pitch suggests.
+- Quantify in the currency the buyer uses: dollars per invoice, hours per week,
+  days of DSO, percent of spend, contingency fees, salaries.
+- Name buyer roles and company sizes, not "businesses" or "SMBs".
+- Do not recommend the product. Rank the evidence.

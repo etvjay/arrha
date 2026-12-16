@@ -1,0 +1,20 @@
+Which buyer segments feel the pain of "agreed terms versus what actually gets invoiced and paid" most acutely today, and who has budget authority to fix it?
+
+Context: see common.txt in this folder. The product compiles plain-language terms into a ratified term sheet, checks the invoice against it, and releases held money only when the check passes.
+
+Deliver a ranked map of at least ten candidate buyer segments. For each segment give:
+1. The role and title that owns the pain and the role that owns the budget.
+2. Company size band, headcount of the function, and industry examples with named companies.
+3. What they do today, step by step, from negotiated terms to cash released, including the tools named in job ads and vendor case studies.
+4. The specific failure they experience: what the invoice gets wrong, how often, and what it costs them.
+5. The budget line that would pay for a fix (software, outsourced labour, audit fees, financing cost, legal).
+6. Evidence quality: published survey, vendor case study, job posting, regulatory filing, or only inference.
+7. A one-sentence reason the pain is urgent now (regulation, margin pressure, supplier behaviour, agentic buying, fraud) with a citation.
+
+Cover at minimum: accounts payable and shared-service centres, procurement and category managers, freight and logistics audit, construction subcontract administration, marketing and creative agencies plus their clients, staffing and contract labour, marketplaces and platforms that pay sellers, cross-border SMB importers and exporters, insurance claims and third-party administrators, franchise systems, professional services firms billing on milestones, and autonomous or AI-agent mediated purchasing.
+
+Finish with:
+- The three segments where the pain is demonstrably expensive and the decision maker is reachable.
+- The three segments where the pain is real but no one would pay.
+- Any segment where this specific mechanism is unnecessary because an existing system already closes the loop.
+Every claim needs a source and a date.

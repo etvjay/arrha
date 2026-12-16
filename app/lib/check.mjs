@@ -112,7 +112,7 @@ async function defaultCallModel({ system, user, cfg }) {
       body: JSON.stringify({
         model: cfg.model,
         temperature: 0,
-        max_tokens: 800,
+        max_tokens: Number(process.env.READER_MAX_TOKENS ?? 2048),
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: system },

@@ -1,0 +1,49 @@
+# Shared context for all four settlement research prompts
+
+The product under test compiles a commercial agreement made in plain words into
+a structured term sheet (amount, due-date rule, late fee, delivery condition).
+Both parties sign the sheet. The invoice is then checked against the ratified
+sheet by a deterministic rule (amount matches, due date equals invoice date plus
+the ratified terms, terms in range) with a model only reading the documents. The
+money is held in a payment channel (Fiber on CKB) with the supplier as payee and
+is released only when that check passes. The output is a receipt that carries
+both party signatures, the anchored sheet and check, the held payment hash, and
+an explicit list of what the chain does not judge (whether the work was done,
+legal identity, document authenticity). The buyer of the product negotiates and
+settles in ordinary language and never touches a blockchain UI.
+
+Rules for every answer:
+
+- Separate published fact from inference. Cite every number with a URL and a date.
+- Prefer primary sources: filings, regulator statistics, vendor pricing pages,
+  industry association surveys, court data, government procurement data.
+- Say plainly where evidence is thin, where the problem is already solved well,
+  and where the problem is smaller than the pitch suggests.
+- Quantify in the currency the buyer uses: dollars per invoice, hours per week,
+  days of DSO, percent of spend, contingency fees, salaries.
+- Name buyer roles and company sizes, not "businesses" or "SMBs".
+- Do not recommend the product. Rank the evidence.
+
+
+---
+
+Who already gets paid to check invoices against terms, what do buyers pay them, and where does the money currently sit between agreement and release?
+
+Context: see common.txt in this folder. The product is a per-settlement service: compile terms, have both parties sign, check the invoice against the signed terms, hold the money, release on a passing check.
+
+Map the competitive and substitute landscape with pricing evidence:
+1. Accounts payable automation and invoice matching vendors: who they are, what matching they do, published pricing per invoice or per user, and whether they ever hold funds or only advise. Include the enterprise suites and the mid-market tools.
+2. Contract-to-invoice reconciliation and contract analytics vendors: what they promise, pricing where public, and evidence of adoption.
+3. Recovery audit and invoice audit firms: contingency percentages, typical recovery sizes, named firms, and how they are engaged.
+4. Outsourced AP and bookkeeping services: price per invoice or per month, and whether they take responsibility for a wrong payment.
+5. Escrow and conditional payment today: escrow agents for M&A and property, online escrow for goods, letters of credit and documentary collections, milestone and retention arrangements in construction, and marketplace hold-and-release. Give fees and typical sizes for each.
+6. Trade finance and credit insurance: pricing, what risk they actually transfer, and why they are not a substitute for terms verification.
+7. Blockchain and stablecoin payment products that claim to settle conditional B2B payments: what exists in 2026, what is in production versus pilot, and published fees.
+8. For each substitute, state precisely which part of the job it does and which part it leaves open. Be concrete about where an adviser stops and where funds move.
+
+Then answer:
+- What is the benchmark price per invoice, per settlement, or per dollar settled that a buyer already accepts for comparable work?
+- Where is willingness to pay proven by an existing invoice a buyer pays today, and where is it only inferred?
+- What would make a buyer switch rather than add another tool?
+- Which incumbent is most likely to copy this and how fast?
+Every price needs a URL and a date. Do not quote an analyst market size without the underlying method.
