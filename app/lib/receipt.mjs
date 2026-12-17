@@ -5,7 +5,7 @@
 // that was edited anywhere stops verifying.
 import { verifySheetRecord } from "./sheet.mjs";
 import { verifyCheckRecord } from "./check.mjs";
-import { renderSheet, sheetDigest, humanOnlyClauses } from "./terms.mjs";
+import { formatUsd, renderSheet, sheetDigest, humanOnlyClauses } from "./terms.mjs";
 
 export const RECEIPT_SCHEMA = "settlement-receipt/1";
 
@@ -139,11 +139,16 @@ export async function verifyReceipt(receipt, { fetchFrame, providerArgs, expecte
 export function summariseReceipt(receipt) {
   const verdict = receipt.check?.verdict ?? "unknown";
   const due = receipt.check?.claim?.due_date ?? "unknown";
+  const cents = receipt.check?.claim?.amount_cents;
+  const shannons = receipt.payment?.amount_shannons;
+  const paid = shannons !== undefined && shannons !== null
+    ? `${Number(shannons).toLocaleString("en-US")} shannons (${(Number(shannons) / 1e8).toLocaleString("en-US", { maximumFractionDigits: 2 })} CKB)`
+    : "?";
   return [
     `Term sheet ${receipt.sheet?.terms?.reference ?? "(no reference)"} ratified by both parties.`,
-    `Invoice ${receipt.check?.invoice?.invoice_date ?? "?"} for ${receipt.check?.claim?.amount_cents ? `$${(receipt.check.claim.amount_cents / 100).toFixed(2)}` : "?"} checked: ${verdict}, due ${due}.`,
+    `Invoice ${receipt.check?.invoice?.invoice_date ?? "?"} for ${cents ? formatUsd(cents) : "?"} checked: ${verdict}, due ${due}.`,
     receipt.settlement?.settled
-      ? `Paid ${receipt.payment?.amount_shannons} shannons over Fiber (${receipt.settlement.invoice_status}/${receipt.settlement.payment_status}).`
+      ? `Paid ${paid} over Fiber (${receipt.settlement.invoice_status}/${receipt.settlement.payment_status}).`
       : "Not settled.",
   ].join(" ");
 }

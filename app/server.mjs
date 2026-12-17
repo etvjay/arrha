@@ -392,7 +392,10 @@ const routes = {
 };
 
 const STATIC = {
-  "/": ["index.html", "text/html; charset=utf-8"],
+  // The settlement compiler is the product; the earlier pay-per-check page keeps
+  // its own address so its links and the recorded run still resolve.
+  "/": ["settle.html", "text/html; charset=utf-8"],
+  "/clauseproof": ["index.html", "text/html; charset=utf-8"],
   "/styles.css": ["styles.css", "text/css; charset=utf-8"],
   "/app.js": ["app.js", "text/javascript; charset=utf-8"],
   "/settle": ["settle.html", "text/html; charset=utf-8"],

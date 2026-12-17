@@ -113,7 +113,7 @@ test("a receipt built from both anchored records verifies", async () => {
   assert.equal(result.ok, true, result.reasons.join("; "));
   assert.equal(result.verdict, "past_due");
   assert.equal(result.due_date, "2027-01-15");
-  assert.match(summariseReceipt(receipt), /Paid 2500000000 shannons/);
+  assert.match(summariseReceipt(receipt), /Paid 2,500,000,000 shannons \(25 CKB\)/);
 });
 
 test("editing a term in the receipt stops it verifying", async () => {

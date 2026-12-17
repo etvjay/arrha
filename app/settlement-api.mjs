@@ -115,6 +115,35 @@ function fail(status, error, extra = {}) {
   return err;
 }
 
+// A small brake for a public demo: the devnet wallet and the Fiber channel are
+// finite, and every compile costs model tokens. Keyed by the client address the
+// tunnel reports, falling back to the socket.
+const LIMITS = new Map();
+const GLOBAL = { funds: [] };
+
+function clientOf(req) {
+  return String(req.headers["cf-connecting-ip"] ?? req.headers["x-forwarded-for"] ?? req.socket?.remoteAddress ?? "unknown").split(",")[0].trim();
+}
+
+function rateLimit(req, kind, max, windowMs) {
+  const key = `${kind}:${clientOf(req)}`;
+  const now = Date.now();
+  const hits = (LIMITS.get(key) ?? []).filter((at) => now - at < windowMs);
+  if (hits.length >= max) {
+    const waitSeconds = Math.ceil((windowMs - (now - hits[0])) / 1000);
+    throw fail(429, `the demo allows ${max} of these per ${Math.round(windowMs / 60000)} minutes; try again in ${waitSeconds}s`);
+  }
+  hits.push(now);
+  LIMITS.set(key, hits);
+}
+
+function globalFundLimit() {
+  const now = Date.now();
+  GLOBAL.funds = GLOBAL.funds.filter((at) => now - at < 3_600_000);
+  if (GLOBAL.funds.length >= 40) throw fail(429, "the devnet channel has done enough settlements this hour; try later");
+  GLOBAL.funds.push(now);
+}
+
 export function createSettlementApi({ json, readBody }) {
   const guard = (session, condition, message) => {
     if (!condition) throw fail(409, message, { stage: session.stage ?? undefined });
@@ -145,6 +174,7 @@ export function createSettlementApi({ json, readBody }) {
     },
 
     async create(req, res) {
+      rateLimit(req, "compile", 6, 10 * 60_000);
       const body = await readBody(req, 256 * 1024);
       const negotiation = String(body.negotiation ?? "").trim();
       if (negotiation.length < 20) throw fail(400, "paste at least a sentence of the negotiation");
@@ -214,6 +244,8 @@ export function createSettlementApi({ json, readBody }) {
     // Open the supplier's hold and pay into it. Two steps in one call because
     // the page shows one action ("commit the money"); the session records both.
     async fund(req, res, id) {
+      rateLimit(req, "fund", 3, 60 * 60_000);
+      globalFundLimit();
       const session = loadSession(id);
       guard(session, session.compiled?.terms, "compile the sheet first");
       guard(session, (session.ratifications ?? []).length === 2, "both parties must sign before money is committed");

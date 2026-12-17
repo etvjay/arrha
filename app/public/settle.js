@@ -163,9 +163,29 @@ function kv(entries) {
   return dl;
 }
 
+// The engine's reason codes carry the numbers that decided them; print those in
+// the buyer's terms instead of dumping the detail object.
+function reasonText(reason) {
+  if (typeof reason === "string") return reason;
+  const detail = reason.detail ?? {};
+  if (reason.code === "terms_conflict" && detail.invoice_terms_days !== undefined) {
+    return `the sheet says net ${detail.ratified_terms_days}, the invoice says net ${detail.invoice_terms_days}`;
+  }
+  if (reason.code === "amount_mismatch" && detail.ratified) {
+    return `the sheet says ${detail.ratified}, the invoice says ${detail.invoice}`;
+  }
+  if (reason.code === "amount_exceeds_cap" && detail.ratified) {
+    return `the invoice exceeds the ${detail.ratified} cap the parties signed`;
+  }
+  if (reason.code === "due_date_mismatch" && detail.due_date) {
+    return `the invoice implies ${detail.due_date}, the sheet implies ${detail.expected ?? "another date"}`;
+  }
+  return reason.message ?? String(reason);
+}
+
 function reasonsList(reasons) {
   if (!reasons?.length) return null;
-  return el("ul", { class: "reasons" }, reasons.map((r) => el("li", {}, r.detail ? `${r.message} (${JSON.stringify(r.detail)})` : r.message ?? String(r))));
+  return el("ul", { class: "reasons" }, reasons.map((r) => el("li", {}, reasonText(r))));
 }
 
 function result(node, kind, ...children) {
