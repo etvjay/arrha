@@ -10,6 +10,14 @@ The commands below are the whole engine, and the run in
 them. The same engine is served to a browser at `/`; the page adds nothing but the two
 signing keys, which are generated in the browser and never reach the server.
 
+The page also has one button that runs the whole flow: load the retention case,
+compile, sign as both parties, commit the money, anchor, refuse the net-30
+invoice, accept the matching one, release, verify the receipt. It walks the same
+eight cards as the manual buttons and prints what each step produced, with the
+time it took, so a stranger can see the mechanism in one click instead of six.
+Measured 35–39 seconds end to end in a real browser, because the model reads are
+real and each anchor is a devnet transaction.
+
 ## The flow, command by command
 
 | Step | Command | What it produces |
@@ -83,6 +91,13 @@ Not enforced, and stated in every receipt under `not_judged_by_the_chain`:
 - An invoice that states longer terms than the sheet is refused (`terms_conflict`); the supplier cannot widen the terms by printing them.
 - An invoice that cannot be read with confidence anchors `review_needed`, which no gate lets money through.
 - A signed body that would not parse as JSON is never signed: `assertJsonBody` refuses it.
+- Money is not committed unless the record that follows can be anchored. Before
+  opening a hold the engine checks that the devnet account has a funding cell big
+  enough for a capsule, and refuses with an operator-facing message instead of
+  leaving the payer's funds in flight with nothing on chain to point at. This was
+  a real failure: after several hundred anchors the funding cells fragmented, the
+  anchor failed after the hold was open, and the payment sat `Inflight` until it
+  expired. The account now holds a 500,000 CKB cell and the preflight runs first.
 
 ## Evidence (devnet)
 
@@ -112,7 +127,9 @@ The same run through the served page, with keys generated in the browser:
 |---|---|---|
 | `cli/page-drive.mjs`, DOM harness against the real `settle.js` | `stmxqu8w3l9t5hj1` | every step asserted, both refusals rendered in the page's copy |
 | `cli/ui-drive.mjs`, headless Chromium over the public URL | `stmxquw20gq0g3gu` | eleven screenshots, no page errors, settled on devnet |
-| `cli/ui-video.mjs`, CDP screencast of the same walk | `stmxqvcwhv3m4p6n` | `app/data/settlement-demo.mp4`, 2m05s, encoded by `cli/video-encode.mjs` |
+| `cli/ui-video.mjs --one-click`, CDP screencast of the one button | `stmxrzyuga5c1x0` | `app/data/settlement-demo.mp4`, 1m34s, encoded by `cli/video-encode.mjs` |
+| `cli/ui-one-click.mjs`, headless Chromium clicking the one button | `stmxrzvatwy9i71n`, `stmxs036nzlcfo5r` | 10 of 10 steps done, 35.5 s, no page errors; the log names what each step produced |
+| Two of those at the same time, to test the anchor's retry | `stmxs0rtptg5kp8q`, `stmxs0ru0sgnfpg8` | both 10 of 10 (50.2 s and 63.5 s) after the transient-capacity retry was added |
 
 ## Unit and integration tests
 

@@ -6,7 +6,10 @@ against the signed sheet, and release the money only when the check passes. Ever
 receipt states what it does not prove.
 
 - Hosted page: `/` (`app/public/settle.html`), from this machine through a Cloudflare
-  quick tunnel (`cloudflared tunnel --url http://127.0.0.1:8801`).
+  quick tunnel (`cloudflared tunnel --url http://127.0.0.1:8801`). One button on it
+  runs the whole flow — compile, both signatures, the hold, the anchor, a refused
+  invoice, the matching one, the release, the verified receipt — and prints what each
+  step produced. Measured at 35–39 seconds.
 - The case in the demo: a California direct contractor releasing retention inside the
   ten days Civ. Code § 8814 gives it, where B&P Code § 7108.5 puts 2% a month on what
   it withholds without a good faith dispute.

@@ -102,6 +102,18 @@ function serialized(task) {
   return next;
 }
 
+// A hold is committed money; an anchor is the record that makes it checkable. If
+// the provider has no single cell big enough for a capsule, the anchor would fail
+// after the money was already in flight, so callers check this first.
+export async function anchorHeadroom() {
+  const client = await makeClient();
+  const signer = await providerSigner(client);
+  const address = await signer.getAddressObjSecp256k1();
+  const cells = await fundingCells(client, address.script);
+  const largest = cells.reduce((max, cell) => (cell.cellOutput.capacity > max ? cell.cellOutput.capacity : max), 0n);
+  return { largestShannons: largest.toString(), fundingCells: cells.length };
+}
+
 export function anchorFrame(frame) {
   return serialized(async () => {
     const client = await makeClient();
@@ -109,39 +121,59 @@ export function anchorFrame(frame) {
     const address = await signer.getAddressObjSecp256k1();
     const lock = address.script;
     const type = ccc.Script.from({ codeHash: CODE_HASH, hashType: "data2", args: lock.args });
-
-    const cells = await fundingCells(client, lock);
     const capsuleCapacity = BigInt(frame.length) * SHANNON + CAPSULE_OVERHEAD_BYTES * SHANNON;
-    const pick = cells.find((c) => c.cellOutput.capacity >= capsuleCapacity + FEE + MIN_CHANGE)
-      ?? cells.slice().reverse().find((c) => c.cellOutput.capacity >= capsuleCapacity + FEE);
-    if (!pick) {
-      throw Object.assign(new Error("not enough capacity to anchor this receipt"), {
-        code: "INSUFFICIENT_CAPACITY",
-        detail: {
-          frameBytes: frame.length,
-          neededShannons: (capsuleCapacity + FEE).toString(),
-          availableShannons: cells.reduce((sum, c) => sum + c.cellOutput.capacity, 0n).toString(),
-        },
-      });
-    }
 
-    const tx = buildAnchorTx({ cell: pick, frame, lock, type });
-    if (!tx) throw Object.assign(new Error("funding cell is too small"), { code: "INSUFFICIENT_CAPACITY" });
+    const attempt = async () => {
+      const cells = await fundingCells(client, lock);
+      const pick = cells.find((c) => c.cellOutput.capacity >= capsuleCapacity + FEE + MIN_CHANGE)
+        ?? cells.slice().reverse().find((c) => c.cellOutput.capacity >= capsuleCapacity + FEE);
+      if (!pick) {
+        throw Object.assign(new Error("not enough capacity to anchor this receipt"), {
+          code: "INSUFFICIENT_CAPACITY",
+          detail: {
+            frameBytes: frame.length,
+            neededShannons: (capsuleCapacity + FEE).toString(),
+            availableShannons: cells.reduce((sum, c) => sum + c.cellOutput.capacity, 0n).toString(),
+          },
+        });
+      }
 
-    const signed = await signer.signTransaction(tx);
-    const txHash = await client.sendTransaction(signed);
-    await client.waitTransaction(txHash, 0, 60_000);
-    const outpoint = { txHash, index: 0 };
-    const live = await client.getCellLive(outpoint, true);
-    if (!live) throw Object.assign(new Error("anchored record is not live"), { code: "CELL_NOT_FOUND" });
+      const tx = buildAnchorTx({ cell: pick, frame, lock, type });
+      if (!tx) throw Object.assign(new Error("funding cell is too small"), { code: "INSUFFICIENT_CAPACITY" });
 
-    return {
-      txHash,
-      outpoint,
-      capacity: live.cellOutput.capacity,
-      frameBytes: frame.length,
-      typeArgs: lock.args,
+      const signed = await signer.signTransaction(tx);
+      const txHash = await client.sendTransaction(signed);
+      await client.waitTransaction(txHash, 0, 60_000);
+      const outpoint = { txHash, index: 0 };
+      const live = await client.getCellLive(outpoint, true);
+      if (!live) throw Object.assign(new Error("anchored record is not live"), { code: "CELL_NOT_FOUND" });
+
+      return {
+        txHash,
+        outpoint,
+        capacity: live.cellOutput.capacity,
+        frameBytes: frame.length,
+        typeArgs: lock.args,
+      };
     };
+
+    // A funding cell that was just spent and the change it produced are not
+    // visible at the same instant: for a moment the account looks like it only
+    // holds small cells. Another anchor in that window would fail, so re-read
+    // the cells instead of reporting a capacity problem that is about to clear.
+    let lastError;
+    for (let attemptNumber = 0; attemptNumber < 3; attemptNumber += 1) {
+      try {
+        return await attempt();
+      } catch (error) {
+        lastError = error;
+        const transient = error.code === "INSUFFICIENT_CAPACITY"
+          || /already spent|TransactionFailed|conflict|Dead\(/i.test(String(error.message));
+        if (!transient || attemptNumber === 2) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 1500 * (attemptNumber + 1)));
+      }
+    }
+    throw lastError;
   });
 }
 

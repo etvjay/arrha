@@ -84,6 +84,16 @@ async function waitText(selector, pattern, label, timeout = 240_000) {
   throw new Error(`timed out waiting for ${label}`);
 }
 
+async function waitRunLog(timeout = 360_000) {
+  const started = Date.now();
+  while (Date.now() - started < timeout) {
+    const rows = await page.$$eval("#run-log li", (nodes) => nodes.map((node) => node.className)).catch(() => []);
+    if (rows.length >= 10 && rows.every((name) => name === "done" || name === "failed" || name === "skipped")) return rows;
+    await sleep(500);
+  }
+  throw new Error("timed out waiting for the one-click log");
+}
+
 async function scrollTo(selector, offset = -120) {
   await page.$eval(selector, (node, off) => {
     const top = node.getBoundingClientRect().top + window.scrollY + off;
@@ -97,7 +107,25 @@ await hold(6500, "title card");
 
 await page.goto(URL_BASE, { waitUntil: "networkidle2", timeout: 90_000 });
 await hold(2500, "page");
-await click("#load-example", 1800);
+
+const ONE_CLICK = process.argv.includes("--one-click");
+if (ONE_CLICK) {
+  await scrollTo("#run-card", -60);
+  await hold(2600, "the run card");
+  await click("#run-all", 600);
+  await waitRunLog();
+  await scrollTo("#run-card", -70);
+  await hold(3600, "the log, all ten steps");
+  await scrollTo("#step-fund", -40);
+  await hold(2400, "the hold");
+  await scrollTo("#step-check", -40);
+  await hold(3000, "the refusals and the pass");
+  await scrollTo("#step-receipt", -40);
+  await hold(4200, "receipt");
+  await scrollTo(".limits", -40);
+  await hold(3600, "limits");
+} else {
+  await click("#load-example", 1800);
 await scrollTo("#step-negotiation", -40);
 await hold(1200);
 await click("#compile", 600);
@@ -148,6 +176,7 @@ await hold(4200, "receipt");
 
 await scrollTo(".limits", -40);
 await hold(4200, "limits");
+}
 
 await page.goto(closing, { waitUntil: "load" });
 await hold(7000, "closing card");

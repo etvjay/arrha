@@ -313,7 +313,7 @@ await $("check").trigger();
 checkError("check");
 await waitFor(() => $("check-out").children.length >= 1, "the first refusal");
 assert.match(text("check-out"), /Refused before anchoring/);
-assert.match(text("check-out"), /terms_conflict|different payment terms/);
+assert.match(text("check-out"), /the sheet says net 10, the invoice says net 30/);
 console.log(text("check-out").slice(0, 200));
 
 step("refuse an invoice that adds a field order");
@@ -321,7 +321,7 @@ $("invoice").value = invoices.amount;
 await $("check").trigger();
 checkError("check");
 await waitFor(() => $("check-out").children.length >= 2, "the second refusal");
-assert.match(text("check-out"), /amount_mismatch|differs from the ratified amount/);
+assert.match(text("check-out"), /the sheet says \$14,800\.00, the invoice says \$17,200\.00/);
 console.log(text("check-out").slice(-220));
 
 step("accept the invoice that matches");

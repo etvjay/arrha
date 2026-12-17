@@ -325,7 +325,7 @@ function render(session) {
       session.payment.status === "Success" ? "ok" : "warn",
       el("h3", {}, session.payment.status === "Success" ? "Released" : "Held in flight"),
       kv([
-        ["amount", `${session.payment.amountCkb} CKB for $${(session.payment.usd_cents / 100).toFixed(2)}`],
+        ["amount", `${session.payment.amountCkb} for $${(session.payment.usd_cents / 100).toFixed(2)}`],
         ["payment hash", session.payment.paymentHash],
         ["payer status", session.payment.status],
         ["payee", "the supplier's own Fiber node"],
@@ -605,16 +605,190 @@ async function receipt() {
   }
 }
 
+/* ------------------------------------------------------------ one-click run */
+
+function must(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+const signedBy = (role) => (state.session?.ratifications ?? []).some((r) => r.role === role);
+
+async function checked(invoice) {
+  $("#invoice").value = invoice;
+  const before = (state.session?.checks ?? []).length;
+  await check();
+  const checks = state.session?.checks ?? [];
+  must(checks.length > before, "the check left no record");
+  return checks.at(-1);
+}
+
+const RUN_STEPS = [
+  {
+    label: "Load the retention case",
+    at: "#step-negotiation",
+    run: () => {
+      loadExample();
+      return "the owner released retention on 4 December; $14,800.00 is due net 10";
+    },
+  },
+  {
+    label: "Compile the thread into a sheet",
+    at: "#step-sheet",
+    run: async () => {
+      await compile();
+      must(state.session?.compiled, "the compiler produced no sheet");
+      const { terms, engine } = state.session.compiled;
+      return `${terms.reference} · $${(terms.amount.cents / 100).toFixed(2)} · net ${terms.due.days} · read by ${engine.id ?? "the model"}`;
+    },
+  },
+  {
+    label: "Sign as the buyer",
+    at: "#step-sign",
+    run: async () => {
+      await sign("buyer");
+      must(signedBy("buyer"), "the buyer signature did not land");
+      return "key generated in this browser";
+    },
+  },
+  {
+    label: "Sign as the supplier",
+    at: "#step-sign",
+    run: async () => {
+      await sign("supplier");
+      must(signedBy("supplier"), "the supplier signature did not land");
+      return "both signatures cover the same digest";
+    },
+  },
+  {
+    label: "Commit the money to a hold",
+    at: "#step-fund",
+    run: async () => {
+      await fund();
+      const payment = state.session?.payment;
+      must(payment, "the hold was not opened");
+      return `${payment.amountCkb} held in flight · ${short(payment.paymentHash)}`;
+    },
+  },
+  {
+    label: "Anchor the sheet on devnet",
+    at: "#step-anchor",
+    run: async () => {
+      await anchor();
+      const sheet = state.session?.sheet;
+      must(sheet, "the sheet was not anchored");
+      return `tx ${short(sheet.txHash)} · ${Number(sheet.frameBytes).toLocaleString()} bytes · verifier ${sheet.dryRun?.accepted ? "accepted" : "refused"}`;
+    },
+  },
+  {
+    label: "Refuse an invoice that widens the terms",
+    at: "#step-check",
+    run: async () => {
+      const record = await checked(INVOICES.terms);
+      must(record.status === "refused", `the net-30 invoice was not refused (${record.status})`);
+      return (record.reasons ?? []).map(reasonText).join("; ") || "refused";
+    },
+  },
+  {
+    label: "Accept the invoice that matches",
+    at: "#step-check",
+    run: async () => {
+      const record = await checked(INVOICES.pass);
+      must(record.status === "pass", `the matching invoice did not pass (${record.status})`);
+      return `${record.verdict}${record.claim?.due_date ? ` · due ${record.claim.due_date}` : ""}`;
+    },
+  },
+  {
+    label: "Release the hold",
+    at: "#step-settle",
+    run: async () => {
+      await settle();
+      const settlement = state.session?.settlement;
+      must(settlement?.ok, "the gate did not release the money");
+      return `${settlement.invoice}/${settlement.payment}`;
+    },
+  },
+  {
+    label: "Assemble and verify the receipt",
+    at: "#step-receipt",
+    run: async () => {
+      await receipt();
+      const record = state.session?.receipt;
+      must(record, "no receipt was assembled");
+      return `re-read from ${short(record.sheet.outpoint.txHash, 8, 4)} and ${short(record.check.outpoint.txHash, 8, 4)}`;
+    },
+  },
+];
+
+async function runAll() {
+  clearError();
+  const button = $("#run-all");
+  const log = $("#run-log");
+  log.hidden = false;
+  log.replaceChildren();
+  button.dataset.blocked = "1";
+  setBusy(button, true, "running the whole flow");
+  $("#run-hint").textContent = "Running. The model reads are real and every anchor is a devnet transaction, so this takes about a minute.";
+
+  const rows = RUN_STEPS.map((step) => {
+    const mark = el("span", { class: "mark" }, "·");
+    const detail = el("span", { class: "detail" });
+    const time = el("span", { class: "time" });
+    const row = el("li", {}, mark, el("span", {}, step.label, detail), time);
+    log.append(row);
+    return { row, mark, detail, time };
+  });
+
+  let failed = null;
+  for (const [index, step] of RUN_STEPS.entries()) {
+    const row = rows[index];
+    if (failed) {
+      row.row.className = "skipped";
+      row.mark.textContent = "–";
+      row.time.textContent = "skipped";
+      continue;
+    }
+    row.row.className = "running";
+    row.mark.replaceChildren(el("span", { class: "spin" }));
+    const started = performance.now();
+    try {
+      const detail = await step.run();
+      row.row.className = "done";
+      row.mark.textContent = "✓";
+      row.time.textContent = `${((performance.now() - started) / 1000).toFixed(1)}s`;
+      if (detail) row.detail.textContent = ` — ${detail}`;
+    } catch (error) {
+      failed = error;
+      row.row.className = "failed";
+      row.mark.textContent = "✗";
+      row.time.textContent = "stopped";
+      row.detail.textContent = ` — ${error.message}`;
+      showError(error);
+    }
+    const target = document.querySelector(step.at);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  setBusy(button, false);
+  button.dataset.blocked = "0";
+  button.textContent = "Run it again";
+  $("#run-hint").textContent = failed
+    ? "The run stopped at the step marked ✗; the error is in the footer and every card above is the record it reached. The manual buttons still work."
+    : "Done. The receipt at the end re-reads both outpoints from the chain; nothing in it is taken from this page.";
+}
+
 /* --------------------------------------------------------------------- boot */
 
-$("#load-example").addEventListener("click", () => {
+function loadExample() {
   $("#negotiation").value = EXAMPLE.negotiation;
   $("#buyer").value = EXAMPLE.buyer;
   $("#supplier").value = EXAMPLE.supplier;
   $("#reference").value = EXAMPLE.reference;
   $("#as-of").value = EXAMPLE.as_of;
   $("#example-hint").textContent = "A direct contractor releasing retention to an electrical subcontractor inside the ten days the statute gives it.";
-});
+}
+
+$("#run-all").addEventListener("click", runAll);
+$("#load-example").addEventListener("click", () => loadExample());
 
 for (const button of document.querySelectorAll("[data-invoice]")) {
   button.addEventListener("click", () => {

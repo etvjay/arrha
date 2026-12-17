@@ -38,7 +38,9 @@ fs.writeFileSync(listFile, `${lines.join("\n")}\n`);
 execFileSync("ffmpeg", [
   "-y", "-loglevel", "error",
   "-f", "concat", "-safe", "0", "-i", listFile,
-  "-vf", "fps=12,format=yuv420p",
+  // A screencast frame can be an odd number of pixels tall, and x264 refuses
+  // odd dimensions in yuv420p, so round both sides down to even.
+  "-vf", "fps=12,scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p",
   "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-movflags", "+faststart",
   OUT,
 ], { stdio: "inherit" });

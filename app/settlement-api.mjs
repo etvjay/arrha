@@ -13,7 +13,7 @@ import { anchorSheet, verifySheetRecord } from "./lib/sheet.mjs";
 import { anchorCheck, anchorReviewNeeded, checkAgainstSheet, readInvoice, verifyCheckRecord } from "./lib/check.mjs";
 import { formatCkb, fxRate, openSupplierHold, payHold, settleHold, settlementGate } from "./lib/supplier.mjs";
 import { buildReceipt, summariseReceipt, verifyReceipt } from "./lib/receipt.mjs";
-import { dryRunFrame, fetchFrame, makeClient, providerAddress, tip } from "./lib/chain.mjs";
+import { anchorHeadroom, dryRunFrame, fetchFrame, makeClient, providerAddress, tip } from "./lib/chain.mjs";
 import { health as fiberHealth } from "./lib/fiber.mjs";
 import { loadSession, newId, saveSession } from "./lib/store.mjs";
 
@@ -120,6 +120,8 @@ function fail(status, error, extra = {}) {
 // tunnel reports, falling back to the socket.
 const LIMITS = new Map();
 const GLOBAL = { funds: [] };
+const ANCHOR_FLOOR_SHANNONS = 4_000n * 100_000_000n; // one capsule of ~3.4 KB plus fee
+
 
 function clientOf(req) {
   return String(req.headers["cf-connecting-ip"] ?? req.headers["x-forwarded-for"] ?? req.socket?.remoteAddress ?? "unknown").split(",")[0].trim();
@@ -250,6 +252,12 @@ export function createSettlementApi({ json, readBody }) {
       guard(session, session.compiled?.terms, "compile the sheet first");
       guard(session, (session.ratifications ?? []).length === 2, "both parties must sign before money is committed");
       guard(session, !session.payment, "this session already has a hold");
+      // Committing money we then cannot anchor would leave the payer's funds in
+      // flight with no record of what they were for, so check first.
+      const headroom = await anchorHeadroom();
+      if (BigInt(headroom.largestShannons) < ANCHOR_FLOOR_SHANNONS) {
+        throw fail(503, "the devnet account this demo anchors with is short of capacity, so the record could not be anchored after the money was held. Nothing was committed; the operator tops the account up with offckb deposit.");
+      }
       const terms = session.compiled.terms;
       const payment = await openSupplierHold({ terms, sessionId: session.id, expirySeconds: 1800 });
       session.payment = {

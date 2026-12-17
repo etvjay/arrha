@@ -50,6 +50,8 @@ not prove.
 | Invoice check against the ratified sheet with named reasons (`terms_conflict`, `amount_mismatch`, …) and a dated verdict, or `review_needed` | working; two refusals and one pass in the recorded run |
 | Fiber hold opened on the supplier's own node, paid by the buyer, released only after the gate re-reads both records from the chain | working end to end on devnet |
 | Receipt assembled from the two outpoints and verified the way a stranger would verify it | working; `verify-receipt` re-reads the chain |
+| One button on the page runs the whole flow and prints what each step produced | working; 10 of 10 steps in 35–39 s in a real browser, measured twice, no page errors |
+| Money is not committed unless the anchored record can follow it | working; a funding-capacity preflight refuses before the hold opens, after a real failure where the anchor ran out of capacity with the payment in flight |
 | Hosted page at `/` (`/settle`), served from this machine through a Cloudflare quick tunnel | live; the tunnel URL is **ephemeral** and moves if the process restarts |
 | CLI that drives the same engine and stores sessions in the same directory | working; `cli/demo.sh` is a full run |
 | `inference-vm` toolkit package and x402 adapter | **designed only, not built** |
@@ -60,14 +62,18 @@ This table is the mock disclosure. Do not soften it.
 
 ## 4. The video
 
-`app/data/settlement-demo.mp4` (2m05s), recorded in a real browser against the
-public URL:
-title card, the compiled sheet, both signatures, the hold, the anchored record and
-the deployed verifier's verdict, two invoices refused with the numbers that
-refused them, the matching invoice accepted with a due date, the release, the
-receipt verified from the chain, and a closing card that lists what the run does
-not prove. Recorded by `cli/ui-video.mjs` and paced by `cli/video-encode.mjs`; the
-same walk without a browser is `cli/ui-drive.mjs`.
+`app/data/settlement-demo.mp4` (1m34s), recorded in a real browser against the
+public URL. It opens on the one button, clicks it, and lets the page run: the log
+fills step by step with what each step produced and how long it took — the sheet
+the model read, both browser signatures, the 29.6 CKB hold in flight, the anchor
+the deployed verifier accepted, a net-30 invoice refused with the numbers that
+refused it, the matching invoice passing as `past_due due 2026-12-15`, the release,
+and the receipt re-verified from both outpoints. It closes on the card that lists
+what the run does not prove.
+
+Recorded by `cli/ui-video.mjs --one-click`, paced by `cli/video-encode.mjs`, and
+held to its own log by `cli/ui-one-click.mjs`. The same page still has the manual
+buttons for anyone who wants to drive one step at a time.
 
 ## 5. Deliverables checklist
 
@@ -102,7 +108,7 @@ them.
 | Criterion | What to show |
 |---|---|
 | Functional completeness | the page runs compile → signatures → hold → anchor → check → release → receipt, with two refusals, on devnet |
-| User flow and experience | eight numbered steps, no wallet or cell vocabulary in the user path, every hash shown next to the thing it commits |
+| User flow and experience | one button runs all eight steps and prints what each produced; the manual path is still there for anyone who wants to drive it step by step, and every hash is shown next to the thing it commits |
 | Relevance to Fiber and CKB | the money is a Fiber hold created on the payee's own node; the payment hash sits in the anchored record; the deployed script enforces the date arithmetic and the record's immutability |
 | Technical soundness | deployed verifier, 9 Rust integration tests, 72 JavaScript tests, a page driver, a published trust model, and a receipt that re-verifies from the chain |
 | User friendliness | the terms are ordinary language; the only thing a signer holds is a key in their browser |
