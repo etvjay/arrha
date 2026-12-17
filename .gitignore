@@ -28,3 +28,6 @@ app/data/outro.mp4
 app/data/f[0-9]*.png
 app/data/v[0-9]*.png
 app/data/frame*.png
+# Vendored browser modules are copied from node_modules at build time by
+# scripts/vendor-noble.sh; they are not edited by hand.
+app/public/vendor/

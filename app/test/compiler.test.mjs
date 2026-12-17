@@ -1,4 +1,5 @@
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { compileTerms, describeCompiler, compilerConfig } from "../lib/compiler.mjs";
 import { sheetDigest, validateTerms } from "../lib/terms.mjs";
@@ -11,6 +12,85 @@ const HINTS = {
 };
 
 const stub = { config: { ...compilerConfig({}), mode: "stub", apiKey: "" } };
+
+test("a truncated model reply is retried with a wider budget", async () => {
+  const seen = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    const body = JSON.parse(init.body);
+    seen.push(body.max_tokens);
+    const truncated = seen.length === 1;
+    return {
+      ok: true,
+      json: async () => ({
+        choices: [{
+          finish_reason: truncated ? "length" : "stop",
+          message: {
+            content: truncated ? "" : JSON.stringify({
+              status: "compiled",
+              terms: {
+                reference: "PO-4417",
+                currency: "USD",
+                parties: { buyer: { name: "Northwind Factors" }, supplier: { name: "Harbour Logistics" } },
+                amount: { cents: 1_250_000, rule: "exactly" },
+                due: { rule: "net_days", days: 30 },
+                delivery: { condition: "40 pallets delivered to the depot" },
+              },
+            }),
+          },
+        }],
+      }),
+    };
+  };
+  try {
+    const result = await compileTerms({
+      ...HINTS,
+      negotiation: "We agree to settle PO-4417 at USD 12,500. Payment net 30. Delivery: 40 pallets delivered to the depot.",
+    }, { config: { ...compilerConfig({}), mode: "openai", apiKey: "k" } });
+    assert.equal(result.status, "compiled");
+    assert.equal(result.engine.simulated, false);
+    assert.deepEqual(seen, [8192, 16384]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("the retention fixture: the model reads the balance, the rules refuse to guess", async () => {
+  const negotiation = readFileSync(new URL("../cli/fixtures/retention/negotiation.txt", import.meta.url), "utf8");
+  const hints = {
+    negotiation,
+    buyer: "Calder Ridge Construction",
+    supplier: "Vasquez Electric Inc.",
+    reference: "CR-1187-RET",
+    asOf: "2026-12-16",
+  };
+
+  // The text names the subcontract price and the balance, so the deterministic
+  // reader refuses to pick one. That refusal is the intended fallback behaviour:
+  // two amounts is a question, not a choice.
+  const fallback = await compileTerms(hints, stub);
+  assert.equal(fallback.status, "refused");
+  assert.deepEqual(fallback.reasons.map((r) => r.code), ["amount_conflict"]);
+
+  // The model sees which amount is the balance, and the rules then validate it.
+  const model = await compileTerms(hints, {
+    config: { ...compilerConfig({}), mode: "openai", apiKey: "k" },
+    callModel: async () => ({
+      status: "compiled",
+      terms: {
+        currency: "USD",
+        amount: { cents: 1_480_000, rule: "exactly" },
+        due: { rule: "net_days", days: 10 },
+        delivery: { condition: "release conditional on the subcontract ledger balance and no open good faith dispute" },
+      },
+    }),
+  });
+  assert.equal(model.status, "compiled");
+  assert.deepEqual(model.terms.amount, { cents: 1_480_000, rule: "exactly" });
+  assert.deepEqual(model.terms.due, { rule: "net_days", days: 10 });
+  assert.match(model.terms.delivery.condition, /good faith dispute/);
+  assert.equal(model.due_for_today.due_date, "2026-12-26");
+});
 
 test("fixture 1: a clean net-30 negotiation compiles", async () => {
   const result = await compileTerms({

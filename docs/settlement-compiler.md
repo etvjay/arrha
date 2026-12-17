@@ -5,9 +5,11 @@ the same bytes, anchor it, check the invoice against it, and settle the money
 over Fiber only when the check passes. No step asks anyone to understand a
 blockchain.
 
-This is the engine behind the flow. There is no page for it yet; the commands
-below are the whole interface, and the run in `docs/evidence/settlement-run.txt`
-is one uninterrupted devnet execution of all of them.
+The commands below are the whole engine, and the run in
+`docs/evidence/settlement-run.txt` is one uninterrupted devnet execution of all of
+them. The same engine is served to a browser at `/settle`; the page adds nothing
+but the two signing keys, which are generated in the browser and never reach the
+server.
 
 ## The flow, command by command
 
@@ -25,25 +27,27 @@ is one uninterrupted devnet execution of all of them.
 ```bash
 cd app
 node cli/settlement.mjs compile --negotiation-file neg.txt \
-  --buyer "Northlight Studio" --supplier "Ferraro Films Ltd" --reference KESTREL-01
+  --buyer "Calder Ridge Construction" --supplier "Vasquez Electric Inc." --reference CR-1187-RET
 node cli/settlement.mjs ratify <id>
 node cli/settlement.mjs hold <id>
 node cli/settlement.mjs pay <id>
 node cli/settlement.mjs anchor <id> --payment-hash <hash from hold>
-node cli/settlement.mjs check <id> --invoice-file invoice.txt --as-of 2027-01-20
+node cli/settlement.mjs check <id> --invoice-file invoice.txt --as-of 2026-12-22
 node cli/settlement.mjs settle <id>
 node cli/settlement.mjs receipt <id>
 node cli/settlement.mjs verify-receipt <id>
 ```
 
 `cli/demo.sh` runs all of it in order, including two deliberate refusals. It
-defaults to the agency case in `cli/fixtures/agency/`.
+defaults to the retention case in `cli/fixtures/retention/`.
 
 The compiler asks the model for JSON and gives it a token budget wide enough for
-its reasoning plus the sheet (`COMPILER_MAX_TOKENS`, default 8192). A 1500-token
-budget spent every token on reasoning for this negotiation and returned no
-content at all, which is why the budget is explicit and why an empty response
-reports its `finish_reason`.
+its reasoning plus the sheet (`COMPILER_MAX_TOKENS`, default 8192). Reasoning
+tokens count against that budget and vary between calls on the same thread, so an
+answer truncated at the budget is retried at 2x and then 4x before the caller
+falls back to the deterministic read. A 1500-token budget was spent entirely on
+reasoning and returned no content at all, which is why the budget is explicit and
+why an empty response reports its `finish_reason`.
 
 ## Why the sheet needs no new script
 
@@ -83,27 +87,29 @@ Not enforced, and stated in every receipt under `not_judged_by_the_chain`:
 
 ## Evidence (devnet)
 
-From `docs/evidence/settlement-run.txt`, session `stmxqs6j08mcmhxl`, the agency
+From `docs/evidence/settlement-run.txt`, session `stmxqtifbd3j299a`, the retention
 case, with the model doing both reads:
 
 | What | Value |
 |---|---|
-| Compiled sheet | KESTREL-01, exactly $2,250.00, net 14 from the invoice date, digest `0x1896ede6…ce16f`, compiler `zai-org/GLM-5.3-Flash` (`simulated: false`) |
-| Sheet anchor | tx `0x0b50a479…eb7a`, block 8247, 3,224-byte frame, commits the held payment hash |
-| Dry run of the deployed script on the sheet frame | accepted, 8,612,341 cycles |
-| Refusal 1 | `terms_conflict`, ratified net 14 against an invoice claiming net 30 |
-| Refusal 2 | `amount_mismatch`, $2,250.00 ratified against $2,800.00 invoiced, both numbers printed |
-| Check anchored | tx `0xb018c5c6…1fb5`, block 8251, verdict `past_due`, due 2027-01-01 = 2026-12-18 + 14 |
-| Held payment | `0xc341730d…adf1`, 450,000,000 shannons (4.5 CKB at the demo constant), payee = supplier node `127.0.0.1:21716` |
+| Compiled sheet | CR-1187-RET, exactly USD 14,800.00, net 10 from the invoice date, compiler `zai-org/GLM-5.3-Flash` (`simulated: false`) |
+| Sheet anchor | tx `0x30747f58…515c`, block 8694, 3,356-byte frame, commits the held payment hash |
+| Dry run of the deployed script on the sheet frame | accepted, 8,616,145 cycles |
+| Refusal 1 | `terms_conflict`, ratified net 10 against an invoice claiming net 30 |
+| Refusal 2 | `amount_mismatch`, USD 14,800.00 ratified against USD 17,200.00 invoiced, both numbers printed |
+| Check anchored | verdict `past_due`, due 2026-12-15 = 2026-12-05 + 10, as of 2026-12-22 |
+| Held payment | 2,960,000,000 shannons (29.6 CKB at the demo constant), payee = the supplier's own Fiber node |
 | Settlement | invoice `Paid`, payment `Success` |
 | Receipt re-verification | ok, from the two outpoints alone |
 
-An earlier session (`stmxqrcvpdyrbn44`) ran the same flow on a pallet-supply
-negotiation and produced the same result; its records are still on devnet.
+Earlier sessions ran the same flow on a pallet-supply negotiation
+(`stmxqrcvpdyrbn44`) and on an agency video balance (`stmxqs6j08mcmhxl`); their
+records are still on devnet, and `docs/settlement-problem.md` explains why the demo
+moved on from both.
 
 ## Unit and integration tests
 
-`cd app && npm test` — 70 tests, all passing. They cover the schema and every
+`cd app && npm test` — 71 tests, all passing. They cover the schema and every
 rejection reason, the five compiler fixtures (clean, discount window, explicit
 date, ambiguous, contradiction), ratification (missing party, wrong key, same
 key twice, signature over another sheet), the sheet record (edited terms,

@@ -231,20 +231,81 @@ concrete and checkable: a release condition that is objectively verifiable by
 both parties, funding that is already committed before the work, and a payer who
 gains from surrendering discretion rather than losing a lever.
 
+## Where the criterion points
+
+A sixth ultra report (`research/settlement/criterion.md`) applied the rule from the
+fifth: an objectively verifiable release condition, funding committed before the
+dispute, and a payer who gains from surrendering discretion. It found five
+relationships that satisfy all three, and ranked them on the strength of the
+incentive, the verifiability of the trigger, evidence quality, willingness to pay,
+and how little the chain has to judge.
+
+| Rank | Relationship | Why it qualifies |
+|---|---|---|
+| 1 | Queensland final cash retention released at expiry of the defects-liability period | The money is already in a statutory retention trust; withholding past entitlement, without reasonable excuse, carries a statutory maximum of 200 penalty units or a year's imprisonment |
+| 2 | Louisiana document-complete mortgage loss-draft draw | The servicer already holds the insurance proceeds; release or a specific refusal reason is due within 10 business days, with penalties up to USD 500 per day |
+| 3 | Issuing bank honouring a complying documentary credit | The undertaking is committed before the beneficiary performs; wrongful dishonour carries the drawn amount, interest and legal fees |
+| 4 | Federal prime paying a certified subcontract tranche | Payment is due within 7 days of the prime receiving the government's progress payment, with interest thereafter |
+| 5 | Federal agency paying an accepted-goods invoice | Automatic interest after 30 days — but GSA reports 99.8% on time, which makes the average problem small |
+
+The report's own warning is worth keeping: the strongest compliance case can still
+have infrequent disputes, cheap incumbent workflows and little appetite to pay.
+It also insists on a boundary most pitches blur. A rule that checks amount, date
+and terms cannot establish a retention ledger balance, an expiry event, or the
+absence of a valid security draw. Those are inputs the parties must authorise, not
+facts a model reads off an invoice.
+
+**Case adopted for the build: a California direct contractor releasing retention to
+an electrical subcontractor.** It is not the report's first rank, but it carries the
+same shape in the currency the engine supports, with the statute text verified
+directly:
+
+- **Civ. Code § 8812(a)**: an owner must pay retention to the direct contractor
+  within 45 days after completion of the work of improvement.
+- **Civ. Code § 8814(a)**: the direct contractor must pay each subcontractor's
+  share **within 10 days after receiving** all or part of a retention payment.
+- **Civ. Code § 8814(c)**: with a good faith dispute it may withhold no more than
+  150% of the estimated value of the disputed amount.
+- **B&P Code § 7108.5(b)**: a violation makes the licensee liable for a penalty of
+  **2% of the amount due per month** for every month payment is not made.
+
+All three conditions hold. The retention is money the contractor already holds, not
+money the subcontractor must prefund. The release trigger is documentary: the
+subcontract's retention rate, the owner's retention payment, the ledger balance, and
+an open-dispute flag. And the payer's incentive is the opposite of the agency case:
+past the ten-day clock, withholding earns 2% a month for the payee and a
+disciplinary exposure for the licence.
+
+What the case does not fix: no published frequency for disputes over this exact
+tranche, incumbents that already handle retention paperwork (Textura, GCPay,
+Siteline), and no evidence that a contractor pays to give up the discretion. The
+difference from the agency case is that the discretion has an expiry date and a
+statutory price.
+
 ## What changed in the build because of this
 
-The first demonstration used an industrial pallet delivery: a fixed total, net 30,
-goods received. The research moved the demonstration to **an independent agency
-settling the fixed balance of a video job with a freelance studio**, where the
-amount is already agreed, the deposit is already paid, and the only open question
-is whether the final invoice matches the terms.
+The demonstration has been through three cases, each move driven by the case before
+it failing a test:
 
-The fifth report argues that this case's mechanism fit is exactly why its
-remaining problem is small. The demonstration is still worth keeping, because it
-exercises the whole mechanism on a thread a buyer recognises: one negotiation,
-two signatures, two refusals, one anchored verdict, one released hold, one
-receipt that re-verifies from the chain. What it does not do is prove demand, and
-nothing in the build should be read as claiming it does.
+1. An industrial pallet delivery, net 30, goods received. Dropped because the pain
+   evidence was about general payment terms, not this mechanism.
+2. An independent agency settling the fixed balance of a video job with a freelance
+   studio. Dropped because the money and the motive sat on opposite sides, the
+   documented blockers were outside a documentary check, and prefunded release
+   already exists at published prices.
+3. **A California direct contractor releasing retention to an electrical
+   subcontractor**, ten days after the owner paid retention, with 2% a month on what
+   is withheld. This is the case the fixtures, the demo and the page now use, and the
+   transcript in `docs/evidence/settlement-run.txt` is a full devnet run of it.
+
+What the build does not do is prove demand. It demonstrates the mechanism on a
+relationship where the payer's discretion has expired and where the release is
+checkable from documents both parties signed. The kill question from the fifth
+report still stands, now in a sharper form:
+
+> "Show me the last retention release where the owner had already paid, the balance
+> was not in dispute, and the ten days still ran out. What did it cost you, and who
+> would have signed for a rule that released it on day ten?"
 
 ## Sources
 

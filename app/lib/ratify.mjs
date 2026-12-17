@@ -66,6 +66,28 @@ export function signSheet(digestHex, privateKeyHex, role) {
   };
 }
 
+/**
+ * Assemble a ratification from a signature produced elsewhere, typically in the
+ * browser that holds the key. The private key never reaches this process; the
+ * recovered public key is what proves the signature came from it.
+ */
+export function ratificationFromSignature({ role, digest, publicKey, signature, signedAt }) {
+  if (!RATIFIER_ROLES.includes(role)) throw new Error(`unknown ratifier role: ${role}`);
+  const pub = String(publicKey ?? "").replace(/^0x/, "").toLowerCase();
+  if (!/^(02|03)[0-9a-f]{64}$/.test(pub)) throw new Error("public key must be a compressed secp256k1 key");
+  const sig = String(signature ?? "").replace(/^0x/, "").toLowerCase();
+  if (!/^[0-9a-f]{130}$/.test(sig)) throw new Error("signature must be 65 bytes of hex (r, s, recovery id)");
+  return {
+    role,
+    alg: ALG,
+    public_key: ccc.hexFrom(Buffer.from(pub, "hex")),
+    lock_args: blake160(ccc.hexFrom(Buffer.from(pub, "hex"))),
+    digest,
+    value: `0x${sig}`,
+    signed_at: signedAt ?? new Date().toISOString(),
+  };
+}
+
 export function verifySignature(ratification) {
   const reasons = [];
   if (!ratification || typeof ratification !== "object") return { ok: false, reasons: ["missing ratification"] };

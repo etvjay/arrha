@@ -102,32 +102,44 @@ async function modelReadInvoice(text, cfg, callModel) {
 }
 
 async function defaultCallModel({ system, user, cfg }) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), cfg.timeoutMs);
-  try {
-    const response = await fetch(`${cfg.baseUrl}/chat/completions`, {
-      method: "POST",
-      signal: controller.signal,
-      headers: { "content-type": "application/json", authorization: `Bearer ${cfg.apiKey}` },
-      body: JSON.stringify({
-        model: cfg.model,
-        temperature: 0,
-        max_tokens: Number(process.env.READER_MAX_TOKENS ?? 2048),
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: user },
-        ],
-      }),
-    });
-    if (!response.ok) throw new Error(`model endpoint returned ${response.status}: ${(await response.text()).slice(0, 160)}`);
-    const json = await response.json();
-    const message = json?.choices?.[0]?.message ?? {};
-    if (!message.content) throw new Error("model returned no content");
-    return JSON.parse(String(message.content).trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""));
-  } finally {
-    clearTimeout(timer);
+  // Same reasoning-budget problem as the compiler: a truncated answer is retried
+  // with a wider budget before the caller falls back to the deterministic read.
+  const base = Number(process.env.READER_MAX_TOKENS ?? 2048);
+  let last = null;
+  for (const budget of [base, base * 2, base * 4]) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), cfg.timeoutMs);
+    try {
+      const response = await fetch(`${cfg.baseUrl}/chat/completions`, {
+        method: "POST",
+        signal: controller.signal,
+        headers: { "content-type": "application/json", authorization: `Bearer ${cfg.apiKey}` },
+        body: JSON.stringify({
+          model: cfg.model,
+          temperature: 0,
+          max_tokens: budget,
+          response_format: { type: "json_object" },
+          messages: [
+            { role: "system", content: system },
+            { role: "user", content: user },
+          ],
+        }),
+      });
+      if (!response.ok) throw new Error(`model endpoint returned ${response.status}: ${(await response.text()).slice(0, 160)}`);
+      const json = await response.json();
+      const choice = json?.choices?.[0] ?? {};
+      const message = choice.message ?? {};
+      if (!message.content) {
+        last = new Error(`model returned no content (finish_reason: ${choice.finish_reason ?? "unknown"})`);
+        if (choice.finish_reason === "length") continue;
+        throw last;
+      }
+      return JSON.parse(String(message.content).trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""));
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  throw last ?? new Error("model returned no content");
 }
 
 /** Read the invoice. A low-confidence reading is treated as unreadable on purpose. */

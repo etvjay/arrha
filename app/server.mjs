@@ -8,6 +8,7 @@ import { CAPSULE3_HEADER_LEN } from "./lib/capsule3.mjs";
 import { deliver, verifyAnchoredFrame } from "./provider.mjs";
 import { readerConfig } from "./lib/model.mjs";
 import { dryRunFrame, fetchFrame, providerAddress, tip, NETWORK } from "./lib/chain.mjs";
+import { createSettlementApi } from "./settlement-api.mjs";
 import {
   createHoldInvoice,
   invoiceStatus,
@@ -394,7 +395,29 @@ const STATIC = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/styles.css": ["styles.css", "text/css; charset=utf-8"],
   "/app.js": ["app.js", "text/javascript; charset=utf-8"],
+  "/settle": ["settle.html", "text/html; charset=utf-8"],
+  "/settle.js": ["settle.js", "text/javascript; charset=utf-8"],
+  "/settle.css": ["settle.css", "text/css; charset=utf-8"],
 };
+
+// Vendored browser ESM for the signing keys (and anything else under /vendor/).
+// Read from disk per request with a path guard; nothing outside public/ is served.
+function serveVendor(res, pathname) {
+  const target = path.join(PUBLIC_DIR, pathname.replace(/^\.\.?\//, ""));
+  if (!target.startsWith(PUBLIC_DIR + path.sep) || !/\.(js|mjs|json|wasm)$/.test(target)) {
+    res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+    res.end("not found");
+    return;
+  }
+  try {
+    const buffer = fs.readFileSync(target);
+    res.writeHead(200, { "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=3600" });
+    res.end(buffer);
+  } catch {
+    res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+    res.end("not found");
+  }
+}
 
 function serveStatic(res, entry) {
   if (!entry) {
@@ -413,12 +436,34 @@ function serveStatic(res, entry) {
   }
 }
 
+const settle = createSettlementApi({ json, readBody });
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
   const method = req.method ?? "GET";
 
   if (method === "GET" && STATIC[url.pathname]) {
     return serveStatic(res, STATIC[url.pathname]);
+  }
+  if (method === "GET" && url.pathname.startsWith("/vendor/")) {
+    return serveVendor(res, url.pathname);
+  }
+  if (url.pathname.startsWith("/api/settle/")) {
+    const parts = url.pathname.split("/").filter(Boolean);
+    try {
+      if (parts.length === 3 && parts[2] === "health" && method === "GET") return await settle.health(res);
+      if (parts.length === 3 && parts[2] === "sessions" && method === "POST") return await settle.create(req, res);
+      if (parts.length === 4 && parts[2] === "sessions" && method === "GET") return await settle.get(res, parts[3]);
+      if (parts.length === 5 && parts[2] === "sessions" && method === "POST") {
+        const action = settle[parts[4]];
+        if (typeof action === "function") return await action(req, res, parts[3]);
+      }
+      return json(res, 404, { error: "not found" });
+    } catch (error) {
+      const status = error.status ?? 500;
+      if (status >= 500) console.error("settle", error);
+      return json(res, status, { error: error.message, reasons: error.extra?.reasons ?? null });
+    }
   }
 
   const route = `${method} ${url.pathname}`;

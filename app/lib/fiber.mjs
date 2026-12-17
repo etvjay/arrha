@@ -102,5 +102,5 @@ export async function health() {
       return { url, reachable, detail: message.split("\n")[0].slice(0, 120) };
     }
   };
-  return { payee: await probe(PAYEE_RPC), payer: await probe(PAYER_RPC) };
+  return { payee: await probe(PAYEE_RPC), payer: await probe(PAYER_RPC), supplier: await probe(SUPPLIER_RPC) };
 }

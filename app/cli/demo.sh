@@ -5,25 +5,27 @@
 #
 #   MODEL_PROVIDER=openai MODEL_BASE_URL=... MODEL_ID=... MODEL_API_KEY=... ./cli/demo.sh
 #
-# The default fixtures are the case the research supports best: an agency settling
-# the fixed balance of a video job with a freelance studio. See
-# docs/settlement-problem.md for why that trade, and for the cases this product
-# does not fit.
+# The default fixtures are the case the research supports best: a California direct
+# contractor releasing retention to an electrical subcontractor inside the ten days
+# the statute gives it (Civ. Code 8814), where withholding past entitlement carries
+# 2 percent per month (B&P Code 7108.5). The money is already held as retention, and
+# the payer benefits from releasing it. See docs/settlement-problem.md for why this
+# case and not the earlier ones.
 #
 # Requires: CKB devnet on 127.0.0.1:8114, payer node on 21714, supplier node on
 # 21716 with a channel from the payer, and a provider key at demo/provider.key.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-FIXTURES=${FIXTURES:-cli/fixtures/agency}
+FIXTURES=${FIXTURES:-cli/fixtures/retention}
 NEGOTIATION=${NEGOTIATION:-$FIXTURES/negotiation.txt}
 INVOICE_PASS=${INVOICE_PASS:-$FIXTURES/invoice-pass.txt}
 INVOICE_REFUSE=${INVOICE_REFUSE:-$FIXTURES/invoice-terms-conflict.txt}
 INVOICE_WRONG_AMOUNT=${INVOICE_WRONG_AMOUNT:-$FIXTURES/invoice-amount-mismatch.txt}
-AS_OF=${AS_OF:-2027-01-06}
-BUYER=${BUYER:-"Northlight Studio"}
-SUPPLIER=${SUPPLIER:-"Ferraro Films Ltd"}
-REFERENCE=${REFERENCE:-KESTREL-01}
+AS_OF=${AS_OF:-2026-12-22}
+BUYER=${BUYER:-"Calder Ridge Construction"}
+SUPPLIER=${SUPPLIER:-"Vasquez Electric Inc."}
+REFERENCE=${REFERENCE:-CR-1187-RET}
 
 step() { printf '\n=== %s ===\n' "$1"; }
 
@@ -50,10 +52,10 @@ node cli/settlement.mjs anchor "$ID" --payment-hash "$PH"
 step "dry run through the deployed verifier"
 node cli/settlement.mjs dryrun "$ID"
 
-step "check refused: invoice states net 30 against a ratified net 14"
+step "check refused: invoice states net 30 against a ratified net 10"
 node cli/settlement.mjs check "$ID" --invoice-file "$INVOICE_REFUSE" --as-of "$AS_OF" || true
 
-step "check refused: invoice adds editing hours the sheet never ratified"
+step "check refused: invoice adds a field order the sheet never ratified"
 node cli/settlement.mjs check "$ID" --invoice-file "$INVOICE_WRONG_AMOUNT" --as-of "$AS_OF" || true
 
 step "check passes and anchors"

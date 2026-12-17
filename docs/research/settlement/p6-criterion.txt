@@ -1,0 +1,67 @@
+# Sixth question: where is the payer the one who gains from giving up discretion?
+
+The fifth report demoted the case we had chosen and left a test for a better one.
+This run applies that test. Do not re-rank the general problem; hunt for the
+specific relationships where all three conditions hold at once, from published
+evidence.
+
+The mechanism: both parties ratify a term sheet in plain words, the payer commits
+the money into a hold before or at delivery, and the money releases automatically
+when the documents the parties already agreed are consistent (amount, due date,
+terms). The chain does not judge whether the work was good, who signed, or
+whether the invoice is forged. It judges whether the payment matches the terms
+both parties signed.
+
+The three conditions, all required:
+
+A. The release condition is objectively verifiable from documents, not a
+   judgement about quality, taste, approval or fitness. Examples of conditions
+   that qualify: delivery of a named file with a stated hash, a meter reading, a
+   weight certificate, a milestone acceptance that the counterparty must give
+   within a stated window or be deemed to have given, a customs release, a
+   shipping bill of lading, a compliance certificate, a certificate of insurance,
+   occupancy, a completion notice.
+
+B. The money is already committed before the work or the dispute, by the payer or
+   by the payer's funder. Examples: escrow, retention, prefunded project
+   accounts, construction retainage, letters of credit, prepaid service accounts,
+   insurance proceeds held pending documentation, budget already appropriated.
+
+C. The payer benefits from surrendering discretion, rather than losing a lever.
+   This is the hard one and the reason this run exists. Look for payers who are
+   rewarded for paying on time or for provable compliance: prompt-payment
+   statutes and their penalties, government and public-sector payment
+   obligations with published interest, UK payment practice reporting and the
+   Procurement Act 2023, large buyers with supplier-payment codes, utilities with
+   regulatory service standards, insurers with claims-settlement deadlines,
+   platforms required to release seller funds, grant makers and NGOs with
+   disbursement rules, funds with capital-call or distribution waterfalls,
+   franchisors paying franchisees, marketplaces with seller-protection rules,
+   regulated utilities paying feed-in tariffs, carbon and renewable credit
+   registries, export credit agencies.
+
+Answer, in this order:
+
+1. A shortlist of at most six segments where A, B and C all hold. For each: who
+   the payer is, who the payee is, the exact document that triggers release, who
+   is already holding the money, and the published rule that makes the payer
+   better off paying on time (statute, code, contract template, regulator
+   standard). Cite the rule.
+
+2. For each shortlist entry, what the dispute actually looks like today: the
+   frequency, the money at stake, the delay, the cost of resolving it, with
+   published numbers and URLs. Say where numbers do not exist.
+
+3. Which of the six has the smallest number of incumbent products already doing
+   this? Name the incumbents per segment with prices where published.
+
+4. Rank the six on: strength of condition C, verifiability of A, evidence
+   quality, willingness to pay evidence, and how little the chain has to judge.
+   Show the ranking as a table with a short justification per row.
+
+5. The one segment you would put in front of a judge in a 4-minute demo, and the
+   one concrete transaction you would show, with real published terms.
+
+Rules: every number needs a URL and a date. Separate published fact from
+inference. Do not recommend the product or flatter the premise. If no segment
+satisfies all three conditions, say so and name the closest two.

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Settlement compiler — agreement in words, money on a signed check</title>
+<link rel="stylesheet" href="/settle.css" />
+<script type="importmap">
+{
+  "imports": {
+    "@noble/curves/": "/vendor/noble/curves/",
+    "@noble/hashes/": "/vendor/noble/hashes/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <h1>Settlement compiler</h1>
+      <p class="sub">Two parties write an agreement in plain words. Both sign the same sheet. The money is committed, and it moves on a dated, checkable record — not on a promise.</p>
+    </div>
+    <div class="status" id="status" aria-live="polite">
+      <span class="chip" id="chip-chain">chain · …</span>
+      <span class="chip" id="chip-fiber">fiber · …</span>
+      <span class="chip" id="chip-engine">compiler · …</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="rail" id="rail" aria-label="Steps">
+    <a href="#step-negotiation" data-step="negotiation">1 · Negotiation</a>
+    <a href="#step-sheet" data-step="sheet">2 · Sheet</a>
+    <a href="#step-sign" data-step="sign">3 · Signatures</a>
+    <a href="#step-fund" data-step="fund">4 · Money committed</a>
+    <a href="#step-anchor" data-step="anchor">5 · Anchored record</a>
+    <a href="#step-check" data-step="check">6 · Invoice check</a>
+    <a href="#step-settle" data-step="settle">7 · Settlement</a>
+    <a href="#step-receipt" data-step="receipt">8 · Receipt</a>
+  </nav>
+
+  <section class="card" id="step-negotiation">
+    <div class="card-head">
+      <h2>1 · The negotiation, in words</h2>
+      <p>Paste the thread where the amount and the payment terms were agreed. The compiler reads it and shows you every term it extracted. It asks when something is missing and refuses when two statements contradict.</p>
+    </div>
+    <div class="row">
+      <button class="link" id="load-example" type="button">Load the example thread</button>
+      <span class="hint" id="example-hint"></span>
+    </div>
+    <textarea id="negotiation" rows="10" spellcheck="false" placeholder="Paste the email thread, the message, or the offer text…"></textarea>
+    <div class="grid2">
+      <label>Buyer of record <input id="buyer" placeholder="Northlight Studio" /></label>
+      <label>Supplier of record <input id="supplier" placeholder="Ferraro Films Ltd" /></label>
+      <label>Reference the buyer will quote <input id="reference" placeholder="KESTREL-01" /></label>
+      <label>As-of date for the check <input id="as-of" placeholder="2027-01-06" /></label>
+    </div>
+    <div class="row">
+      <button class="primary" id="compile" type="button">Compile the terms</button>
+      <span class="hint">The model reads; the rules validate. A missing term becomes a question, never a default.</span>
+    </div>
+    <div class="result" id="compile-out" hidden></div>
+  </section>
+
+  <section class="card locked" id="step-sheet">
+    <div class="card-head">
+      <h2>2 · The sheet both parties are about to sign</h2>
+      <p>The sheet is the only thing the money will be checked against. Its digest is what the signatures cover, so an edited term is a different sheet, not a changed one.</p>
+    </div>
+    <div class="result" id="sheet-out" hidden></div>
+  </section>
+
+  <section class="card locked" id="step-sign">
+    <div class="card-head">
+      <h2>3 · Two keys, two signatures, one digest</h2>
+      <p>Each signature is made in your browser with a key this server never receives. It only accepts a signature that recovers to the public key you present, over the digest above. The same key cannot sign as both parties.</p>
+    </div>
+    <div class="signers">
+      <div class="signer" id="signer-buyer">
+        <h3>Buyer</h3>
+        <dl class="kv"><dt>key</dt><dd id="buyer-key">not created yet</dd></dl>
+        <button class="primary" data-sign="buyer" type="button">Sign the sheet as buyer</button>
+      </div>
+      <div class="signer" id="signer-supplier">
+        <h3>Supplier</h3>
+        <dl class="kv"><dt>key</dt><dd id="supplier-key">not created yet</dd></dl>
+        <button class="primary" data-sign="supplier" type="button">Sign the sheet as supplier</button>
+      </div>
+    </div>
+    <div class="row small">
+      <button class="link" id="reset-keys" type="button">Discard both keys and start again</button>
+      <span class="hint">Demo keys, held in this browser. They prove agreement on these bytes, not legal identity.</span>
+    </div>
+    <div class="result" id="sign-out" hidden></div>
+  </section>
+
+  <section class="card locked" id="step-fund">
+    <div class="card-head">
+      <h2>4 · Commit the money</h2>
+      <p>An invoice for exactly the ratified amount is opened on the supplier's Fiber node, and the buyer pays into it. The money leaves the buyer's balance and stops in flight: only the preimage releases it, and the preimage is held until a check passes.</p>
+    </div>
+    <div class="row">
+      <button class="primary" id="fund" type="button">Open the hold and pay into it</button>
+      <span class="hint" id="fund-hint"></span>
+    </div>
+    <div class="result" id="fund-out" hidden></div>
+  </section>
+
+  <section class="card locked" id="step-anchor">
+    <div class="card-head">
+      <h2>5 · Anchor the sheet</h2>
+      <p>The sheet, both signatures and the held payment hash go into one on-chain record. The deployed verifier is then run over the written record, so the verdict below comes from the chain, not from this page.</p>
+    </div>
+    <div class="row">
+      <button class="primary" id="anchor" type="button">Anchor the sheet</button>
+      <span class="hint">One transaction. The record cannot be edited afterwards; a change is a different record.</span>
+    </div>
+    <div class="result" id="anchor-out" hidden></div>
+  </section>
+
+  <section class="card locked" id="step-check">
+    <div class="card-head">
+      <h2>6 · Check the invoice</h2>
+      <p>The invoice is read and measured against the ratified sheet: amount, the terms it states, and the due date those terms produce. A mismatch is refused with a reason and no dated verdict; a match is anchored with a verdict. Neither the page nor the model gets a vote on whether the work was done.</p>
+    </div>
+    <div class="row">
+      <button class="link" data-invoice="pass" type="button">Use the invoice that matches</button>
+      <button class="link" data-invoice="terms" type="button">Use one that claims net 30</button>
+      <button class="link" data-invoice="amount" type="button">Use one that adds editing hours</button>
+    </div>
+    <textarea id="invoice" rows="8" spellcheck="false" placeholder="Paste the invoice text…"></textarea>
+    <div class="row">
+      <button class="primary" id="check" type="button">Check this invoice</button>
+      <span class="hint" id="check-hint"></span>
+    </div>
+    <div class="result" id="check-out" hidden></div>
+  </section>
+
+  <section class="card locked" id="step-settle">
+    <div class="card-head">
+      <h2>7 · Release, or refuse to</h2>
+      <p>The sheet and the check are read back from the chain, the gate is applied to what the chain says, and only then is the preimage released. If the gate refuses, nothing moves.</p>
+    </div>
+    <div class="result" id="gate-out" hidden></div>
+    <div class="row">
+      <button class="primary" id="settle" type="button">Release the money</button>
+      <span class="hint">Settling re-reads both records first. A cached verdict is not enough.</span>
+    </div>
+    <div class="result" id="settle-out" hidden></div>
+  </section>
+
+  <section class="card locked" id="step-receipt">
+    <div class="card-head">
+      <h2>8 · The receipt</h2>
+      <p>One record that carries the terms, both signatures, the dated verdict, the held payment and the settlement. It is assembled from the two on-chain records and then verified the way a stranger would verify it, before it is shown here.</p>
+    </div>
+    <div class="row">
+      <button class="primary" id="receipt" type="button">Assemble and verify the receipt</button>
+      <span class="hint">Verification re-reads both outpoints. It does not trust this page's copy.</span>
+    </div>
+    <div class="result" id="receipt-out" hidden></div>
+    <div class="row small">
+      <button class="link" id="download-receipt" type="button" hidden>Download the receipt JSON</button>
+      <span class="hint">Hand it to the other side. They can verify it without this page's cooperation.</span>
+    </div>
+  </section>
+
+  <section class="card limits">
+    <div class="card-head">
+      <h2>What this does not judge</h2>
+      <p>Stated on every receipt, not in a footnote.</p>
+    </div>
+    <ul id="limits-list">
+      <li>Whether the work described in the sheet was actually done. The parties judge that; the chain records what they signed.</li>
+      <li>That a key belongs to a real company. The demo keys are generated in your browser and are not legal identity.</li>
+      <li>The CKB/USD conversion. It is an operator constant for this devnet, not a market rate.</li>
+      <li>That the invoice document is authentic. The record commits its hash, nothing more.</li>
+      <li>That a model read the thread or the invoice correctly. That is why both parties ratify between compile and money, and why an unreadable invoice anchors a review instead of guessing.</li>
+      <li>This runs on the CKB devnet over Fiber, whose release candidate is not mainnet-ready. It demonstrates the mechanism, not a production payment rail.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span id="session-line">no session yet</span>
+  <span id="error-line" class="error" role="alert"></span>
+</footer>
+
+<script type="module" src="/settle.js"></script>
+</body>
+</html>

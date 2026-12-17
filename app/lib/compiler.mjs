@@ -26,7 +26,7 @@ export function compilerConfig(env = process.env) {
     apiKey: env.MODEL_API_KEY ?? "",
     model: env.MODEL_ID ?? "zai-org/GLM-5.3-Flash",
     revision: env.MODEL_REVISION ?? env.MODEL_ID ?? "unknown",
-    timeoutMs: Number(env.MODEL_TIMEOUT_MS ?? 30_000),
+    timeoutMs: Number(env.MODEL_TIMEOUT_MS ?? 120_000),
   };
 }
 
@@ -238,39 +238,49 @@ async function compileWithModel(input, cfg, callModel) {
 }
 
 async function defaultCallModel({ system, user, cfg }) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), cfg.timeoutMs);
-  try {
-    const response = await fetch(`${cfg.baseUrl}/chat/completions`, {
-      method: "POST",
-      signal: controller.signal,
-      headers: { "content-type": "application/json", authorization: `Bearer ${cfg.apiKey}` },
-      body: JSON.stringify({
-        model: cfg.model,
-        temperature: 0,
-        // Room for the model's reasoning plus the JSON: a 1500-token budget was
-        // spent on reasoning alone for a full negotiation, which returned no
-        // content at all.
-        max_tokens: Number(process.env.COMPILER_MAX_TOKENS ?? 8192),
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: user },
-        ],
-      }),
-    });
-    if (!response.ok) throw new Error(`model endpoint returned ${response.status}: ${(await response.text()).slice(0, 200)}`);
-    const json = await response.json();
-    const choice = json?.choices?.[0] ?? {};
-    const message = choice.message ?? {};
-    if (message.refusal) throw new Error(`model refused: ${String(message.refusal).slice(0, 120)}`);
-    if (!message.content) {
-      throw new Error(`model returned no content (finish_reason: ${choice.finish_reason ?? "unknown"})`);
+  // Reasoning tokens count against max_tokens, and how many a negotiation needs
+  // varies between calls: with a fixed budget the same thread sometimes came
+  // back with an empty message and finish_reason "length". So the first attempt
+  // uses the configured budget and an exhausted one is retried with a wider one
+  // before the caller falls back.
+  const base = Number(process.env.COMPILER_MAX_TOKENS ?? 8192);
+  const budgets = [base, base * 2, base * 4];
+  let last = null;
+  for (const budget of budgets) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), cfg.timeoutMs);
+    try {
+      const response = await fetch(`${cfg.baseUrl}/chat/completions`, {
+        method: "POST",
+        signal: controller.signal,
+        headers: { "content-type": "application/json", authorization: `Bearer ${cfg.apiKey}` },
+        body: JSON.stringify({
+          model: cfg.model,
+          temperature: 0,
+          max_tokens: budget,
+          response_format: { type: "json_object" },
+          messages: [
+            { role: "system", content: system },
+            { role: "user", content: user },
+          ],
+        }),
+      });
+      if (!response.ok) throw new Error(`model endpoint returned ${response.status}: ${(await response.text()).slice(0, 200)}`);
+      const json = await response.json();
+      const choice = json?.choices?.[0] ?? {};
+      const message = choice.message ?? {};
+      if (message.refusal) throw new Error(`model refused: ${String(message.refusal).slice(0, 120)}`);
+      if (!message.content) {
+        last = new Error(`model returned no content (finish_reason: ${choice.finish_reason ?? "unknown"})`);
+        if (choice.finish_reason === "length") continue;
+        throw last;
+      }
+      return JSON.parse(String(message.content).trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""));
+    } finally {
+      clearTimeout(timer);
     }
-    return JSON.parse(String(message.content).trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""));
-  } finally {
-    clearTimeout(timer);
   }
+  throw last ?? new Error("model returned no content");
 }
 
 function interpretModelOutput(raw, input, cfg) {
