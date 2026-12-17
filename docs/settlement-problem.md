@@ -118,10 +118,11 @@ adoption cost: the product asks finance to fund before delivery.
 | Invoice factoring | 1.9-2.9% per 30 days | Price of liquidity, not of accuracy |
 | Letter of credit | 0.15-0.2% per quarter plus discrepancy review per package | Price of payment assurance in trade |
 
-A per-settlement price for this product therefore has a credible ceiling near
-USD 1 per invoice for the check alone, and only a custody premium above that if
-the buyer genuinely values funds control. Anyone pricing at 1% of settlement value
-is charging more than escrow.
+These are anchors, not demand. The fifth report is explicit that no published
+evidence establishes willingness to pay for this exact combination, so a
+per-settlement ceiling is an inference, not a finding. Reading the anchors, a
+check alone has to beat USD 1 per invoice, and anything at 1% of settlement value
+is charging more than escrow for less than escrow does.
 
 ## The gap no one publicly prices
 
@@ -175,17 +176,75 @@ the right response is to stop rather than to widen the pitch. The ten design
 partner profiles and their first-call disqualifiers are in `uses.md`
 ("What The First Ten Design Partners Should Look Like").
 
+## The case we chose, attacked
+
+A fifth ultra report (`research/settlement/validate-case.md`) was asked to break
+the agency choice rather than confirm it. It does break it, in one specific way.
+
+What holds up:
+
+- Creative production does suffer serious nonpayment: New York City's consumer
+  and worker protection department announced a USD 528,817 settlement with a
+  creative production company on 24 February 2026, covering 350 freelancers.
+- AICP's own guidance on late payments names the friction points: missing
+  contractual deadlines, cost-plus reviews, an unapproved commercial, sequential
+  liability, and the advertiser's financial trouble.
+
+What does not hold up:
+
+- **Slow is not the same as late.** PHD Media's payment practice report shows a
+  60-day average to pay but only 2% of invoices outside agreed terms, with 25%
+  paid at 61 days or more. That is long agreed credit, not breached terms.
+- **The documented blockers are outside the mechanism.** Approval, sequential
+  liability, whether the advertiser paid, and whether the agency can fund the
+  payment are not documentary mismatches. A deterministic check decides none of
+  them, which is the report's sharpest point: *the cleanest mechanism fit may be
+  the smallest remaining problem.* Once acceptance, amount, authority and funding
+  are settled, cheap substitutes are strong; before they are settled, the real
+  disputes are over things the chain explicitly does not judge.
+- **No published frequency for this exact transaction**: not days to payment, not
+  the late rate, not the disputed balance, not the share caused by scope creep.
+- **The money and the motive sit on opposite sides.** The studio owner wants an
+  irrevocable promise; agency finance holds the funds and would have to give up
+  discretion. No evidence was found that a budget holder pays to remove their own
+  ability to withhold.
+- **Prefunded conditional release already exists** at a published price:
+  Contra's paid projects (USD 29 platform fee, ACH 0.8% capped at USD 5, about
+  USD 34 on a USD 5,000 balance), Escrow.com milestones at 2.6%, Upwork at 5%
+  for common card clients. AICP's own recommended schedule is 75% on award and
+  25% on approval of dailies, with change orders negotiated before work starts,
+  so the agreement structure is often already there without a payment channel.
+- **Willingness to pay for this combination is unmeasured.** Published tariffs
+  exist for adjacent risks (escrow, credit insurance under 1% of insured
+  turnover, invoice finance from 0.25% plus base + 2.5%, mediation at GBP 650 per
+  party). None of them prices a documentary check on an already agreed balance.
+
+The report's closing argument is Macaulay's 1963 finding on relational
+contracting: repeat counterparties settle by adjustment and the value of future
+work, and formalising a relationship can be commercially unwelcome. For
+established agency-studio pairs that is a serious counterargument, not a
+refutation.
+
+**Verdict, adopted here:** the agency case is a narrowly bounded hypothesis, not
+the best-supported opportunity. The selection criterion that replaces it is
+concrete and checkable: a release condition that is objectively verifiable by
+both parties, funding that is already committed before the work, and a payer who
+gains from surrendering discretion rather than losing a lever.
+
 ## What changed in the build because of this
 
 The first demonstration used an industrial pallet delivery: a fixed total, net 30,
-goods received. The research moved the demonstration to the case with the best
-combination of documented pain and mechanism fit: **an independent agency settling
-the fixed balance of a video job with a freelance studio**, where the amount is
-already agreed, the deposit is already paid, and the only open question is whether
-the final invoice matches the terms.
+goods received. The research moved the demonstration to **an independent agency
+settling the fixed balance of a video job with a freelance studio**, where the
+amount is already agreed, the deposit is already paid, and the only open question
+is whether the final invoice matches the terms.
 
-That is also the honest shape of the first sale: one accepted balance, two parties
-who both want it settled, one signed sheet, one held payment.
+The fifth report argues that this case's mechanism fit is exactly why its
+remaining problem is small. The demonstration is still worth keeping, because it
+exercises the whole mechanism on a thread a buyer recognises: one negotiation,
+two signatures, two refusals, one anchored verdict, one released hold, one
+receipt that re-verifies from the chain. What it does not do is prove demand, and
+nothing in the build should be read as claiming it does.
 
 ## Sources
 

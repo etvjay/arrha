@@ -1,0 +1,58 @@
+# Fifth question: is the case we chose actually the right one, and would anyone pay?
+
+Four earlier reports ranked audiences, sized the problem, reviewed existing
+solutions and mapped jobs to be done. They converged on one case as the best
+combination of documented pain and fit with the mechanism described in the
+shared context: an independent agency settling the fixed balance of a video
+production job with a freelance studio or production company, where the
+agreement is an email thread, the amount is fixed, the balance follows a
+deposit, and payment terms are short (net 14 to net 30).
+
+This run exists to attack that choice. Answer five things, in this order, and
+say plainly if the case does not survive the evidence.
+
+1. Does the pain exist in this specific case? Find published evidence about
+   payment disputes, late payment, scope creep and invoice rejection between
+   advertising or marketing agencies and freelance production studios, editors,
+   motion designers and crews. Sources to try: industry surveys (AICP, APA,
+   IPA, IPA/ISBA payment terms, Bectu, ScreenSkills, Creative Industries
+   Federation, Freelancers Union, #FreelanceIsn'tFree in New York, UK
+   government payment practice reporting), agency trade press complaints,
+   platform reviews (Mandys, Staff Me Up, ProductionHUB, Shutterstock,
+   Fiverr Pro), small-claims decisions and tribunal reports. Give numbers with
+   URLs: median days to payment, percentage paid late, typical dispute size,
+   how often scope creep is the cause.
+
+2. Who in that relationship would actually pay, and what is the trigger event?
+   The buyer of the product, not the beneficiary. Consider the agency's
+   producer, head of production, or finance lead, and the studio's owner. Say
+   which of the two sides has the budget and which has the motive, and whether
+   the person with the budget would buy a tool that constrains their own
+   ability to hold money back.
+
+3. What do they do today, and what does that cost? Name the actual substitutes
+   with prices: standard invoice plus bank transfer, agency purchase-order and
+   timesheet systems, freelance marketplaces with escrow (Upwork, Fiverr,
+   Contra, Bonsai, Catch), agency management systems (Function Point, Workbook,
+   Streamtime, Adam, Producers' Best Friend), legal letters and small claims.
+   For each, say what it fails to do for a fixed-amount ongoing relationship.
+
+4. Willingness to pay. Look for any published price for a per-settlement
+   verification or hold service in this market: escrow fees, platform fees,
+   payment terms insurance, trade credit insurance premiums, invoice finance
+   rates, legal review prices, mediator day rates. Then state a defensible
+   per-settlement ceiling and the evidence behind it. If no evidence exists for
+   willingness to pay for this exact combination, say so in one sentence rather
+   than estimating.
+
+5. The kill question. In one paragraph: what would have to be true for this
+   case to be worth building, what is the single most likely reason it fails,
+   and what evidence would settle it in under two weeks of interviews. Include
+   the strongest counter-argument you found: an argument that agencies and
+   studios already settle these balances easily because they work together
+   repeatedly and the relationship itself is the enforcement.
+
+Rules: every number needs a URL and a date. Separate published fact from
+inference. Do not recommend the product. If the case is weaker than the earlier
+reports suggested, say which of the twelve cases in the fourth report should
+replace it and why.
