@@ -1,119 +1,140 @@
-# Submission outline: product first, toolkit second
+# Submission: the settlement compiler
 
-For "Show Me the Use Case" (Fiber Network Product Hackathon), deadline 18 December 2026 23:59 UTC.
-Rules that shape everything: user-facing product required, infrastructure-only ineligible, hosted
-interface plus video required, new projects only, code may stay private but must be available to
-judges, and every mocked part must be stated.
+For "Show Me the Use Case" (Fiber Network Product Hackathon), deadline 18 December
+2026 23:59 UTC. The rules that shape this document: a user-facing product is
+required, infrastructure alone is ineligible, a hosted interface and a video are
+required, projects must be new, and every mocked or limited part must be stated.
 
 ## 1. One-liner
 
-**Pay per check whose arithmetic the chain enforces.** An AP team uploads an invoice and the payment
-terms clause, pays a quarter over Fiber, and releases the fee only after a receipt on CKB proves that
-this answer was produced for these exact documents, for that exact payment, and that the due date it
-claims equals the invoice date plus the stated terms.
+**An agreement in plain words becomes a sheet both parties sign, and the money
+moves on a dated record instead of a promise.** The buyer commits the money to a
+Fiber hold, the invoice is checked against the sheet the two parties signed, and
+the hold is released only when the check passes. Every receipt says what it does
+not prove.
 
-## 2. Audience and problem
+## 2. Audience, case and problem
 
-- **Audience:** the operations lead at an AP automation integrator or an AP outsourcing firm, and the
-  AP controller at a middle-market client whose exception queue crosses a company boundary.
-- **Problem:** a reviewer must decide whether an invoice breaches its agreed terms, and when the check
-  is bought from an outside service, the client has no independent way to tell what the service read,
-  what it concluded, what it charged for, or whether the result changed afterwards.
-- **Why now:** per-check pricing is normalised in document tooling (Veryfi lists $0.16 per invoice),
-  Fiber makes a sub-dollar payment economical, and a CKB type script can enforce the arithmetic of the
-  claim rather than merely witnessing it.
-- **What is not claimed:** no blockchain receipt premium is proven. A conjoint study of 234 procurement
-  managers found no significant willingness to pay for blockchain over self-disclosure. The check is
-  sold on speed and price; the receipt is the control, not the premium.
+- **Audience in the demo:** the finance or compliance lead at a California direct
+  contractor that administers retention, and the owner of the electrical
+  subcontractor waiting to be paid.
+- **The case:** the owner has paid retention to the direct contractor. California
+  Civil Code § 8814(a) gives the contractor **ten days** to pass each
+  subcontractor's share on. A good faith dispute allows withholding only up to
+  150% of the disputed amount (§ 8814(c)), and Business and Professions Code
+  § 7108.5(b) makes a violation a disciplinary matter with a penalty of **2% of
+  the amount due per month** payable to the subcontractor.
+- **Why this case and not the obvious ones:** the money is already held as
+  retention, so nobody is asked to prefund a creditor. The release trigger is
+  documentary: the subcontract's retention rate, the owner's retention payment,
+  the ledger balance, and whether a good faith dispute is open. And the payer's
+  discretion has an expiry date with a statutory price, so releasing is not a
+  favour.
+- **The problem in one sentence:** the balance is not in dispute, the work is
+  accepted, the owner has paid, and the ten days still run out because the
+  paperwork lives in email, a ledger, an invoice and a payment run that no one
+  can check against each other.
+- **What is not claimed:** that anyone will pay for this. Six deep research
+  reports are in `../research/settlement/`; the sixth leaves this relationship
+  as the one with an objectively checkable release, committed money and a payer
+  who benefits from releasing. Willingness to pay for a documentary check on an
+  already agreed balance is **unproven**, and the report says so.
 
-## 3. Built versus designed, as of 16 December
+## 3. What is built
 
 | Item | State |
 |---|---|
-| Capsule format v3 (signed header, canonical body, claim fields) | working, tested |
-| CKB type script enforcing framing, provider identity, immutability, date arithmetic, verdict consistency | deployed on devnet, 5 unit tests, 9 integration tests, rejections reproduced with codes 14, 15, 16 |
-| Fiber hold-invoice gate (settle only after verification) | working end to end on devnet |
-| Hosted product page, happy path and refusal path | built; seven checks, receipt and refusal shown in one screen |
-| Real model call (GLM-5.3-Flash on Nebius Token Factory) | built, with the deterministic stub as a labelled fallback |
-| One-container deployment (devnet, two Fiber nodes, app) | built and verified end to end in a fresh container |
-| `inference-vm` toolkit package (`npm install`, typings) | **designed only** |
-| Testnet deployment | **not done**; everything is devnet |
-| Demo video | recorded against the hosted page; `app/data/clauseproof-demo.mp4`, 1 min 50 s, title card, settled run and tamper refusal |
+| Compiler: negotiation text to a structured term sheet, with questions when a term is missing and refusal when the text contradicts itself | working, model-backed (`zai-org/GLM-5.3-Flash` on Nebius Token Factory), with a deterministic fallback that is labelled in the record |
+| Ratification: buyer and supplier each sign the sheet digest with a key held in their own browser | working; the server never sees either private key and accepts a signature only if it recovers to the stated public key |
+| v3 capsule anchored on CKB devnet, carrying the sheet, both signatures and the held payment hash | working; deployed script `0xd22c08a0…32fd7` on devnet, accepted the sheet frame in 8.6M cycles |
+| Invoice check against the ratified sheet with named reasons (`terms_conflict`, `amount_mismatch`, …) and a dated verdict, or `review_needed` | working; two refusals and one pass in the recorded run |
+| Fiber hold opened on the supplier's own node, paid by the buyer, released only after the gate re-reads both records from the chain | working end to end on devnet |
+| Receipt assembled from the two outpoints and verified the way a stranger would verify it | working; `verify-receipt` re-reads the chain |
+| Hosted page at `/` (`/settle`), served from this machine through a Cloudflare quick tunnel | live; the tunnel URL is **ephemeral** and moves if the process restarts |
+| CLI that drives the same engine and stores sessions in the same directory | working; `cli/demo.sh` is a full run |
+| `inference-vm` toolkit package and x402 adapter | **designed only, not built** |
+| Testnet or mainnet deployment | **not done**; devnet only, and Fiber 0.11.0-rc2 is not mainnet-ready |
+| Team names | **placeholders** |
 
 This table is the mock disclosure. Do not soften it.
 
-## 4. Demo video (2 minutes)
+## 4. The video
 
-1. **0:00** An invoice and a terms clause disagree about when payment was due.
-2. **0:10** Upload both, ask the question, see the price.
-3. **0:20** Pay. The Fiber payment sits held, not settled.
-4. **0:35** The answer arrives with the capsule hash, the CKB transaction and the claim fields.
-5. **0:55** Seven checks, including "due date equals invoice date plus terms" and "the verdict agrees
-   with the dates it commits to".
-6. **1:10** The money shot: a capsule with a contradicted verdict is refused, and the script error
-   shows on screen.
-7. **1:30** Release the payment, show the receipt.
-8. **1:45** State what is verified and what is not, in one breath.
+`app/data/settlement-demo.mp4` (2m05s), recorded in a real browser against the
+public URL:
+title card, the compiled sheet, both signatures, the hold, the anchored record and
+the deployed verifier's verdict, two invoices refused with the numbers that
+refused them, the matching invoice accepted with a due date, the release, the
+receipt verified from the chain, and a closing card that lists what the run does
+not prove. Recorded by `cli/ui-video.mjs` and paced by `cli/video-encode.mjs`; the
+same walk without a browser is `cli/ui-drive.mjs`.
 
 ## 5. Deliverables checklist
 
-- Project summary: the one-liner.
-- Target audience, market research, PMF, acquisition: `RESEARCH-ULTRA.md` and `ECONOMICS.md`.
-- Team name and members: placeholder until supplied.
-- Hosted product interface: the page; happy path and both refusal paths.
-- Video demonstration: storyboard above.
-- Technical breakdown: `DESIGN.md` plus the deployed code hash, header offsets and error codes, and
-  `../research/metered.md` for the competitive comparison.
-- Roadmap and GTM: `DESIGN.md` section 12 and `ECONOMICS.md` section 5.
-- AI allowance claim: itemise API spend (see below).
+- Hosted product interface: the page, happy path and both refusal paths.
+- Video demonstration: above.
+- Technical breakdown: `../../docs/settlement-compiler.md` for the engine, the
+  deployed code hash, the header offsets and the rules the chain enforces.
+- Problem and evidence: `../../docs/settlement-problem.md`, with the six research
+  reports under `../../docs/research/settlement/`.
+- Flow transcript: `../../docs/evidence/settlement-run.txt` — one uninterrupted
+  devnet run of the whole thing from the command line.
+- AI allowance claim: below.
 - Mock disclosure: the table in section 3.
 
 ### Allowance claim
 
-We claim the $20 AI tooling allowance. Spend to date is model calls on Nebius Token Factory
-(`zai-org/GLM-5.3-Flash`) during development: 11 model-backed checks recorded in
-`app/data/sessions`, each a short document plus a structured answer, plus the prompts and
-documentation written with an AI coding agent. The per-check model cost is cents; the allowance
-covers those calls, the recorded demo, and the remaining test runs before submission.
+We claim the $20 AI allowance. It covers model calls on Nebius Token Factory
+(`zai-org/GLM-5.3-Flash`) during development and the recorded runs: every compile
+and every invoice read in the demos, the fixture work, and the six Parallel
+research reports at the ultra tier that moved the case from pallet supply to
+agency film work to retention. Model cost per settlement is cents; the research
+runs are the larger share.
 
 ### Team
 
-Name and members are placeholders until supplied: `TEAM_NAME`, `MEMBER_1`, `MEMBER_2`. The build
-and every artifact in this repo were produced by the agent session that wrote them.
+`TEAM_NAME`, `MEMBER_1`, `MEMBER_2` are placeholders until supplied. The build and
+every artefact in this repository were produced by the agent session that wrote
+them.
 
 ## 6. Judging criteria mapping
 
 | Criterion | What to show |
 |---|---|
-| Functional completeness | happy path and two refusal paths live, in a container that boots unattended |
-| User flow and experience | one screen: documents, question, price, answer, proof, release |
-| Relevance to Fiber and CKB | the hold invoice gates delivery; the payment hash sits inside the signed header; the type script enforces the claim |
-| Technical soundness | deployed script, 14 tests, three rejection codes reproduced, honest trust model, published competitor comparison |
-| User friendliness | no wallet or cell jargon in the user path |
-| Market viability | $0.25 per check against a $0.16 per invoice unit price, a named discovery buyer, and a 100-check pilot at $25 |
-| Documentation quality | README a stranger can run; design, API and research docs |
-| Practical usefulness | a decision an AP reviewer makes every week |
-| Potential for further development | the toolkit, a provider registry, and a bonded challenge on the roadmap |
+| Functional completeness | the page runs compile → signatures → hold → anchor → check → release → receipt, with two refusals, on devnet |
+| User flow and experience | eight numbered steps, no wallet or cell vocabulary in the user path, every hash shown next to the thing it commits |
+| Relevance to Fiber and CKB | the money is a Fiber hold created on the payee's own node; the payment hash sits in the anchored record; the deployed script enforces the date arithmetic and the record's immutability |
+| Technical soundness | deployed verifier, 9 Rust integration tests, 72 JavaScript tests, a page driver, a published trust model, and a receipt that re-verifies from the chain |
+| User friendliness | the terms are ordinary language; the only thing a signer holds is a key in their browser |
+| Market viability | the statutory clock and penalty give the payer a reason to release; the case was chosen by a stated criterion, not by loudness — and willingness to pay is flagged as unproven |
+| Documentation quality | problem, engine, evidence transcript, six research reports |
+| Practical usefulness | one decided payment tranche, ten days late, with a documentable cause |
+| Potential | the same capsule and script cover any documentary release: retention, loss drafts, documentary credits |
 
 ## 7. Narrative guardrails
 
 Say:
 
-- "You pay for the check; the chain checks the claim; you release the fee only if it verifies."
-- "We run on devnet with test funds. The model is real and named in the receipt."
-- "This is provider accountability, not trustless inference."
+- "The chain enforces the arithmetic and the immutability of the record. It does
+  not judge the work."
+- "Both parties sign the same digest, and each key stays in its owner's browser."
+- "This is devnet. The model is real and named in the record."
 
 Do not say:
 
-- "LLM inside a smart contract." CKB-VM has no network syscall.
-- "Trustless AI", "TEE-verified", "first", "only", or "novel". SarnAI, vet402, x402 receipts, Cairn and
-  Attest402 already occupy adjacent ground.
-- "We are an SDK." The product is the page and the receipt.
+- "Trustless AI", "TEE-verified", "first", "only", or "novel".
+- "Escrow" without saying that the payer commits before release, which is the
+  part that has to be sold.
+- "It will pay for itself", or any demand claim. The evidence for demand is
+  explicitly absent.
 
-## 8. Execution order for the remaining hours
+## 8. The question that would end this
 
-1. Deploy the container so the hosted interface is a URL, with a volume for sessions.
-2. Record the video against that URL.
-3. Fill the submission with the section 3 table as written.
-4. Run the three demand tests if any time remains; a clean rejection is more useful than another
-   feature.
+Asked of a real pair, and it is the honest test of the whole thing:
+
+> "Show me the last retention release where the owner had already paid, the
+> balance was not in dispute, and the ten days still ran out. What did it cost
+> you, and who would have signed for a rule that released it on day ten?"
+
+If the pair cannot produce such a payment, the sector evidence is not enough and
+the right response is to stop.

@@ -7,9 +7,8 @@ blockchain.
 
 The commands below are the whole engine, and the run in
 `docs/evidence/settlement-run.txt` is one uninterrupted devnet execution of all of
-them. The same engine is served to a browser at `/settle`; the page adds nothing
-but the two signing keys, which are generated in the browser and never reach the
-server.
+them. The same engine is served to a browser at `/`; the page adds nothing but the two
+signing keys, which are generated in the browser and never reach the server.
 
 ## The flow, command by command
 
@@ -107,11 +106,22 @@ Earlier sessions ran the same flow on a pallet-supply negotiation
 records are still on devnet, and `docs/settlement-problem.md` explains why the demo
 moved on from both.
 
+The same run through the served page, with keys generated in the browser:
+
+| Way it was driven | Session | Evidence |
+|---|---|---|
+| `cli/page-drive.mjs`, DOM harness against the real `settle.js` | `stmxqu8w3l9t5hj1` | every step asserted, both refusals rendered in the page's copy |
+| `cli/ui-drive.mjs`, headless Chromium over the public URL | `stmxquw20gq0g3gu` | eleven screenshots, no page errors, settled on devnet |
+| `cli/ui-video.mjs`, CDP screencast of the same walk | `stmxqvcwhv3m4p6n` | `app/data/settlement-demo.mp4`, 2m05s, encoded by `cli/video-encode.mjs` |
+
 ## Unit and integration tests
 
-`cd app && npm test` — 71 tests, all passing. They cover the schema and every
+`cd app && npm test` — 72 tests, all passing. They cover the schema and every
 rejection reason, the five compiler fixtures (clean, discount window, explicit
-date, ambiguous, contradiction), ratification (missing party, wrong key, same
+date, ambiguous, contradiction), the model path (a truncated reply retried with a
+wider budget, the caller's reference and parties outranking the model's reading,
+the retention fixture compiled by the model and refused by the deterministic
+rules), ratification (missing party, wrong key, same
 key twice, signature over another sheet), the sheet record (edited terms,
 missing ratifier, a sheet that commits a date, a fake Fiber claim), the check
 rules (amount, cap, terms conflict, invoice after the due date, unreadable),
@@ -120,8 +130,9 @@ tampered digest, false settlement claim, missing record).
 
 ## Known limits of this build
 
-- No page yet. The cost of the run is real: two anchored records and a held payment per settlement.
 - The buyer and supplier keys are local demo keys. The receipt says so.
+- The hosted page is served through a Cloudflare quick tunnel, so its URL changes
+  when the tunnel restarts. The engine is the same one the CLI drives.
 - Two early check records from this build are on devnet and unreadable: they were anchored before the JSON-body guard existed, which is why the guard exists now. They are marked `invalid` in the session and are not referenced by any receipt.
 - The sheet capsule is 3.2 KB because it carries the full term text and both signatures. That is a capacity cost, not a correctness one.
 

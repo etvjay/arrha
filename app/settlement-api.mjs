@@ -140,7 +140,7 @@ function rateLimit(req, kind, max, windowMs) {
 function globalFundLimit() {
   const now = Date.now();
   GLOBAL.funds = GLOBAL.funds.filter((at) => now - at < 3_600_000);
-  if (GLOBAL.funds.length >= 40) throw fail(429, "the devnet channel has done enough settlements this hour; try later");
+  if (GLOBAL.funds.length >= 60) throw fail(429, "the devnet channel has done enough settlements this hour; try later");
   GLOBAL.funds.push(now);
 }
 
@@ -244,7 +244,7 @@ export function createSettlementApi({ json, readBody }) {
     // Open the supplier's hold and pay into it. Two steps in one call because
     // the page shows one action ("commit the money"); the session records both.
     async fund(req, res, id) {
-      rateLimit(req, "fund", 3, 60 * 60_000);
+      rateLimit(req, "fund", 30, 60 * 60_000);
       globalFundLimit();
       const session = loadSession(id);
       guard(session, session.compiled?.terms, "compile the sheet first");

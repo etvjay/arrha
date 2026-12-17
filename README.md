@@ -1,3 +1,24 @@
+# Settlement compiler, on CKB and Fiber
+
+**The product:** one page where two parties turn an agreement in plain words into
+a term sheet they both sign, commit the money to a Fiber hold, check the invoice
+against the signed sheet, and release the money only when the check passes. Every
+receipt states what it does not prove.
+
+- Hosted page: `/` (`app/public/settle.html`), from this machine through a Cloudflare
+  quick tunnel (`cloudflared tunnel --url http://127.0.0.1:8801`).
+- The case in the demo: a California direct contractor releasing retention inside the
+  ten days Civ. Code § 8814 gives it, where B&P Code § 7108.5 puts 2% a month on what
+  it withholds without a good faith dispute.
+- Read `docs/settlement-problem.md` for why this case, `docs/settlement-compiler.md`
+  for the engine, `docs/evidence/settlement-run.txt` for a full devnet transcript.
+- Run it: `cd app && npm install && npm run vendor && npm test`, then with the devnet
+  and three Fiber nodes up, `bash cli/demo.sh`. The page needs `PORT` (default 8801)
+  and the model variables `MODEL_PROVIDER`, `MODEL_BASE_URL`, `MODEL_ID`,
+  `MODEL_API_KEY`.
+
+---
+
 # Nervos CKB + Fiber — Build Resource Pack
 
 Compiled 2026-12-14 from official sources (`docs.nervos.org`, `fiber.world`, `github.com/nervosnetwork`).
