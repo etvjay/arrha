@@ -225,7 +225,7 @@ the right response is to stop.
 
 ### The retention ledger
 
-Deployed on testnet as a plain data cell (43,520 bytes, 43,581 CKB), code hash
+Deployed on testnet as a plain data cell (43,680 bytes, 43,741 CKB), code hash
 `0x983910790aea65b0867f4298e6adf2a2db025467fa8fa5b09757bdfecd8c21db` at
 `0x4a2da760db0b2ffbfaccc62d86b7f43584b8e01c2fc7ea0d0f3a5bb0a3fbdb78:0`,
 referenced with `data2`. Identity is the code hash plus the 32-byte ledger id in
