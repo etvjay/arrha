@@ -15,7 +15,7 @@ compile, sign as both parties, commit the money, anchor, refuse the net-30
 invoice, accept the matching one, release, verify the receipt. It walks the same
 eight cards as the manual buttons and prints what each step produced, with the
 time it took, so a stranger can see the mechanism in one click instead of six.
-Measured 35–39 seconds end to end in a real browser, because the model reads are
+Measured 35.5–43.6 seconds end to end in a real browser, because the model reads are
 real and each anchor is a devnet transaction.
 
 ![The eight steps, and which of them leave state on the chain](settlement-compiler.svg)

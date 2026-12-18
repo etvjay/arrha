@@ -10,7 +10,7 @@ receipt states what it does not prove.
   `cloudflared tunnel --url http://127.0.0.1:8801` recreates it). One button on it
   runs the whole flow — compile, both signatures, the hold, the anchor, a refused
   invoice, the matching one, the release, the verified receipt — and prints what each
-  step produced. Measured at 35–39 seconds.
+  step produced. Measured 35.5 s, 39.1 s and 43.6 s on an idle machine, and 50 s and 63 s when two runs share the devnet.
 - The case in the demo: a California direct contractor releasing retention inside the
   ten days Civ. Code § 8814 gives it, where B&P Code § 7108.5 puts 2% a month on what
   it withholds without a good faith dispute.

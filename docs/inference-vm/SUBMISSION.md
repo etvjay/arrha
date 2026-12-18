@@ -16,7 +16,7 @@ not prove.
 **Where to click:** <https://julian-pool-hitachi-smith.trycloudflare.com/settle>.
 No login, no wallet to install: the two signing keys are generated in the browser.
 Press **Run all eight steps** and the page walks the retention case end to end in
-35–39 seconds and prints what each step produced.
+35–44 seconds and prints what each step produced (50 and 63 seconds when two runs share the devnet).
 
 That hostname is a Cloudflare quick tunnel in front of this machine, so it moves if
 the tunnel process restarts. If it does not answer, the recording in section 4 is
@@ -59,7 +59,7 @@ the same run, and `app/README.md` starts the same page locally in three commands
 | Invoice check against the ratified sheet with named reasons (`terms_conflict`, `amount_mismatch`, …) and a dated verdict, or `review_needed` | working; two refusals and one pass in the recorded run |
 | Fiber hold opened on the supplier's own node, paid by the buyer, released only after the gate re-reads both records from the chain | working end to end on devnet |
 | Receipt assembled from the two outpoints and verified the way a stranger would verify it | working; `verify-receipt` re-reads the chain |
-| One button on the page runs the whole flow and prints what each step produced | working; 10 of 10 steps in 35–39 s in a real browser, measured twice, no page errors |
+| One button on the page runs the whole flow and prints what each step produced | working; 10 of 10 steps in 35.5 s, 39.1 s and 43.6 s in a real browser, 50.2 s and 63.5 s with two runs at once, no page errors |
 | Money is not committed unless the anchored record can follow it | working; a funding-capacity preflight refuses before the hold opens, after a real failure where the anchor ran out of capacity with the payment in flight |
 | HTTP API for the same flow, so the mechanism is usable without a browser | working; nine routes documented in `../../docs/settle-api.md` with the refusal codes |
 | CI gate | **written, not yet run on GitHub**: `.github/workflows/ci.yml` runs the syntax check, the 72 tests, a relative-link check and the CKB-VM cross-build of the verifier. Those five commands pass on this machine; the workflow itself has not executed until the repository has a remote |
