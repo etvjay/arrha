@@ -46,7 +46,7 @@ a database.
 > due on a date the record states.
 
 **Live on CKB testnet now.** [The one-page brief](https://arrha.vercel.app/brief)
-· [the product](https://arrha.vercel.app/settle) · [the recorded run](https://arrha.vercel.app/settlement-demo.mp4) (1 min 34 s)
+· [the product](https://arrha.vercel.app/settle) · [the walkthrough](https://vimeo.com/1256619991) (1:55)
 · [check every number](docs/verify.md)
 
 The verifier is a deployed RISC-V script, not an emulation: code cell
@@ -127,7 +127,7 @@ The hackathon lists ten. This is where each one is.
 | Team name and members | Not recorded in this repository; see [Team](docs/SUBMISSION.md#team) |
 | Target audience, market research, fit, acquisition | [Case and statutes](#the-case-and-the-statutes-it-quotes) and [research reports and sources](docs/research/settlement/) |
 | Hosted product interface | [/settle](https://arrha.vercel.app/settle) — no login, one button |
-| Video showing Fiber functionality | [/settlement-demo.mp4](https://arrha.vercel.app/settlement-demo.mp4), recorded from the hosted page |
+| Video showing Fiber functionality | [The walkthrough on Vimeo](https://vimeo.com/1256619991) (1:55): the hold, the gate and the release, with the mocked parts named. No video file is stored in this repository |
 | Technical breakdown of Fiber use | [docs/settlement-compiler.md](docs/settlement-compiler.md), [docs/inference-vm/DESIGN.md](docs/inference-vm/DESIGN.md) |
 | Roadmap and go-to-market | [Roadmap](docs/SUBMISSION.md#roadmap) and [what is not built](docs/settlement-compiler.md#not-built); the pricing position is in [the submission](docs/SUBMISSION.md#audience-market-and-evidence-of-demand) |
 | AI allowance claim | With model mode enabled, both term compilation and invoice reading use `zai-org/GLM-5.3-Flash` in the hosted demo. See [what it costs to run](#what-it-costs-to-run) |

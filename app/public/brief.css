@@ -54,7 +54,7 @@ html:has(.brief-page) { color-scheme: dark; background: var(--night); }
 .diagram { padding: clamp(.6rem, 2vw, 1.25rem); background: var(--sheet); border: 1px solid #53594e; }
 .diagram img { display: block; width: 100%; height: auto; }
 figcaption, .note { max-width: 66ch; color: var(--mist); font-size: .9rem; }
-.brief-body > video { display: block; width: 100%; border: 1px solid #53594e; background: #000; }
+.note a { color: var(--signal); }
 
 @media (width < 56rem) {
   .brief-grid { grid-template-columns: minmax(0, 1fr); }

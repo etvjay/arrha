@@ -23,7 +23,7 @@ at most 150% of a good-faith dispute (§ 8814(c)), and owes 2% a month on money 
 | Working product (CKB testnet, no login, no wallet) | <https://arrha.vercel.app/settle> |
 | One-page brief | <https://arrha.vercel.app/brief> |
 | Landing page, with a no-payment date comparison | <https://arrha.vercel.app/landing> |
-| Recorded run (1m34s) | <https://arrha.vercel.app/settlement-demo.mp4>, also in the repo at [`app/data/settlement-demo.mp4`](../app/data/settlement-demo.mp4) |
+| Walkthrough video (1:55) | <https://vimeo.com/1256619991>, hosted on Vimeo; no video file is stored in the repository |
 | Code | <https://github.com/etvjay/arrha> (`main`) |
 | Re-read every claim from the chain, no keys | [`docs/verify.md`](verify.md) |
 
@@ -32,8 +32,8 @@ invoice, changed payment term, extra charge), press **Review live demo actions**
 takes about 90 seconds and prints each step with its transaction link.
 
 The public hostname is a Vercel rewrite to a Cloudflare quick tunnel on one machine, so it can be down
-after a restart. [`hosting.md`](hosting.md) explains this. If the page doesn't answer, the recorded run and
-the evidence checker still work.
+after a restart. [`hosting.md`](hosting.md) explains this. If the page doesn't answer, the walkthrough on
+Vimeo and the evidence checker still work.
 
 ## How Fiber and CKB are used
 

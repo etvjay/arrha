@@ -10,9 +10,8 @@ No framework, no build step: `server.mjs` serves `public/` and answers `/api/set
 
 | Route | What it is for |
 |---|---|
-| `GET /brief` | the case, the diagram, the recorded run and the limits, for a reader who wants the argument before the buttons |
+| `GET /brief` | the case, the diagram, the walkthrough and the limits, for a reader who wants the argument before the buttons |
 | `GET /settle` | the product: one button runs the whole flow, and each stage prints what it produced |
-| `GET /settlement-demo.mp4` | the recorded run, range-streamed so it plays in place |
 | `POST /api/settle/sessions` | compile a negotiation into a term sheet, questions, or a refusal |
 | `POST /api/settle/sessions/:id/fund` | open the hold invoice at the supplier's node and pay it |
 | `POST /api/settle/sessions/:id/anchor` | anchor the ratified sheet |

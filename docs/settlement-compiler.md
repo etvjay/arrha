@@ -129,7 +129,7 @@ The same run through the served page, with keys generated in the browser:
 |---|---|---|
 | `cli/page-drive.mjs`, DOM harness against the real `settle.js` | `stmxqu8w3l9t5hj1` | every step asserted, both refusals rendered in the page's copy |
 | `cli/ui-drive.mjs`, headless Chromium over the public URL | `stmxquw20gq0g3gu` | eleven screenshots, no page errors, settled on devnet |
-| `cli/ui-video.mjs --one-click`, CDP screencast of the one button | `stmxrzyuga5c1x0` | `app/data/settlement-demo.mp4`, 1m34s, encoded by `cli/video-encode.mjs` |
+| `cli/ui-video.mjs --one-click`, CDP screencast of the one button | `stmxrzyuga5c1x0` | a 1m34s screencast of that run, kept out of the repository; the published cut is [the walkthrough](https://vimeo.com/1256619991) |
 | `cli/ui-one-click.mjs`, headless Chromium clicking the one button | `stmxrzvatwy9i71n`, `stmxs036nzlcfo5r` | 10 of 10 steps done, 35.5 s, no page errors; the log names what each step produced |
 | Two of those at the same time, to test the anchor's retry | `stmxs0rtptg5kp8q`, `stmxs0ru0sgnfpg8` | both 10 of 10 (50.2 s and 63.5 s) after the transient-capacity retry was added |
 

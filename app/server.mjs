@@ -393,7 +393,7 @@ const routes = {
 
 const STATIC = {
   // The compiler at /settle is the product. The hero page kept its own address so
-  // its screenshots and the recorded run still resolve.
+  // its screenshots still resolve.
   "/": ["settle.html", "text/html; charset=utf-8"],
   "/landing": ["landing.html", "text/html; charset=utf-8"],
   "/landing.css": ["landing.css", "text/css; charset=utf-8"],
@@ -407,45 +407,12 @@ const STATIC = {
   "/settle-preview": ["settle-preview.html", "text/html; charset=utf-8"],
   "/settle-preview.css": ["settle-preview.css", "text/css; charset=utf-8"],
   "/settle-preview.js": ["settle-preview.js", "text/javascript; charset=utf-8"],
-  // The judge-facing brief, its diagram, and the poster for the recorded run.
+  // The judge-facing brief and its diagram. The walkthrough itself is hosted on
+  // Vimeo, so no video is served from here.
   "/brief": ["brief.html", "text/html; charset=utf-8"],
   "/brief.css": ["brief.css", "text/css; charset=utf-8"],
   "/settlement-compiler.svg": ["settlement-compiler.svg", "image/svg+xml"],
-  "/brief-poster.jpg": ["brief-poster.jpg", "image/jpeg"],
 };
-
-// The recorded run is 3.7 MB and a reviewer should be able to scrub it, so this is
-// the one asset served in ranges rather than read whole.
-const VIDEO_PATH = path.join(HERE, "data", "settlement-demo.mp4");
-// The two-minute walkthrough: animation plus the real page, shown to judges.
-const DEMO_VIDEO_PATH = path.join(HERE, "data", "arrha-demo.mp4");
-
-function serveVideo(req, res, file = VIDEO_PATH) {
-  let size;
-  try {
-    size = fs.statSync(file).size;
-  } catch {
-    res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
-    res.end("no recording");
-    return;
-  }
-  const headers = { "content-type": "video/mp4", "accept-ranges": "bytes", "cache-control": "no-cache" };
-  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
-  if (!range) {
-    res.writeHead(200, { ...headers, "content-length": size });
-    fs.createReadStream(file).pipe(res);
-    return;
-  }
-  const start = range[1] ? Number(range[1]) : 0;
-  const end = range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
-  if (start >= size || start > end) {
-    res.writeHead(416, { ...headers, "content-range": `bytes */${size}` });
-    res.end();
-    return;
-  }
-  res.writeHead(206, { ...headers, "content-range": `bytes ${start}-${end}/${size}`, "content-length": end - start + 1 });
-  fs.createReadStream(file, { start, end }).pipe(res);
-}
 
 // Vendored browser ESM for the signing keys (and anything else under /vendor/).
 // Read from disk per request with a path guard; nothing outside public/ is served.
@@ -491,12 +458,6 @@ const server = http.createServer(async (req, res) => {
 
   if (method === "GET" && STATIC[url.pathname]) {
     return serveStatic(res, STATIC[url.pathname]);
-  }
-  if (method === "GET" && url.pathname === "/settlement-demo.mp4") {
-    return serveVideo(req, res);
-  }
-  if (method === "GET" && url.pathname === "/arrha-demo.mp4") {
-    return serveVideo(req, res, DEMO_VIDEO_PATH);
   }
   if (method === "GET" && url.pathname.startsWith("/vendor/")) {
     return serveVendor(res, url.pathname);

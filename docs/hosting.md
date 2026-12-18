@@ -14,9 +14,9 @@ name, the Cloudflare quick tunnel is the path from the edge to here, and everyth
 that touches money — the three Fiber nodes, the provider key, the ledger — stays on
 this box.
 
-Four paths are served on every hop: `/brief` (the one-page argument), `/settle` (the
-working product), `/settlement-demo.mp4` (the recorded run, streamed with range
-support so a reviewer can scrub it), and the `/api/settle/*` JSON API.
+Three paths are served on every hop: `/brief` (the one-page argument), `/settle` (the
+working product) and the `/api/settle/*` JSON API. The walkthrough video is hosted on
+Vimeo, so no video file is served from this box.
 
 ## The Vercel front door
 
