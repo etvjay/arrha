@@ -242,3 +242,17 @@ creation too — a new record must hold the whole cap, nothing released and no
 drawn hashes, so a ledger cannot be opened with a balance it was never granted —
 and it is redeployed at the hash above (43,680 bytes, 43,741 CKB). The first cell
 is stranded; it proves nothing and nothing references it.
+
+### The ledger transition, proven on testnet
+
+Opening: `0xc9aeac25b40db9216eee9a410f69f6bb6eb1662fba54136b8848efa36ca563f1:0`,
+a cell holding the whole $14,800 cap with nothing released. Drawing:
+`0x2fdfe2b92f48236b472ce0d0d0d6bbc1504c9e7e013ead942e399c2d0057910c`, accepted by
+the deployed script in 2,420,648 cycles on a dry run before it was sent. The
+successor holds balance 0, released 1,480,000 cents and one drawn hash against the
+same sheet digest, and the old cell is no longer live: the ledger moved rather
+than being copied.
+
+The transition has to name the check capsule as a cell dep, or the script refuses
+with error 17 `NoDraw` — the drawn amount comes from the frame, not from the
+record, which is the rule that stops a ledger inflating its own balance.
