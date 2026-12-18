@@ -440,6 +440,7 @@ function render(session) {
         ["settled", r.settlement.settled ? `yes · ${r.settlement.invoice_status}/${r.settlement.payment_status}` : "no"],
       ]),
       el("p", { class: "hint" }, "Anyone holding this record can re-read both outpoints and check the same things; that is what verify-receipt does."),
+      ...disputeNodes(session, checks),
     );
     $("#download-receipt").hidden = false;
   }
@@ -452,6 +453,63 @@ function render(session) {
   if (checks.some((c) => c.status === "pass") && !session.settlement) $("#settle").disabled = state.busy;
   if (checks.some((c) => c.status === "pass")) $("#receipt").disabled = state.busy;
 }
+
+// A settled check can still be partly withheld. The notice is its own anchored
+// record: the arithmetic, the two signatures, and the ten days the statute
+// gives before the money is late.
+function disputeNodes(session, checks) {
+  const passed = [...(checks ?? [])].reverse().find((c) => c.status === "pass");
+  if (session.dispute) {
+    const d = session.dispute;
+    return [
+      el("h3", {}, "A dispute, anchored"),
+      el("p", {}, `${d.notice.reason ?? "withholding"} · ${d.notice.statutory_basis}`),
+      kv([
+        ["disputed", `$${(d.notice.disputed_cents / 100).toFixed(2)}`],
+        ["withheld", `$${(d.notice.withheld_cents / 100).toFixed(2)} of a $${(d.notice.cap_cents / 100).toFixed(2)} cap`],
+        ["due by", d.notice.release_by],
+        ["notice", `${d.anchor.txHash}:${d.anchor.outpoint.index} · block ${d.anchor.anchorBlock}`],
+        ["refund paid", `${d.refund.paid} · ${d.refund.paymentHash}`],
+        ["the chain says", d.dryRun.accepted ? `accepted · ${d.dryRun.cycles} cycles` : "rejected"],
+      ]),
+      el("p", { class: "hint" }, d.lines.join(" ")),
+    ];
+  }
+  const cents = Number(passed?.claim?.amount_cents ?? 0);
+  if (!session.settlement?.settled || !cents) return [];
+  const disputed = Math.round(cents * 0.162);
+  const withheld = Math.floor(disputed * 1.5);
+  return [
+    el("h3", {}, "Withhold part of it"),
+    el("p", {}, `A payer that disputes $${(disputed / 100).toFixed(2)} may withhold up to $${(withheld / 100).toFixed(2)}: 150% of the disputed amount, for ten days.`),
+    el("button", { class: "ghost", onclick: "window.__disputeNotice()" }, "anchor the notice"),
+  ];
+}
+
+async function disputeNotice() {
+  clearError();
+  const session = state.session;
+  const passed = [...(session?.checks ?? [])].reverse().find((c) => c.status === "pass");
+  const cents = Number(passed?.claim?.amount_cents ?? 0);
+  const disputed = Math.round(cents * 0.162);
+  try {
+    const payload = await api(`/api/settle/sessions/${session.id}/dispute`, {
+      method: "POST",
+      body: {
+        disputed_cents: disputed,
+        withheld_cents: Math.floor(disputed * 1.5),
+        reason: "backcharge for rework on the loading bay",
+        notice_date: new Date().toISOString().slice(0, 10),
+      },
+    });
+    render(payload.session);
+  } catch (error) {
+    showError(error);
+    if (error.payload?.session) render(error.payload.session);
+  }
+}
+
+window.__disputeNotice = disputeNotice;
 
 function remember(id) {
   history.replaceState(null, "", `#s=${id}`);

@@ -9,6 +9,7 @@ import {
   PAYER_RPC,
   SUPPLIER_RPC,
   createHoldInvoice,
+  createRefundInvoice,
   invoiceStatus,
   paymentStatus,
   sendPayment,
@@ -72,6 +73,48 @@ export async function payHold(payment, { timeoutMs = 90_000 } = {}) {
   await sendPayment(payment.invoiceAddress, { rpc: PAYER_RPC });
   const status = await waitForPayment({ paymentHash: payment.paymentHash, want: ["Inflight", "Success"], timeoutMs, rpc: PAYER_RPC });
   return status;
+}
+
+/**
+ * The withheld part of a disputed check travels the other way: the payer issues
+ * the invoice, the supplier pays it over the same channel, and the payer
+ * settles it. An invoice can only be cancelled while it is open, so shrinking
+ * the forward hold after the fact is not available to us.
+ */
+export async function openRefundHold({ cents, sessionId, expirySeconds = 900, rate = fxRate() }) {
+  const preimage = "0x" + crypto.randomBytes(32).toString("hex");
+  const paymentHash = blake2b256(preimage);
+  const amountShannons = shannonsForCents(cents, rate);
+  const hold = await createRefundInvoice({
+    paymentHash,
+    amountShannons,
+    description: `withholding ${String(sessionId).slice(0, 8)}`,
+    expirySeconds,
+    rpc: PAYER_RPC,
+  });
+  return {
+    paymentHash,
+    preimage,
+    amountShannons: amountShannons.toString(),
+    invoiceAddress: hold.invoiceAddress,
+    currency: CURRENCY,
+    payee: { role: "payer", rpc: PAYER_RPC },
+    fx: rate,
+    expiresAt: new Date(Date.now() + expirySeconds * 1000).toISOString(),
+  };
+}
+
+/** The supplier pays the payer's invoice, and the payer takes the money. */
+export async function collectRefund(refund, { from = SUPPLIER_RPC, timeoutMs = 90_000 } = {}) {
+  await sendPayment(refund.invoiceAddress, { rpc: from });
+  await waitForPayment({ paymentHash: refund.paymentHash, want: ["Inflight", "Success"], timeoutMs, rpc: from });
+  // "Inflight" means the payer saw it leave; only once the invoice is Received
+  // does the money sit on the payer's node and become claimable.
+  const paid = await waitForInvoice({ paymentHash: refund.paymentHash, rpc: PAYER_RPC, until: ["Received", "Paid"], timeoutMs });
+  if (!["Received", "Paid"].includes(paid)) throw new Error(`the refund payment never reached the payer's node (last: ${paid})`);
+  const status = await settleInvoice({ paymentHash: refund.paymentHash, preimage: refund.preimage, rpc: PAYER_RPC });
+  const invoice = await invoiceStatus(refund.paymentHash, { rpc: PAYER_RPC }).catch(() => null);
+  return { paid, settled: true, invoice: typeof invoice === "string" ? invoice : invoice?.status ?? null, settleResult: status };
 }
 
 export async function holdStatus(payment, { rpc = SUPPLIER_RPC } = {}) {

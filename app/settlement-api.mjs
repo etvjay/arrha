@@ -11,8 +11,9 @@ import { isoFromDays, validateTerms } from "./lib/terms.mjs";
 import { RATIFIER_ROLES, ratificationFromSignature, verifyRatification, verifySignature } from "./lib/ratify.mjs";
 import { anchorSheet, verifySheetRecord } from "./lib/sheet.mjs";
 import { anchorCheck, anchorReviewNeeded, checkAgainstSheet, readInvoice, verifyCheckRecord } from "./lib/check.mjs";
-import { formatCkb, fxRate, openSupplierHold, payHold, settleHold, settlementGate } from "./lib/supplier.mjs";
+import { collectRefund, formatCkb, fxRate, openRefundHold, openSupplierHold, payHold, settleHold, settlementGate } from "./lib/supplier.mjs";
 import { buildReceipt, summariseReceipt, verifyReceipt } from "./lib/receipt.mjs";
+import { anchorDispute, disputeLines, evaluateDispute, verifyDisputeRecord } from "./lib/dispute.mjs";
 import { anchorHeadroom, dryRunFrame, fetchFrame, makeClient, providerAddress, tip } from "./lib/chain.mjs";
 import { network } from "./lib/network.mjs";
 import { health as fiberHealth } from "./lib/fiber.mjs";
@@ -36,6 +37,7 @@ function view(session) {
   return {
     id: session.id,
     created_at: session.createdAt,
+    dispute: session.dispute ?? null,
     input: session.input ?? null,
     compiled: session.compiled
       ? {
@@ -427,6 +429,82 @@ export function createSettlementApi({ json, readBody }) {
       };
       saveSession(session);
       json(res, 200, { ok: settled.settled, settled: settled.settled, invoice: settled.invoice, payment: settled.payer, session: view(session) });
+    },
+
+    // A payer that withholds part of a settled check. The money has already
+    // arrived, so the withheld part comes back as its own payment; the notice
+    // anchors the arithmetic and binds both parties to the ten-day window.
+    async dispute(req, res, id) {
+      const session = loadSession(id);
+      guard(session, session.settlement?.ok, "settle the check before disputing it");
+      guard(session, !session.dispute, "this session already has a dispute");
+      const passed = [...(session.checks ?? [])].reverse().find((c) => c.status === "pass");
+      guard(session, passed, "there is no passing check to dispute");
+      const body = await readBody(req, 16 * 1024);
+      const noticeDate = String(body.notice_date ?? "").trim() || new Date().toISOString().slice(0, 10);
+      const checkCents = Number(passed.claim?.amount_cents ?? 0);
+      const evaluation = evaluateDispute({
+        checkCents,
+        disputedCents: body.disputed_cents,
+        withheldCents: body.withheld_cents ?? body.disputed_cents,
+        noticeDate,
+        asOfDate: noticeDate,
+      });
+      if (!evaluation.ok) {
+        throw fail(400, "that withholding is not lawful under the statute", { reasons: evaluation.reasons, lines: evaluation.reasons.map((r) => r.detail) });
+      }
+      const refund = await openRefundHold({ cents: evaluation.withheldCents, sessionId: session.id });
+      const collected = await collectRefund(refund);
+      const anchored = await anchorDispute({
+        sheet: { digest: session.compiled.digest, outpoint: session.sheet?.outpoint ?? null },
+        check: {
+          outpoint: passed.outpoint ?? null,
+          frame_hash: passed.outpoint ? null : null,
+          verdict: passed.verdict ?? null,
+        },
+        notice: {
+          notice_date: noticeDate,
+          as_of_date: noticeDate,
+          reason: String(body.reason ?? "").slice(0, 500) || "withholding under dispute",
+          statutory_basis: String(body.statutory_basis ?? "").slice(0, 120) || undefined,
+        },
+        evaluation,
+        refund: { payment_hash: refund.paymentHash, amount_shannons: refund.amountShannons },
+        ratifications: session.ratifications ?? [],
+      });
+      const onChain = await fetchFrame(anchored.outpoint);
+      const client = await makeClient();
+      const { lock } = await providerAddress(client);
+      const verification = verifyDisputeRecord(onChain.frame, {
+        sheetDigest: session.compiled.digest,
+        paymentHash: refund.paymentHash,
+        providerArgs: lock.args,
+      });
+      const dryRun = await dryRunFrame(onChain.frame);
+      session.dispute = {
+        at: new Date().toISOString(),
+        notice: {
+          notice_date: noticeDate,
+          disputed_cents: evaluation.disputedCents,
+          withheld_cents: evaluation.withheldCents,
+          cap_cents: evaluation.capCents,
+          release_by: evaluation.releaseBy,
+          reason: String(body.reason ?? "").slice(0, 500) || null,
+          statutory_basis: String(body.statutory_basis ?? "").slice(0, 120) || evaluation.statute.cap.code,
+        },
+        lines: disputeLines(evaluation),
+        refund: { paymentHash: refund.paymentHash, amountShannons: refund.amountShannons, paid: collected.paid, invoice: collected.invoice },
+        anchor: { txHash: anchored.txHash, outpoint: anchored.outpoint, anchorBlock: anchored.anchorBlock, frameBytes: anchored.frameBytes },
+        verification: { ok: verification.ok, reasons: verification.reasons },
+        dryRun: { accepted: dryRun.accepted, cycles: dryRun.cycles, frameBytes: onChain.frame.length },
+      };
+      saveSession(session);
+      json(res, 200, {
+        ok: verification.ok && dryRun.accepted,
+        reasons: verification.reasons,
+        lines: session.dispute.lines,
+        session: view(session),
+      });
     },
 
     async receipt(req, res, id) {

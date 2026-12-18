@@ -145,3 +145,218 @@ export function disputeLines(result) {
   }
   return lines;
 }
+
+// ---------------------------------------------------------------------------
+// The notice as a record
+//
+// A notice is a v3 capsule, so the verifier already deployed on testnet governs
+// it and no redeploy is needed. The ten-day window is not prose beside the
+// record: the notice is anchored as a dated claim whose invoice date is the
+// notice date, whose terms are the ten days, and whose amount is what was
+// withheld. The script then checks notice + 10 = due and that the verdict
+// agrees with the as-of date.
+// ---------------------------------------------------------------------------
+import { blake160, blake2b256, canonicalize, publicKeyFromPrivate } from "./capsule.mjs";
+import {
+  VERDICT_CODES,
+  capsule3Digest,
+  capsule3Frame,
+  checkClaim,
+  daysFromIso,
+  parseCapsule3Frame,
+  signCapsule3,
+} from "./capsule3.mjs";
+import { secp256k1 } from "@noble/curves/secp256k1.js";
+
+export const DISPUTE_SCHEMA = "settlement-dispute/1";
+
+/** The dated claim a notice makes: the withheld amount is due ten days on. */
+export function disputeClaim({ noticeDate, withheldCents, asOfDate }) {
+  const notice = daysFromIso(noticeDate);
+  const asOf = daysFromIso(asOfDate ?? noticeDate);
+  const due = notice + DISPUTE_STATUTE.release_by.days;
+  const verdict = asOf > due ? "past_due" : asOf === due ? "due_today" : "within_terms";
+  return {
+    verdict,
+    verdict_code: VERDICT_CODES[verdict],
+    invoice_date: isoFromDay(notice),
+    invoice_days: notice,
+    terms_days: DISPUTE_STATUTE.release_by.days,
+    due_date: isoFromDay(due),
+    due_days: due,
+    as_of: isoFromDay(asOf),
+    as_of_days: asOf,
+    amount_cents: Math.round(Number(withheldCents)),
+  };
+}
+
+export function disputeBody({ sheet, check, notice, evaluation, refund, ratifications }) {
+  return {
+    schema: DISPUTE_SCHEMA,
+    sheet: { digest: sheet.digest, outpoint: sheet.outpoint ?? null },
+    check: { outpoint: check.outpoint ?? null, frame_hash: check.frame_hash ?? null, verdict: check.verdict ?? null },
+    notice: {
+      notice_date: notice.notice_date,
+      check_cents: evaluation.checkCents,
+      disputed_cents: evaluation.disputedCents,
+      withheld_cents: evaluation.withheldCents,
+      cap_cents: evaluation.capCents,
+      reason: notice.reason,
+      statutory_basis: notice.statutory_basis ?? DISPUTE_STATUTE.cap.code,
+      release_by: evaluation.releaseBy,
+    },
+    statute: {
+      cap: DISPUTE_STATUTE.cap.code,
+      release_by: DISPUTE_STATUTE.release_by.code,
+      late_fee: DISPUTE_STATUTE.late_fee.code,
+    },
+    refund: { payment_hash: refund.payment_hash, amount_shannons: String(refund.amount_shannons), rail: "fiber" },
+    ratified_by: (ratifications ?? []).map((r) => ({ role: r.role, lock_args: r.lock_args })),
+  };
+}
+
+/** Build and sign a notice without touching the chain, so tests and CLI agree. */
+export function buildDisputeCapsule({
+  sheet,
+  check,
+  notice,
+  evaluation,
+  refund,
+  ratifications,
+  blockNumber,
+  providerLockArgs,
+  providerPubkey,
+  providerKeyHex,
+}) {
+  const body = disputeBody({ sheet, check, notice, evaluation, refund, ratifications });
+  const claim = disputeClaim({
+    noticeDate: notice.notice_date,
+    withheldCents: evaluation.withheldCents,
+    asOfDate: notice.as_of_date,
+  });
+  const unsigned = {
+    schema: DISPUTE_SCHEMA,
+    created_at: new Date().toISOString(),
+    provider: { pubkey: providerPubkey ?? publicKeyFromPrivate(providerKeyHex), lock_args: providerLockArgs },
+    sheet: body.sheet,
+    check: body.check,
+    notice: body.notice,
+    statute: body.statute,
+    refund: body.refund,
+    ratified_by: body.ratified_by,
+    claim,
+    output: { hash: blake2b256(canonicalize(body)), summary: notice.reason?.slice(0, 200) ?? null },
+    sources: [{ kind: "sheet", content_hash: sheet.digest }],
+    payment: { rail: "fiber", payment_hash: refund.payment_hash, amount_shannons: String(refund.amount_shannons) },
+    anchor: { block_number: Number(blockNumber) },
+    attestation: { type: "provider-signature", quote_hash: null },
+  };
+  const capsule = signCapsule3(unsigned, providerKeyHex);
+  return { capsule, frame: Buffer.from(capsule3Frame(capsule)), body, claim };
+}
+
+export async function anchorDispute(args) {
+  const { anchorFrame, fetchFrame, makeClient, providerAddress, providerKey, tip } = await import("./chain.mjs");
+  const client = await makeClient();
+  const { lock } = await providerAddress(client);
+  const head = await tip();
+  const built = buildDisputeCapsule({
+    ...args,
+    blockNumber: head.number,
+    providerLockArgs: lock.args,
+    providerPubkey: publicKeyFromPrivate(providerKey()),
+    providerKeyHex: providerKey(),
+  });
+  const anchored = await anchorFrame(built.frame);
+  const onChain = await fetchFrame(anchored.outpoint);
+  const parsed = parseCapsule3Frame(onChain.frame);
+  return {
+    outpoint: anchored.outpoint,
+    txHash: anchored.txHash,
+    frameBytes: anchored.frameBytes,
+    digest: built.digest ?? blake2b256(canonicalize(built.body)),
+    paymentHash: parsed.payment_hash,
+    claim: parsed.claim,
+    anchorBlock: parsed.anchor_block_number.toString(),
+    frameHex: "0x" + onChain.frame.toString("hex"),
+    capsule: built.capsule,
+  };
+}
+
+export function verifyDisputeRecord(frame, expected = {}) {
+  const reasons = [];
+  let parsed;
+  try {
+    parsed = parseCapsule3Frame(frame);
+  } catch (error) {
+    return { ok: false, reasons: [String(error.message)] };
+  }
+  let capsule;
+  try {
+    capsule = JSON.parse(parsed.body);
+  } catch {
+    return { ok: false, reasons: ["body is not valid JSON"] };
+  }
+  if (capsule.schema !== DISPUTE_SCHEMA) reasons.push(`not a dispute record: ${capsule.schema ?? "(no schema)"}`);
+
+  const body = {
+    schema: capsule.schema,
+    sheet: capsule.sheet,
+    check: capsule.check,
+    notice: capsule.notice,
+    statute: capsule.statute,
+    refund: capsule.refund,
+    ratified_by: capsule.ratified_by,
+  };
+  if (blake2b256(canonicalize(body)) !== capsule.output?.hash) reasons.push("the body does not hash to the committed output");
+  if (parsed.output_hash !== capsule.output?.hash) reasons.push("the header output hash is not the body hash");
+  if (capsule.sheet?.digest && parsed.source_hash !== capsule.sheet.digest) reasons.push("the header source hash is not the sheet digest");
+  if (parsed.source_hash !== capsule.sources?.[0]?.content_hash) reasons.push("header source hash differs from the body");
+  reasons.push(...checkClaim(capsule.claim).reasons);
+
+  const notice = capsule.notice ?? {};
+  if (Number(capsule.claim?.amount_cents) !== Number(notice.withheld_cents)) {
+    reasons.push("the claimed amount is not the withheld amount");
+  }
+  const noticeDay = daysFromIso(notice.notice_date);
+  if (Number(capsule.claim?.invoice_days) !== noticeDay) reasons.push("the claim does not start on the notice date");
+  if (Number(capsule.claim?.due_days) !== noticeDay + DISPUTE_STATUTE.release_by.days) {
+    reasons.push("the claim does not fall due ten days after the notice");
+  }
+  if (Number(notice.withheld_cents) > Number(notice.cap_cents)) {
+    reasons.push("the record withholds more than its own cap");
+  }
+
+  try {
+    const raw = parsed.signature;
+    const recovered = "0x" + Buffer.from(secp256k1.recoverPublicKey(
+      Buffer.concat([raw.subarray(64), raw.subarray(0, 64)]),
+      Buffer.from(capsule3Digest(capsule).replace(/^0x/, ""), "hex"),
+      { prehash: false, format: "recovered" },
+    )).toString("hex");
+    if (String(capsule.provider?.pubkey).toLowerCase() !== recovered.toLowerCase()) {
+      reasons.push("the declared provider key is not the signer");
+    }
+    if (blake160(recovered) !== capsule.provider?.lock_args) reasons.push("signature does not recover to the provider identity");
+    if (expected.providerArgs && capsule.provider?.lock_args !== expected.providerArgs) {
+      reasons.push("provider identity does not match the deployed receipt script");
+    }
+  } catch (error) {
+    reasons.push(`provider signature failed to recover: ${String(error.message).slice(0, 120)}`);
+  }
+
+  if (expected.sheetDigest && capsule.sheet?.digest !== expected.sheetDigest) reasons.push("the notice answers a different sheet");
+  if (expected.paymentHash && parsed.payment_hash !== expected.paymentHash) {
+    reasons.push("the notice does not commit the refund payment hash");
+  }
+  return {
+    ok: reasons.length === 0,
+    reasons,
+    notice: capsule.notice ?? null,
+    claim: capsule.claim ?? null,
+    payment_hash: parsed.payment_hash,
+    refund: capsule.refund ?? null,
+    ratified_by: capsule.ratified_by ?? [],
+    frameBytes: frame.length,
+  };
+}
