@@ -231,8 +231,10 @@ Deployed on testnet as a plain data cell (43,520 bytes, 43,581 CKB), code hash
 referenced with `data2`. Identity is the code hash plus the 32-byte ledger id in
 the type args, which is stable without Type ID: the rules are not meant to
 change, so an upgrade is a new script and a new id rather than a mutable one.
-**Not yet wired**: `settle()` does not require the transition, so the balance is
-deployed and tested but not yet part of a settlement.
+`settle()` now requires the transition: it finds or opens the ledger, dry-runs
+the draw before releasing the hold, and records the transition with the
+settlement. A refusal therefore costs nothing, and a settlement cannot release
+money without moving the ledger cell.
 
 
 Two deployments were needed. The first, `0x6d3cd034…:0` (43,581 CKB), only
