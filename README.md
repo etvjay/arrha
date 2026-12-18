@@ -3,8 +3,8 @@
 [![track](https://img.shields.io/badge/Show%20Me%20the%20Use%20Case-CKB%20%2B%20Fiber-e0321c)](#for-the-judges)
 [![network](https://img.shields.io/badge/network-CKB%20testnet-141413)](#deployed-on-testnet)
 [![tests](https://img.shields.io/badge/tests-92%20javascript%20%C2%B7%2014%20rust-1f7a4d)](#run-it-yourself)
-[![evidence](https://img.shields.io/badge/evidence-65%2F65%20re--read%20from%20chain-1f7a4d)](#check-it-yourself-in-90-seconds)
-[![live](https://img.shields.io/badge/live-brief%20%C2%B7%20settle-141413)](https://julian-pool-hitachi-smith.trycloudflare.com/brief)
+[![evidence](https://img.shields.io/badge/evidence-79%2F79%20re--read%20from%20chain-1f7a4d)](#check-it-yourself-in-90-seconds)
+[![live](https://img.shields.io/badge/live-brief%20%C2%B7%20settle-141413)](https://arrha.vercel.app/brief)
 
 **Arrha turns the words two parties agreed on into a term sheet they both sign, holds the
 money on Fiber, and releases it only when the invoice matches what they signed.**
@@ -33,8 +33,8 @@ a database.
 > amount and anchors a notice that dates the clock: the rest is paid now, and the withheld part is
 > due on a date the record states.
 
-**Live on CKB testnet now.** [The one-page brief](https://julian-pool-hitachi-smith.trycloudflare.com/brief)
-· [the product](https://julian-pool-hitachi-smith.trycloudflare.com/settle) · [the recorded run](https://julian-pool-hitachi-smith.trycloudflare.com/settlement-demo.mp4) (1 min 34 s)
+**Live on CKB testnet now.** [The one-page brief](https://arrha.vercel.app/brief)
+· [the product](https://arrha.vercel.app/settle) · [the recorded run](https://arrha.vercel.app/settlement-demo.mp4) (1 min 34 s)
 · [check every number](docs/verify.md)
 
 The verifier is a deployed RISC-V script, not an emulation: code cell
@@ -102,8 +102,8 @@ Each finding links to the record and to the command that re-reads it.
    **2.43M cycles**; five contract tests cover creation, the legal draws, changed args, every refusal,
    and two matching frames being ambiguous.
 8. **Everything above can be re-read by a stranger with no keys.** `verify-evidence.mjs` fetches both
-   code cells, five recorded settlements, two capsules each, the dispute notice and the ledger draw
-   transaction, and re-runs the same checks the product runs. **65 of 65 passes.**
+   code cells, six recorded settlements, two capsules each, the dispute notice and the ledger draw
+   transaction, and re-runs the same checks the product runs. **79 of 79 passes.**
 
 ### The required deliverables
 
@@ -114,8 +114,8 @@ The hackathon lists ten. This is where each one is.
 | Project summary | This file; [docs/inference-vm/SUBMISSION.md](docs/inference-vm/SUBMISSION.md) |
 | Team name and members | **Not supplied yet.** The owner is providing names and bios; the submission sheet still carries `TEAM_NAME`, and this is the weakest thing in the entry |
 | Target audience, market research, fit, acquisition | [docs/settlement-problem.md](docs/settlement-problem.md) with four ultra-tier research passes and their sources in [docs/research/settlement/](docs/research/settlement) |
-| Hosted product interface | [/settle](https://julian-pool-hitachi-smith.trycloudflare.com/settle) — no login, one button |
-| Video showing Fiber functionality | [/settlement-demo.mp4](https://julian-pool-hitachi-smith.trycloudflare.com/settlement-demo.mp4), recorded from the hosted page |
+| Hosted product interface | [/settle](https://arrha.vercel.app/settle) — no login, one button |
+| Video showing Fiber functionality | [/settlement-demo.mp4](https://arrha.vercel.app/settlement-demo.mp4), recorded from the hosted page |
 | Technical breakdown of Fiber use | [docs/settlement-compiler.md](docs/settlement-compiler.md), [docs/inference-vm/DESIGN.md](docs/inference-vm/DESIGN.md) |
 | Roadmap and go-to-market | [docs/inference-vm/SUBMISSION.md](docs/inference-vm/SUBMISSION.md) § 5–7, [docs/inference-vm/ECONOMICS.md](docs/inference-vm/ECONOMICS.md) |
 | AI allowance claim | Model spend is one JSON-mode call per compile on `zai-org/GLM-5.3-Flash`; the provider is named in the receipt |
@@ -128,7 +128,7 @@ Every number here was produced by a command in this repository against the publi
 
 | What | Measured |
 |---|---|
-| Evidence re-read from chain, no keys | **65 of 65 checks passed** across 5 recorded settlements, both code cells, the dispute notice and a ledger draw (2026-12-18) |
+| Evidence re-read from chain, no keys | **79 of 79 checks passed** across 6 recorded settlements, both code cells, the dispute notice and a ledger draw (2026-12-18) |
 | A full settlement, end to end | **91.4 s** on testnet: compile → both signatures → hold funded → sheet anchored → check → settle → ledger drawn |
 | Anchored sheet | 3,276–3,356 bytes, **8.59–8.62M cycles** for the deployed script to accept it |
 | Anchored invoice check | 2,045 bytes, verdict `past_due` read back from the chain |
@@ -144,9 +144,9 @@ Every number here was produced by a command in this repository against the publi
 
 ### Check it yourself in 90 seconds
 
-1. Open **[the brief](https://julian-pool-hitachi-smith.trycloudflare.com/brief)**: the case with its
+1. Open **[the brief](https://arrha.vercel.app/brief)**: the case with its
    statutes, the eight-step diagram, the recorded run playing in place, and what the chain does and
-   does not prove. Then press the button on [/settle](https://julian-pool-hitachi-smith.trycloudflare.com/settle)
+   does not prove. Then press the button on [/settle](https://arrha.vercel.app/settle)
    and watch a refused invoice and a settled one in the same run.
 2. Open the anchored sheet and the invoice check in the explorer and read the bytes yourself:
    sheet [`0x3cf4434c…`](https://pudge.explorer.nervos.org/transaction/0x3cf4434c81633e08b586f9bfafd2d7dd5b69d89b62578229e0281d75cd96d85a),
@@ -156,10 +156,10 @@ Every number here was produced by a command in this repository against the publi
    ```bash
    cd app && npm install && npm run vendor
    CKB_NETWORK=testnet node cli/verify-evidence.mjs --all \
-     --host https://julian-pool-hitachi-smith.trycloudflare.com
+     --host https://arrha.vercel.app
    ```
 
-   It prints one line per claim and ends with `65 of 65 checks passed`. It exits non-zero the moment
+   It prints one line per claim and ends with `79 of 79 checks passed`. It exits non-zero the moment
    something the README says is not on the chain. [What each check means](docs/verify.md).
 
 ### For the judges
@@ -169,7 +169,7 @@ The nine criteria in the announcement, and where each one is answered.
 | Judged on | Where to see it |
 |---|---|
 | **Functional completeness** | One run does the whole job: compile, two signatures on two devices, hold funded, sheet anchored, a refused invoice, a matching invoice, the release, the ledger draw, the receipt. [Measured](#measured): 91.4 s on testnet |
-| **User flow and experience** | [/settle](https://julian-pool-hitachi-smith.trycloudflare.com/settle) is one page with one button; each stage prints what it produced and links its transaction. A refusal is a sentence with both amounts, not an error code |
+| **User flow and experience** | [/settle](https://arrha.vercel.app/settle) is one page with one button; each stage prints what it produced and links its transaction. A refusal is a sentence with both amounts, not an error code |
 | **Relevance to Fiber and CKB** | Fiber holds the money (hold invoice against the supplier's node, `settle_invoice` only after the gates); CKB enforces the terms (three type scripts: capsule-verify, the check reference, the retention ledger). [How it works](#how-it-works) |
 | **Technical soundness** | 92 + 14 tests; the deployed verifier reproduces byte for byte from this checkout; the script dry-runs every frame before broadcasting; `make build && make test` is the CI gate. [Why the build flags matter](#run-it-yourself) |
 | **User friendliness** | No wallet, no login, no key management to watch the demo. Value appears before identity: the whole flow runs on demo keys the operator holds, and the page says so |
@@ -330,9 +330,11 @@ pointing at the same cell with `data` made CKB testnet reject every anchor with
   owner has not supplied them. Judges cannot score founder fit, and the scorecard says so.
 - **The repository has no remote.** It runs locally and the workflow has never executed on GitHub.
   Publishing is the owner's decision; until then, Axes 9 and 11 of the scorecard stay capped.
-- **The hostname is ephemeral.** A Cloudflare quick tunnel in front of this machine, so
-  `julian-pool-hitachi-smith.trycloudflare.com` moves if the tunnel restarts. A named tunnel needs a
-  domain and one `cloudflared tunnel login` click, which the owner has not done.
+- **The public name is stable; the origin behind it is not.** `arrha.vercel.app` is a Vercel
+  rewrite, and that rewrite points at a Cloudflare quick tunnel whose hostname changes when the
+  tunnel restarts. `scripts/vercel-deploy.sh` repoints it in one command, but that is a redeploy,
+  not a self-healing service. A named tunnel on the owner's own domain removes the hop; the DNS
+  work for it is staged in `docs/hosting.md`.
 - **The ledger binary is not byte-reproducible.** The deployed ledger cell holds 43,680 bytes; this
   checkout builds 43,416 from the same `src/main.rs`, so `make build` does not reproduce the deployed
   ledger. The verifier *is* byte-reproducible, and the checker prints the difference every run rather

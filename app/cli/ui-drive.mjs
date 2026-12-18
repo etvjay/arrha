@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import puppeteer from "puppeteer-core";
 
-const URL_BASE = process.argv[2] ?? "https://julian-pool-hitachi-smith.trycloudflare.com";
+const URL_BASE = process.argv[2] ?? "https://arrha.vercel.app";
 const OUT = process.argv[3] ?? "/root/ui-shots";
 fs.mkdirSync(OUT, { recursive: true });
 

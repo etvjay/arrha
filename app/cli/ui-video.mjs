@@ -10,7 +10,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
 
-const URL_BASE = process.argv[2] ?? "https://julian-pool-hitachi-smith.trycloudflare.com";
+const URL_BASE = process.argv[2] ?? "https://arrha.vercel.app";
 const WORK = process.argv[3] ?? "/root/video";
 const FRAMES = path.join(WORK, "frames");
 fs.rmSync(WORK, { recursive: true, force: true });

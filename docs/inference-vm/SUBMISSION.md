@@ -13,9 +13,9 @@ Fiber hold, the invoice is checked against the sheet the two parties signed, and
 the hold is released only when the check passes. Every receipt says what it does
 not prove.
 
-**Where to click:** <https://julian-pool-hitachi-smith.trycloudflare.com/brief> is a
+**Where to click:** <https://arrha.vercel.app/brief> is a
 one-page brief a judge can read cold: the case, the mechanism, the recorded run, the
-limits. <https://julian-pool-hitachi-smith.trycloudflare.com/settle> is the working
+limits. <https://arrha.vercel.app/settle> is the working
 product. No login, no wallet to install: the two signing keys are generated in the
 browser. Press **Run all eight steps** and the page walks the retention case end to
 end in 35–44 seconds and prints what each step produced (50 and 63 seconds when two
@@ -99,7 +99,7 @@ and the check, and a gate that refuses release on nine named grounds.
 | `inference-vm` toolkit package and x402 adapter | **designed only, not built** |
 | Mainnet deployment | **not done**, and Fiber is not mainnet-ready. Testnet is live: verifier cell `0xcc5b6bf3…29e5a`, and the hosted page anchors real testnet records |
 | Capacity for the hosted key | **78,537 CKB left, about twelve more settlements** (199,999 CKB was funded; the ledger deploys took 87,322 and each settlement locks 6,201 permanently in two typed cells). The testnet faucet caps an address at 200,000 CKB, so a refill is a deliberate step. Stated here because a judge who runs it ten times will hit it |
-| Evidence a judge can re-read without keys | `app/cli/verify-evidence.mjs` fetches both code cells, five recorded settlements, the dispute notice and a ledger draw transaction from the public RPC and re-runs the same checks the product runs: **65 of 65 passed on 2026-12-18**, with two notes it prints rather than hides. `docs/verify.md` says what each check proves |
+| Evidence a judge can re-read without keys | `app/cli/verify-evidence.mjs` fetches both code cells, six recorded settlements, the dispute notice and a ledger draw transaction from the public RPC and re-runs the same checks the product runs: **79 of 79 passed on 2026-12-18**, with two notes it prints rather than hides. `docs/verify.md` says what each check proves |
 | Team names | **placeholders** |
 
 This table is the mock disclosure. Do not soften it.
@@ -112,7 +112,7 @@ uses; it opens the technical breakdown and is embedded in the brief page.
 ## 4. The video
 
 `../../app/data/settlement-demo.mp4` (1m34s), also playable at
-<https://julian-pool-hitachi-smith.trycloudflare.com/brief>, recorded in a real
+<https://arrha.vercel.app/brief>, recorded in a real
 browser against the
 public URL. It opens on the one button, clicks it, and lets the page run: the log
 fills step by step with what each step produced and how long it took — the sheet

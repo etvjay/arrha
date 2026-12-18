@@ -46,7 +46,7 @@
     },
     "10_proof_trust": {
       "score": 3,
-      "evidence": "app/cli/verify-evidence.mjs re-reads every claim from the public RPC with no keys: both code cells, five recorded settlements (sheet, both ratifications, digest, payment hash, check, verdict), the dispute notice with its cap and due date, and the draw transaction's successor cell. 65 of 65 checks passed on 2026-12-18; docs/verify.md says what each check proves and lists the two notes it prints instead of hiding (the ledger byte gap and one CLI-made draw). The verifier is byte-reproducible. /brief states what the chain proves and does not before a reviewer has to work it out."
+      "evidence": "app/cli/verify-evidence.mjs re-reads every claim from the public RPC with no keys: both code cells, six recorded settlements (sheet, both ratifications, digest, payment hash, check, verdict), the dispute notice with its cap and due date, and the draw transaction's successor cell. 79 of 79 checks passed on 2026-12-18; docs/verify.md says what each check proves and lists the two notes it prints instead of hiding (the ledger byte gap and one CLI-made draw). The verifier is byte-reproducible. /brief states what the chain proves and does not before a reviewer has to work it out."
     },
     "11_distribution": {
       "score": 1,

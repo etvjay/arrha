@@ -7,10 +7,10 @@ check. It reads; it never writes and never signs.
 ```bash
 cd app && npm install && npm run vendor
 CKB_NETWORK=testnet node cli/verify-evidence.mjs --all \
-  --host https://julian-pool-hitachi-smith.trycloudflare.com
+  --host https://arrha.vercel.app
 ```
 
-Last run, 2026-12-18: **65 of 65 checks passed** across five recorded settlements, both code cells,
+Last run, 2026-12-18: **79 of 79 checks passed** across six recorded settlements, both code cells,
 the dispute notice and a ledger draw. Two notes, both listed under the README's limits, print on
 every run and are excluded from the count.
 

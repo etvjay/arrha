@@ -27,8 +27,11 @@ else
 fi
 
 # Everything a reader can open, never the run directory, dependencies or git objects.
+# hosting/arrha/vercel.json is the one file that must keep the old host: it *is* the
+# rewrite that points the public name at the tunnel, so swapping it would aim the
+# public name at itself.
 mapfile -t FILES < <(grep -rIl --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=run \
-  -- "$OLD" "$ROOT" | sort)
+  -- "$OLD" "$ROOT" | grep -v '/hosting/arrha/vercel.json$' | sort)
 
 if [ "${#FILES[@]}" -eq 0 ]; then
   echo "nothing still mentions $OLD"
