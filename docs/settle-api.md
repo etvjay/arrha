@@ -5,7 +5,7 @@ except the two signatures. So the whole mechanism is reachable without a browser
 which is what makes it usable as a building block rather than a demo.
 
 Base URL is wherever the app is served (`PORT`, default 8801). The public URL in the
-submission is a Cloudflare quick tunnel and changes when that process restarts.
+submission is a Vercel rewrite to this VPS, which Caddy serves over TLS.
 
 All bodies are JSON, all responses are JSON. There is no authentication: a session
 id (`st` + timestamp + 6 random base-36 characters) is the capability, and the API is

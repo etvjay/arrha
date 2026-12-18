@@ -345,11 +345,11 @@ Public at [github.com/etvjay/arrha](https://github.com/etvjay/arrha). Default br
 - **The repository is public, and the history is honest.** [etvjay/arrha](https://github.com/etvjay/arrha)
   was pushed with its commit messages intact, including the ones that record a stranded deploy, an
   unreproducible ledger binary and a name that did not survive scrutiny.
-- **The public name is stable; the origin behind it is not.** `arrha.vercel.app` is a Vercel
-  rewrite, and that rewrite points at a Cloudflare quick tunnel whose hostname changes when the
-  tunnel restarts. `scripts/vercel-deploy.sh` repoints it in one command, but that is a redeploy,
-  not a self-healing service. A named tunnel on a domain of its own removes the hop; the DNS
-  work for it is staged in `docs/hosting.md`.
+- **The public name is stable; the origin behind it is one machine.** `arrha.vercel.app` is a Vercel
+  rewrite to a Caddy site on this VPS, which proxies to the app on `127.0.0.1:8801`. If that machine
+  goes down, the name 502s; `scripts/vercel-deploy.sh` repoints the rewrite in one command. A name on
+  the project's own domain removes the Vercel hop, and the DNS work for it is staged in
+  `docs/hosting.md`.
 - **The ledger binary is not byte-reproducible.** The deployed ledger cell holds 43,680 bytes; this
   checkout builds 43,416 from the same `src/main.rs`, so `make build` does not reproduce the deployed
   ledger. The verifier *is* byte-reproducible, and the checker prints the difference every run rather

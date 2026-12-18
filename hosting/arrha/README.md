@@ -43,7 +43,7 @@ npx vercel@latest login
 scripts/vercel-deploy.sh
 
 # or pin an explicit origin
-scripts/vercel-deploy.sh abc123.trycloudflare.com
+scripts/vercel-deploy.sh arrha.64-177-224-185.sslip.io
 ```
 
 A token is optional: if `run/vercel.token` exists it is used, otherwise the CLI

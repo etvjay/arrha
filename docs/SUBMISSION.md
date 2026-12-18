@@ -31,8 +31,8 @@ To try it: open `/settle`, wait for the status line to read "CKB testnet", pick 
 invoice, changed payment term, extra charge), press **Review live demo actions** and confirm. A full run
 takes about 90 seconds and prints each step with its transaction link.
 
-The public hostname is a Vercel rewrite to a Cloudflare quick tunnel on one machine, so it can be down
-after a restart. [`hosting.md`](hosting.md) explains this. If the page doesn't answer, the walkthrough on
+The public hostname is a Vercel rewrite to this VPS over TLS, so it depends on that one machine staying up.
+[`hosting.md`](hosting.md) explains this. If the page doesn't answer, the walkthrough on
 Vimeo and the evidence checker still work.
 
 ## How Fiber and CKB are used
@@ -118,7 +118,7 @@ If a pair cannot produce such a payment, the sector evidence is not enough.
 ## Roadmap
 
 1. **Real wallet signing and identity binding.** The README names this as the next piece of work.
-2. **A named tunnel on a domain of its own**, replacing the ephemeral quick tunnel
+2. **A name on the project's own domain**, replacing the IP-shaped `sslip.io` origin
    ([`hosting.md`](hosting.md)).
 3. **Smaller records.** Anchor a digest of the document instead of the whole body, and close a settled
    record once both parties hold their receipt. The sheet cell is the largest cost item.

@@ -118,4 +118,5 @@ each settlement locks about 6,201 CKB permanently in its two records.
 - **A draw must reference the check capsule as a cell dep**, or the ledger script refuses with error 17.
 - **Restarting takes about 30 seconds** under `scripts/keep-alive.mjs`; the page serves code from disk,
   so a change to `lib/` needs a restart but a change to `public/` does not.
-- **The hostname is a quick tunnel** and moves if the tunnel restarts; a named tunnel needs a domain.
+- **The public name is a Vercel rewrite to this VPS**, which Caddy serves over TLS; the origin
+  survives a restart, so nothing needs repointing unless the IP changes.

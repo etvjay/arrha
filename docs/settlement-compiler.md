@@ -150,8 +150,8 @@ tampered digest, false settlement claim, missing record).
 ## Known limits of this build
 
 - The buyer and supplier keys are local demo keys. The receipt says so.
-- The hosted page is served through a Cloudflare quick tunnel, so its URL changes
-  when the tunnel restarts. The engine is the same one the CLI drives.
+- The hosted page is served from this VPS through Caddy, behind a Vercel rewrite. The
+  engine is the same one the CLI drives.
 - Two early check records from this build are on devnet and unreadable: they were anchored before the JSON-body guard existed, which is why the guard exists now. They are marked `invalid` in the session and are not referenced by any receipt.
 - The sheet capsule is 3.2 KB because it carries the full term text and both
   signatures. CKB charges 1 CKB per byte held in a cell, so that is a capacity cost,
@@ -176,7 +176,7 @@ tampered digest, false settlement claim, missing record).
 ## Roadmap
 
 1. Wallet signing and identity binding.
-2. A named tunnel on a domain of its own, replacing the quick tunnel.
+2. A name on the project's own domain, replacing the IP-shaped origin.
 3. Digest-only anchoring and closing a settled record.
 4. A reproducible ledger build.
 5. One real contractor and subcontractor pair in shadow mode, measuring days saved and the refusal that fired.
