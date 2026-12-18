@@ -52,6 +52,32 @@ the same run, and `app/README.md` starts the same page locally in three commands
   who benefits from releasing. Willingness to pay for a documentary check on an
   already agreed balance is **unproven**, and the report says so.
 
+### Fit with the roadmap the Fiber team wrote
+
+This is not an adjacent use of Fiber; it is an instance of what the project says
+it is building, cited from their own pages:
+
+- The Fiber README's roadmap lists, verbatim, "**Programmable conditional payment** —
+  official roadmap item covering PTLC, **hold-invoice application protocols**,
+  **on-chain contract conditions**, and agent fair exchange"
+  (<https://github.com/nervosnetwork/fiber>). This build is a hold-invoice
+  application protocol whose condition is checked by an on-chain contract.
+- The documentation roadmap names "Conditional payments with hold invoices" as a
+  roadmap item (<https://www.fiber.world/docs>), and the hold-invoice reference
+  page documents the exact primitives used here: create with `payment_hash` only,
+  settle with `settle_invoice`, states `Open → Received → Paid` or `Cancelled`
+  (<https://www.fiber.world/docs/concept/payments/hold-invoice>).
+- The Fiber dev log of 1 October 2026 announces an interactive tutorial where
+  "a customer places a Testnet CKB payment on hold while the application checks
+  … The payment is released if the result passes verification or cancelled if it
+  fails" (<https://github.com/nervosnetwork/fiber/discussions/1676>). That is this
+  mechanism, applied to a real settlement case with a deployed verifier, a second
+  anchored record for the invoice, and a receipt a stranger can re-verify.
+
+What this build adds to those primitives: a condition the chain can check by
+itself (dates and a signed sheet, not an oracle), a record of both the agreement
+and the check, and a gate that refuses release on nine named grounds.
+
 ## 3. What is built
 
 | Item | State |

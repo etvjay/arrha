@@ -7,8 +7,8 @@
   "waivers": [],
   "axes": {
     "1_venue_fit": {
-      "score": 2,
-      "evidence": "Built on the venue's own primitives: Fiber held invoice + settle-on-preimage, CKB type script for the record. Sources read: docs.nervos.org/llms.txt, fiber.world/docs, offckb. Fit sentence in SUBMISSION.md section 2. Not 3: no sponsor roadmap item named and no sponsor contact."
+      "score": 3,
+      "evidence": "Built on primitives the venue names in its own roadmap, cited in SUBMISSION.md section 2 from primary pages read today: the Fiber README's roadmap item 'Programmable conditional payment - covering PTLC, hold-invoice application protocols, on-chain contract conditions'; the fiber.world/docs roadmap bullet 'Conditional payments with hold invoices'; the hold-invoice reference for payment_hash-only creation and settle_invoice; and the team's 2026-10-01 dev log announcing the verified-result-payment tutorial, which is this mechanism. What this build adds: a condition the chain checks itself (dates from a signed sheet, no oracle), both records anchored, and a nine-reason gate."
     },
     "2_customer_wedge": {
       "score": 2,
