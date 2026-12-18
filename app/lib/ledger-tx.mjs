@@ -26,12 +26,19 @@ export async function openLedgerCell({ sheetDigest, cap, ledgerId }) {
   const type = ledgerType(ledgerId ?? ledgerIdFor(sheetDigest));
   const data = openLedger({ sheetDigest, cap });
 
+  // One ledger per id: if a cell already carries this type, that is the ledger.
+  const existing = await client.findSingletonCellByType(type, true);
+  if (existing) {
+    return { txHash: existing.outPoint.txHash, ledgerId: ledgerId ?? ledgerIdFor(sheetDigest), outPoint: { txHash: existing.outPoint.txHash, index: existing.outPoint.index }, existing: true, capacity: existing.cellOutput.capacity };
+  }
+
   const tx = ccc.Transaction.from({
     cellDeps: [CODE_DEP()],
     outputs: [{ capacity: LEDGER_CAPACITY, lock, type }],
     outputsData: ["0x" + data.toString("hex")],
   });
   await tx.completeInputsByCapacity(signer);
+  await tx.completeFeeBy(signer);
   const cycles = await client.sendTransactionDry(await signer.signTransaction(tx));
   const signed = await signer.signTransaction(tx);
   const txHash = await client.sendTransaction(signed);
@@ -43,7 +50,7 @@ export async function openLedgerCell({ sheetDigest, cap, ledgerId }) {
  * comes out of the cell's own capacity, so no extra funding input is needed and
  * the transition cannot quietly change the lock that controls it.
  */
-export async function advanceLedger({ outPoint, recordHex, paymentHash, cents, dryRun = false }) {
+export async function advanceLedger({ outPoint, recordHex, paymentHash, cents, dryRun = false, inputCapacity }) {
   const client = await makeClient();
   const signer = await signerFor(client);
   const lock = (await signer.getAddressObjSecp256k1()).script;
@@ -51,7 +58,9 @@ export async function advanceLedger({ outPoint, recordHex, paymentHash, cents, d
   const plan = applyDraw(record, { paymentHash, cents });
   if (!plan.ok) throw Object.assign(new Error(`the ledger refuses this draw: ${plan.reasons.join("; ")}`), { code: "LEDGER_REFUSED", reasons: plan.reasons });
 
-  const cell = await client.getCellLive(ccc.OutPoint.from(outPoint), true);
+  // A freshly created cell is pending, not live, so its capacity comes from the
+  // caller when it is newer than the indexer.
+  const cell = dryRun && inputCapacity ? { cellOutput: { capacity: inputCapacity, type: null } } : await client.getCellLive(ccc.OutPoint.from(outPoint), true);
   if (!cell) throw new Error("the ledger cell is not live");
 
   const tx = ccc.Transaction.from({
