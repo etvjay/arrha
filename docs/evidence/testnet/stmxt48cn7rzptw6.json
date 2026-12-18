@@ -1,0 +1,277 @@
+{
+  "id": "stmxt48cn7rzptw6",
+  "createdAt": "2026-12-18T15:00:54.403Z",
+  "input": {
+    "buyer": null,
+    "supplier": null,
+    "reference": null
+  },
+  "compiled": {
+    "status": "compiled",
+    "terms": {
+      "schema": "settlement-terms/1",
+      "reference": "CR-1187",
+      "currency": "USD",
+      "parties": {
+        "buyer": {
+          "name": "Calder Ridge Construction"
+        },
+        "supplier": {
+          "name": "Vasquez Electric Inc."
+        }
+      },
+      "amount": {
+        "cents": 1480000,
+        "rule": "exactly"
+      },
+      "due": {
+        "rule": "net_days",
+        "days": 10
+      },
+      "delivery": {
+        "condition": "Retention release conditional on the retention balance stated in the subcontract ledger and no good faith dispute being open against it; nothing else withheld."
+      },
+      "late_fee": {
+        "rule": "none"
+      },
+      "as_of_date": "2026-12-18",
+      "source": {
+        "text_hash": "0x9f2327384b52de6c498b8905167362a6791ffb722e852090ad63508702ef1964",
+        "compiler": "model:zai-org/GLM-5.3-Flash"
+      }
+    },
+    "digest": "0x414b89547b33fd700336ce7e2e6264421359c959b6e0a8434fb14f57f7cff201",
+    "render": "TERM SHEET CR-1187\n\nBuyer: Calder Ridge Construction\nSupplier: Vasquez Electric Inc.\nReference: CR-1187 dated 2026-12-18\n\nAmount: Exactly $14,800.00 USD\nPayment: Net 10 days from the invoice date.\nLate fee: No late fee.\nDelivery: Retention release conditional on the retention balance stated in the subcontract ledger and no good faith dispute being open against it; nothing else withheld.\n\nCompiled from: model:zai-org/GLM-5.3-Flash\nCompiled text hash: 0x9f2327384b52de6c498b8905167362a6791ffb722e852090ad63508702ef1964\nSheet digest: 0x414b89547b33fd700336ce7e2e6264421359c959b6e0a8434fb14f57f7cff201",
+    "engine": {
+      "id": "zai-org/GLM-5.3-Flash",
+      "revision": "zai-org/GLM-5.3-Flash",
+      "simulated": false
+    }
+  },
+  "ratifications": [
+    {
+      "role": "buyer",
+      "alg": "secp256k1-blake2b256-sheet-v1",
+      "public_key": "0x03a8f68b2d11d12120b8e1f59cf7da0cc0e8eba1e1f41484a123f256233a13f377",
+      "lock_args": "0x391957642c386c81518647bdc605221d9f55ae51",
+      "digest": "0x414b89547b33fd700336ce7e2e6264421359c959b6e0a8434fb14f57f7cff201",
+      "value": "0xa5171f18ed9a61354a36dec67d353b3370dcff11bdc2ec8696d616d1a17f2af51670bff5aa9596645ae56e5420bff32c9243180587519595136b2cc8860b134b01",
+      "signed_at": "2026-12-18T15:00:54.486Z"
+    },
+    {
+      "role": "supplier",
+      "alg": "secp256k1-blake2b256-sheet-v1",
+      "public_key": "0x02f19487d89425cd0c5c51cec8bda53b7693d25b2994dc819ffcae20fbe580a0e3",
+      "lock_args": "0x27cf5f9514e369bf1ef5ecc8941f39c884432479",
+      "digest": "0x414b89547b33fd700336ce7e2e6264421359c959b6e0a8434fb14f57f7cff201",
+      "value": "0x2eef3aa5dbce89842ea929224293cd9b493386ae413eda77d3307f075472ec3605178bc81435b7cb2f28087a640e21c7ad0664ffa936add6b997866f1fabdd7401",
+      "signed_at": "2026-12-18T15:00:54.498Z"
+    }
+  ],
+  "sheet": {
+    "outpoint": {
+      "txHash": "0x3cf4434c81633e08b586f9bfafd2d7dd5b69d89b62578229e0281d75cd96d85a",
+      "index": 0
+    },
+    "txHash": "0x3cf4434c81633e08b586f9bfafd2d7dd5b69d89b62578229e0281d75cd96d85a",
+    "paymentHash": "0x00d0f702d29c825a87a493494023309058242c8044ad728cb7e53647a23bc354",
+    "paymentRail": "fiber",
+    "anchorBlock": "23428757",
+    "frameBytes": 3356,
+    "verification": {
+      "ok": true,
+      "reasons": [],
+      "header": {
+        "version": 3,
+        "paymentHash": "0x00d0f702d29c825a87a493494023309058242c8044ad728cb7e53647a23bc354",
+        "sourceHash": "0x9f2327384b52de6c498b8905167362a6791ffb722e852090ad63508702ef1964",
+        "outputHash": "0x414b89547b33fd700336ce7e2e6264421359c959b6e0a8434fb14f57f7cff201",
+        "anchorBlock": "23428757",
+        "frameBytes": 3356,
+        "bodyBytes": 3155
+      }
+    },
+    "dryRun": {
+      "accepted": true,
+      "cycles": "8587509",
+      "frameBytes": 3356
+    }
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "at": "2026-12-18T15:01:45.942Z",
+      "verdict": "past_due",
+      "txHash": "0xa344a6ff29e818e4bbe625e3c4b283cf69dae7b24c7748dc6dc6f660a114c66f",
+      "outpoint": {
+        "txHash": "0xa344a6ff29e818e4bbe625e3c4b283cf69dae7b24c7748dc6dc6f660a114c66f",
+        "index": 0
+      },
+      "claim": {
+        "invoice_days": 20792,
+        "terms_days": 10,
+        "due_days": 20802,
+        "as_of_days": 20805,
+        "amount_cents": "1480000",
+        "verdict_code": 0,
+        "verdict": "past_due"
+      },
+      "anchorBlock": "23428761",
+      "invoice": {
+        "date": "2026-12-05",
+        "amount_cents": 1480000,
+        "stated_terms_days": 10
+      }
+    }
+  ],
+  "payment": {
+    "paymentHash": "0x00d0f702d29c825a87a493494023309058242c8044ad728cb7e53647a23bc354",
+    "amountShannons": "2960000000",
+    "invoiceAddress": "fibt29600000001pcuuvwwfjc6gfw0pmm6vhrnmukmxcwkde6jaw0qywtc26m94mans9wnzzpycsl9h9zg5xu7yqn4y6x0qgggtwg55nz2z9c3fmhwu4c8dn48ymkllwua06utpx62sm3q60ns9vp44hp4ft2vry5av8wttk2hda2545gpxf82z4h954xrt5ac0t6rc2fkdy0a0ruy0ryrpds6cat2749653fh6s0qdys4fqp3w7zeth9kstz4hlafuq07s4n98sq50uae4tjd36ncl6zmyfjzl63n25dqqkq0ujktudc64dhl0p2sg5huadehvgnlsgrxealazmwwrvntfvmr8qqk3nth0glak05y39hhsgpj7vkne",
+    "currency": "Fibt",
+    "payee": {
+      "role": "supplier",
+      "rpc": "http://127.0.0.1:22716"
+    },
+    "fx": {
+      "pair": "CKB/USD",
+      "ckb_per_usd": 0.002,
+      "source": "operator constant for this demo, not a market rate"
+    },
+    "expiresAt": "2026-12-18T15:30:55.924Z",
+    "status": "Success",
+    "usd_cents": 1480000,
+    "openedAt": "2026-12-18T15:00:55.924Z",
+    "paidAt": "2026-12-18T15:00:55.954Z"
+  },
+  "settlement": {
+    "at": "2026-12-18T15:14:56.469Z",
+    "ok": true,
+    "invoice": "Paid",
+    "payment": "Success",
+    "paymentHash": "0x00d0f702d29c825a87a493494023309058242c8044ad728cb7e53647a23bc354",
+    "ledger": {
+      "ok": true,
+      "alreadyDrawn": true,
+      "next": {
+        "sheetDigest": "0x414b89547b33fd700336ce7e2e6264421359c959b6e0a8434fb14f57f7cff201",
+        "cap": "1480000",
+        "balance": "0",
+        "released": "1480000",
+        "drawn": [
+          "0x00d0f702d29c825a87a493494023309058242c8044ad728cb7e53647a23bc354"
+        ]
+      },
+      "record": {
+        "type": "Buffer",
+        "data": [
+          65,
+          75,
+          137,
+          84,
+          123,
+          51,
+          253,
+          112,
+          3,
+          54,
+          206,
+          126,
+          46,
+          98,
+          100,
+          66,
+          19,
+          89,
+          201,
+          89,
+          182,
+          224,
+          168,
+          67,
+          79,
+          177,
+          79,
+          87,
+          247,
+          207,
+          242,
+          1,
+          64,
+          149,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          64,
+          149,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          208,
+          247,
+          2,
+          210,
+          156,
+          130,
+          90,
+          135,
+          164,
+          147,
+          73,
+          64,
+          35,
+          48,
+          144,
+          88,
+          36,
+          44,
+          128,
+          68,
+          173,
+          114,
+          140,
+          183,
+          229,
+          54,
+          71,
+          162,
+          59,
+          195,
+          84
+        ]
+      }
+    }
+  },
+  "evidence": "committed copy of a recorded settlement; the preimage and the negotiation text are removed"
+}

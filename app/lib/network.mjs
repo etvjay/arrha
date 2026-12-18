@@ -37,9 +37,10 @@ export const NETWORKS = {
     rpcUrl: "https://testnet.ckb.dev/rpc",
     addressPrefix: "ckt",
     explorerTxUrl: "https://pudge.explorer.nervos.org/transaction",
-    // Deployed 2026-12-18 with type ID disabled, so this is the blake2b of the
-    // binary's data and the hash type is `data`. The binary is the same one the
-    // devnet runs, so the hash matches the devnet code hash.
+    // Deployed 2026-12-18 with type ID disabled, so the reference is the
+    // blake2b of the binary's data and the hash type is `data2`. `data` makes
+    // testnet reject every anchor with MemWriteOnExecutablePage. The binary is
+    // the same one the devnet runs, so the hash matches the devnet code hash.
     codeHash: "0xd22c08a0ae45a94f3842c18c4f73ac9147274e3d447f0d0f8cda42c4f1732fd7",
     hashType: "data2",
     codeTx: "0xcc5b6bf3a596e48f9c0516846037a8458b341fd476f7c690b2ef7451c8e29e5a",

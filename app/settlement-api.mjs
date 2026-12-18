@@ -38,6 +38,7 @@ function view(session) {
   return {
     id: session.id,
     created_at: session.createdAt,
+    network: session.network ?? null,
     dispute: session.dispute ?? null,
     input: session.input ?? null,
     compiled: session.compiled
@@ -202,6 +203,9 @@ export function createSettlementApi({ json, readBody }) {
       const session = {
         id: newId(),
         createdAt: new Date().toISOString(),
+        // Recorded so a reader can tell which chain a run belongs to without
+        // guessing from the outpoints.
+        network: network.name,
         input: {
           negotiation,
           buyer: body.buyer ?? null,

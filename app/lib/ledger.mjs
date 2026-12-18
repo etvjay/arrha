@@ -1,6 +1,6 @@
 // The retention ledger, as the client sees it.
 //
-// The type script deployed at code hash 0x6d3cd034… decides whether a draw is
+// The type script deployed at code hash 0x98391079… decides whether a draw is
 // allowed; this module only has to produce the record the script will accept and
 // refuse to propose one it already knows is illegal. Every rule here mirrors
 // contracts/retention-ledger/src/main.rs, so a disagreement shows up in a test

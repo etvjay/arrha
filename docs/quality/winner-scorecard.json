@@ -1,62 +1,69 @@
 {
-  "product": "settlement compiler (CKB + Fiber)",
+  "product": "ClauseProof — settlement compiler on CKB + Fiber",
   "tier": "track",
   "date": "2026-12-18",
   "gate": "submission",
   "hard_rules_clear": true,
   "waivers": [],
+  "score": "54/78 = 69.2%",
+  "gate_verdict": "fix-first: an axis scores 0 (founder fit), and 69.2% is below the 75% bar",
   "axes": {
     "1_venue_fit": {
       "score": 3,
-      "evidence": "Built on primitives the venue names in its own roadmap, cited in SUBMISSION.md section 2 from primary pages read today: the Fiber README's roadmap item 'Programmable conditional payment - covering PTLC, hold-invoice application protocols, on-chain contract conditions'; the fiber.world/docs roadmap bullet 'Conditional payments with hold invoices'; the hold-invoice reference for payment_hash-only creation and settle_invoice; and the team's 2026-10-01 dev log announcing the verified-result-payment tutorial, which is this mechanism. What this build adds: a condition the chain checks itself (dates from a signed sheet, no oracle), both records anchored, and a nine-reason gate."
+      "evidence": "Built on primitives the venue names in its own roadmap, cited in SUBMISSION.md section 2 from primary pages: the Fiber README's roadmap item 'Programmable conditional payment — covering PTLC, hold-invoice application protocols, on-chain contract conditions'; the fiber.world/docs roadmap bullet 'Conditional payments with hold invoices'; the hold-invoice reference for payment_hash-only creation and settle_invoice; and the team's 2026-10-01 dev log announcing the verified-result-payment tutorial, which is this mechanism. What this build adds: a condition the chain checks itself (dates from a signed sheet, no oracle), both records anchored, a nine-reason gate, and a retention ledger the chain enforces."
     },
     "2_customer_wedge": {
       "score": 2,
-      "evidence": "California direct contractor releasing retention to an electrical sub, with statutes fetched from leginfo.legislature.ca.gov (Civ. Code 8812(a), 8814(a),(c), B&P 7108.5(b)); workaround cost = 2%/month penalty, 10-day clock. docs/settlement-problem.md. Not 3: no customer has been observed doing the job."
+      "evidence": "California direct contractor releasing retention to an electrical sub, ten days after the owner paid retention, with statutes fetched from leginfo.legislature.ca.gov (Civ. Code 8812(a), 8814(a),(c), B&P 7108.5(b)); workaround cost = 2%/month penalty, 10-day clock. docs/settlement-problem.md. Not 3: no customer has been observed doing the job, and the problem doc says so."
     },
     "3_founder_fit": {
       "score": 0,
-      "evidence": "TEAM_NAME / MEMBER_1 / MEMBER_2 are still placeholders in docs/inference-vm/SUBMISSION.md. Nothing a judge can check. Blocked on the owner."
+      "evidence": "TEAM_NAME / MEMBER_1 / MEMBER_2 are still placeholders in docs/inference-vm/SUBMISSION.md. Nothing a judge can check, and the README says so in the deliverables table and the limits. Blocked on the owner supplying names, roles and bios. Cheapest lift available and it is not engineering."
     },
     "4_mechanism": {
       "score": 2,
-      "evidence": "Ratified sheet + held money + dated check + named refusal codes; the hold is what separates it from x402 pay-then-check. docs/settlement-compiler.md, now opened by docs/settlement-compiler.svg, an eight-step diagram that marks which three steps leave state on the chain. Still 2, not 3: the delta a payer can feel is unmeasured on a real pair."
+      "evidence": "Ratified sheet + held money + dated check + named refusal codes, now plus a chain-enforced retention ledger (code hash 0x98391079…, a live draw of 1,480,000 cents in 2.43M cycles) and a dispute notice that holds the § 8814(c) cap and the § 8814(a) ten-day clock. docs/settlement-compiler.md, opened by docs/settlement-compiler.svg. Still 2, not 3: the delta a payer can feel is unmeasured on a real pair."
     },
     "5_business_model": {
       "score": 1,
-      "evidence": "Present as a stated position, not a number: docs/inference-vm/SUBMISSION.md section 5, 'Pricing: unpriced, on purpose' says what would be charged (per release, not per seat), that the payer is the party to be sold, and that no pair has priced the released tranche yet. 1 = claimed, on purpose, by the owner's decision; the willingness-to-pay evidence is still absent (section 8)."
+      "evidence": "A stated position, not a number: SUBMISSION.md section 5, 'Pricing: unpriced, on purpose', says what would be charged (per release, not per seat), that the payer is the party with the statutory clock, and that no pair has priced a released tranche yet. Kept at 1 by the owner's decision rather than by omission; the willingness-to-pay evidence is still absent (section 8)."
     },
     "6_narrative": {
       "score": 2,
-      "evidence": "SUBMISSION.md runs pain -> wedge -> mechanism -> proof -> expansion, with a stated kill question in section 8."
+      "evidence": "The README now runs pain -> wedge -> mechanism -> proof -> expansion with the statute in the first screen and the kill question in SUBMISSION.md section 8. Still 2: the spine is complete but no outside voice has retold it."
     },
     "7_live_surface": {
       "score": 2,
-      "evidence": "Two live surfaces on one host, no login: /brief and /settle. A puppeteer walk from /brief clicks the call to action into /settle, the diagram decodes at full size, the recording plays (93.5 s, readyState 4) and no request fails, on localhost and through the public tunnel. Still 2: the hostname is an ephemeral quick tunnel."
+      "evidence": "Two live surfaces on one host, no login: /brief and /settle, serving testnet (health returns ckb-testnet, tip moving, three Fiber nodes up, reader.simulated false). The README's 90-second path opens the brief, then a run. Still 2: the hostname is an ephemeral quick tunnel that moves on restart; a named tunnel needs a domain and one login click from the owner."
     },
     "8_onboarding": {
       "score": 2,
-      "evidence": "cli/ui-one-click.mjs drives a fresh browser profile with no stored keys: load -> receipt in 35-39 s, no page errors. Recorded in app/data/settlement-demo.mp4 (1m34s). No human stranger observed."
+      "evidence": "One page, one button, no wallet: a run compiles, signs both roles, funds the hold, anchors, checks, settles and draws the ledger. Measured 91.4 s end to end on testnet from the CLI (node cli/full-run.mjs), and the recorded page run is 1 min 34 s. No human stranger has been watched doing it."
     },
     "9_engineering": {
       "score": 2,
-      "evidence": "Deployed verifier 0xd22c08a0...32fd7 on devnet; 72 JS tests, 9 Rust tests; three browser harnesses; receipt verify path. .github/workflows/ci.yml now gates syntax, the 72 tests, a relative-link check over 30 markdown files, and the CKB-VM cross-build of the verifier. Still 2: the workflow has not run on GitHub because the repository has no remote, and the mid-build gate asks for CI green."
+      "evidence": "The deployed verifier reproduces byte for byte from this checkout: blake2b256(build/release/capsule-verify) equals the code hash the chain holds, and the bytes match the cell exactly. 92 JS tests, 14 contract tests; .github/workflows/ci.yml now builds every contract through the Makefile (which carries the VM-required flags) and runs the contract tests, not just a cross-build; scripts/check-doc-links.mjs verifies 33 markdown files; contracts/retention-ledger gained the Makefile it was missing. Still 2: the repository has no remote, so no judge has seen the workflow run, and the deployed ledger binary is 43,680 bytes against 43,416 built here (disclosed, and printed by the checker on every run)."
     },
     "10_proof_trust": {
       "score": 3,
-      "evidence": "A receipt re-reads both outpoints and re-verifies in the reader's browser; docs/evidence/settlement-run.txt is a full transcript; the mock-disclosure table is in SUBMISSION.md section 3; refusals print the numbers that decided them; and the cost is now measured from the run's own transactions rather than estimated, including the correction of a 1000x unit error the docs carried (1 CKB per byte, 6,173 CKB locked, not 1.4 KB). /brief states what the chain proves and does not, before a reviewer has to work it out."
+      "evidence": "app/cli/verify-evidence.mjs re-reads every claim from the public RPC with no keys: both code cells, five recorded settlements (sheet, both ratifications, digest, payment hash, check, verdict), the dispute notice with its cap and due date, and the draw transaction's successor cell. 65 of 65 checks passed on 2026-12-18; docs/verify.md says what each check proves and lists the two notes it prints instead of hiding (the ledger byte gap and one CLI-made draw). The verifier is byte-reproducible. /brief states what the chain proves and does not before a reviewer has to work it out."
     },
     "11_distribution": {
       "score": 1,
-      "evidence": "The machine surface exists and is documented: docs/settle-api.md covers all nine /api/settle routes with curl, the refusal codes and the limits, and the API answers on the live tunnel. 1, not 2, because nothing outside this machine can read the doc yet: the repository is not public. Flips to 2 the moment the repo is pushed."
+      "evidence": "The machine surface exists and is documented: docs/settle-api.md covers all nine /api/settle routes with curl, the refusal codes and the limits, and the API answers on the live tunnel. 1, not 2, because nothing outside this machine can read any of it: the repository has no remote. Flips to 2 the moment the repo is pushed, and the docs are already written for that."
     },
     "12_packaging": {
       "score": 3,
-      "evidence": "A judge lands on a page rather than a repo path: /brief on the live host carries the case with its statutes, the eight-step diagram, the recorded run playable in place (range-streamed from /settlement-demo.mp4), what the chain proves and does not, and the limits. Behind it: video, submission, README, engine/problem/API/evidence docs, and scripts/check-doc-links.mjs verifying every relative target (31 markdown files, 4 web files)."
+      "evidence": "A judge lands on a page rather than a repo path: /brief carries the case with its statutes, the eight-step diagram, the recorded run playable in place, what the chain proves and does not, and the limits. The repository now meets the track-tier standard: badges, a ten-deliverable table mapped to files, a Measured table sourced from runs, a 90-second check, a judges table keyed to the nine announced criteria, a quickstart, a repository map, MIT licence, docs/verify.md, and honest limits that include this build's own failures (stranded 43,581 CKB, ledger byte gap, placeholder team)."
     },
     "13_momentum": {
       "score": 1,
-      "evidence": "docs/settlement-compiler.md has a 'Where this goes next' section; nothing outside the repo points at the product."
+      "evidence": "Shipping has not stopped: testnet cutover, two-device signing, the dispute path, the retention ledger and its draw, and the evidence checker all landed on 2026-12-18. Still 1 because nothing outside the repository points at the product yet: no X post, no community post, no published repo."
     }
+  },
+  "cheapest_lift_per_weak_axis": {
+    "3_founder_fit": "The owner supplies three names, one line each on why this crew belongs in construction payments. No engineering. Moves the gate from fix-first to pass-eligible on the zero rule.",
+    "11_distribution": "Push the repository to the owner's account (already named etvjay/clauseproof in SUBMISSION.md) and post one link in the CKB Discord or on X. Lifts 11 to 2 and lets a judge read the workflow, the docs and the checker.",
+    "4_mechanism": "Run one real pair through it — a contractor and a sub, their own words, their own invoice — and record the delta (days saved, the refusal that fired). Until then the mechanism is proven against fixtures, not against a payer."
   }
 }

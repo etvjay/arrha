@@ -1,0 +1,301 @@
+{
+  "id": "stmxt320uo52w52m",
+  "createdAt": "2026-12-18T14:27:59.569Z",
+  "input": {
+    "buyer": "Calder Ridge Construction",
+    "supplier": "Vasquez Electric Inc.",
+    "reference": "CR-1187-RET"
+  },
+  "compiled": {
+    "status": "compiled",
+    "terms": {
+      "schema": "settlement-terms/1",
+      "reference": "CR-1187-RET",
+      "currency": "USD",
+      "parties": {
+        "buyer": {
+          "name": "Calder Ridge Construction"
+        },
+        "supplier": {
+          "name": "Vasquez Electric Inc."
+        }
+      },
+      "amount": {
+        "cents": 1480000,
+        "rule": "exactly"
+      },
+      "due": {
+        "rule": "net_days",
+        "days": 10
+      },
+      "delivery": {
+        "condition": "Retention release conditional on the retention balance stated in the subcontract ledger and no good faith dispute open against it; nothing else withheld."
+      },
+      "late_fee": {
+        "rule": "none"
+      },
+      "as_of_date": "2026-12-22",
+      "source": {
+        "text_hash": "0x9f2327384b52de6c498b8905167362a6791ffb722e852090ad63508702ef1964",
+        "compiler": "model:zai-org/GLM-5.3-Flash"
+      }
+    },
+    "digest": "0x23cd19a81862625afc17ab6e67e9d9f719fb5f0cf717c8c45ac074f3c7dbcd79",
+    "render": "TERM SHEET CR-1187-RET\n\nBuyer: Calder Ridge Construction\nSupplier: Vasquez Electric Inc.\nReference: CR-1187-RET dated 2026-12-22\n\nAmount: Exactly $14,800.00 USD\nPayment: Net 10 days from the invoice date.\nLate fee: No late fee.\nDelivery: Retention release conditional on the retention balance stated in the subcontract ledger and no good faith dispute open against it; nothing else withheld.\n\nCompiled from: model:zai-org/GLM-5.3-Flash\nCompiled text hash: 0x9f2327384b52de6c498b8905167362a6791ffb722e852090ad63508702ef1964\nSheet digest: 0x23cd19a81862625afc17ab6e67e9d9f719fb5f0cf717c8c45ac074f3c7dbcd79",
+    "engine": {
+      "id": "zai-org/GLM-5.3-Flash",
+      "revision": "zai-org/GLM-5.3-Flash",
+      "simulated": false
+    }
+  },
+  "ratifications": [
+    {
+      "role": "buyer",
+      "alg": "secp256k1-blake2b256-sheet-v1",
+      "public_key": "0x0270a1d6e6d71d98811962e60962430cc3d59a4ac4d831ae38545ed692deaf6615",
+      "lock_args": "0x975994a2714894600fbafdaccddaa23583772fac",
+      "digest": "0x23cd19a81862625afc17ab6e67e9d9f719fb5f0cf717c8c45ac074f3c7dbcd79",
+      "value": "0x1e8fb2b43c0a1ebcfe7c620250cd50735cdde8fd8a3add902e22b8a4d2c85b3650afc6eea8a0542bb01be0dd4c1c4b56a6b4182737a54ac8dd8eb2a008479c8901",
+      "signed_at": "2026-12-18T14:28:04.565Z"
+    },
+    {
+      "role": "supplier",
+      "alg": "secp256k1-blake2b256-sheet-v1",
+      "public_key": "0x021180f6399d961e620ce0591329b70a139399c4f2df64b809dd6f4f7ad01d65c7",
+      "lock_args": "0x9b0bdb8e8ff2ed15de468240e305c6ccb11ad65d",
+      "digest": "0x23cd19a81862625afc17ab6e67e9d9f719fb5f0cf717c8c45ac074f3c7dbcd79",
+      "value": "0x0381b529dafbe011fe7fc0fe815921ff0a9e9e19dae711229a2f45273c6485d722912625e55a2428178f882a1f893b78171b815f35066e8f0efc0777bc8aa9ce00",
+      "signed_at": "2026-12-18T14:28:05.929Z"
+    }
+  ],
+  "sheet": {
+    "outpoint": {
+      "txHash": "0x8b0d7eea1243d97b1abfe20664c0fc84b9136525b023cfb887b214038fb492bc",
+      "index": 0
+    },
+    "txHash": "0x8b0d7eea1243d97b1abfe20664c0fc84b9136525b023cfb887b214038fb492bc",
+    "paymentHash": "0x32ad29f625742b55d2ce4218a9985e801b094468bb3da93d94fd28890825afcd",
+    "paymentRail": "fiber",
+    "anchorBlock": "23428529",
+    "frameBytes": 3356,
+    "verification": {
+      "ok": true,
+      "reasons": [],
+      "header": {
+        "version": 3,
+        "paymentHash": "0x32ad29f625742b55d2ce4218a9985e801b094468bb3da93d94fd28890825afcd",
+        "sourceHash": "0x9f2327384b52de6c498b8905167362a6791ffb722e852090ad63508702ef1964",
+        "outputHash": "0x23cd19a81862625afc17ab6e67e9d9f719fb5f0cf717c8c45ac074f3c7dbcd79",
+        "anchorBlock": "23428529",
+        "frameBytes": 3356,
+        "bodyBytes": 3155
+      }
+    },
+    "dryRun": {
+      "accepted": true,
+      "cycles": "8599166",
+      "frameBytes": 3356
+    }
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "at": "2026-12-18T14:29:54.049Z",
+      "verdict": "past_due",
+      "txHash": "0x15887d0c669699739181cb43ea7628b48c9a35c1ce8def22e42c5b40787d0974",
+      "outpoint": {
+        "txHash": "0x15887d0c669699739181cb43ea7628b48c9a35c1ce8def22e42c5b40787d0974",
+        "index": 0
+      },
+      "claim": {
+        "invoice_days": 20792,
+        "terms_days": 10,
+        "due_days": 20802,
+        "as_of_days": 20809,
+        "amount_cents": "1480000",
+        "verdict_code": 0,
+        "verdict": "past_due"
+      },
+      "anchorBlock": "23428538",
+      "invoice": {
+        "date": "2026-12-05",
+        "amount_cents": 1480000,
+        "stated_terms_days": 10
+      }
+    }
+  ],
+  "payment": {
+    "paymentHash": "0x32ad29f625742b55d2ce4218a9985e801b094468bb3da93d94fd28890825afcd",
+    "amountShannons": "2960000000",
+    "invoiceAddress": "fibt29600000001pev6vkdfkc2gfw0pmm6vkxumcyf74gpmwmcr7vy3md6rjhc3zndeheywawvsksnd2lunazl3f50kk3lcx9vrkpuhm02mjgf8vn6gdwlpkr864ynnsk4vs699c0aumsqzcrj9snfyke0ac3k9zlxc25hwn7m3c3gqu9frmxuk33ck346hkgza4ys9xpqrdlszwfplwzn4k5868w094h53mpsgfn0e75933qx23dxdpqx3ymfcl2ad2058xlehxl7xh54sqc2wzhwwev6tlnejapkwnsy8kgjezudf8ld5rxnadpw6n5yfjfc8zd4jh5lktq03gxwyfke5a05hwlmp4f9c3wf0vxr5zzskur762pksphmpuup",
+    "currency": "Fibt",
+    "payee": {
+      "role": "supplier",
+      "rpc": "http://127.0.0.1:22716"
+    },
+    "fx": {
+      "pair": "CKB/USD",
+      "ckb_per_usd": 0.002,
+      "source": "operator constant for this demo, not a market rate"
+    },
+    "expiresAt": "2026-12-18T14:58:09.872Z",
+    "status": "Success",
+    "usd_cents": 1480000,
+    "openedAt": "2026-12-18T14:28:09.872Z",
+    "paidAt": "2026-12-18T14:28:09.900Z"
+  },
+  "settlement": {
+    "at": "2026-12-18T14:30:05.461Z",
+    "ok": true,
+    "invoice": "Paid",
+    "payment": "Success",
+    "paymentHash": "0x32ad29f625742b55d2ce4218a9985e801b094468bb3da93d94fd28890825afcd"
+  },
+  "receipt": {
+    "schema": "settlement-receipt/1",
+    "issued_at": "2026-12-18T14:30:07.335Z",
+    "session": "stmxt320uo52w52m",
+    "sheet": {
+      "outpoint": {
+        "txHash": "0x8b0d7eea1243d97b1abfe20664c0fc84b9136525b023cfb887b214038fb492bc",
+        "index": 0
+      },
+      "digest": "0x23cd19a81862625afc17ab6e67e9d9f719fb5f0cf717c8c45ac074f3c7dbcd79",
+      "anchor_block": "23428529",
+      "frame_bytes": 3356,
+      "header": {
+        "version": 3,
+        "paymentHash": "0x32ad29f625742b55d2ce4218a9985e801b094468bb3da93d94fd28890825afcd",
+        "sourceHash": "0x9f2327384b52de6c498b8905167362a6791ffb722e852090ad63508702ef1964",
+        "outputHash": "0x23cd19a81862625afc17ab6e67e9d9f719fb5f0cf717c8c45ac074f3c7dbcd79",
+        "anchorBlock": "23428529",
+        "frameBytes": 3356,
+        "bodyBytes": 3155
+      },
+      "ratified_by": [
+        {
+          "role": "buyer",
+          "lock_args": "0x975994a2714894600fbafdaccddaa23583772fac",
+          "public_key": "0x0270a1d6e6d71d98811962e60962430cc3d59a4ac4d831ae38545ed692deaf6615"
+        },
+        {
+          "role": "supplier",
+          "lock_args": "0x9b0bdb8e8ff2ed15de468240e305c6ccb11ad65d",
+          "public_key": "0x021180f6399d961e620ce0591329b70a139399c4f2df64b809dd6f4f7ad01d65c7"
+        }
+      ],
+      "terms": {
+        "amount": {
+          "cents": 1480000,
+          "rule": "exactly"
+        },
+        "as_of_date": "2026-12-22",
+        "currency": "USD",
+        "delivery": {
+          "condition": "Retention release conditional on the retention balance stated in the subcontract ledger and no good faith dispute open against it; nothing else withheld."
+        },
+        "due": {
+          "days": 10,
+          "rule": "net_days"
+        },
+        "late_fee": {
+          "rule": "none"
+        },
+        "parties": {
+          "buyer": {
+            "name": "Calder Ridge Construction"
+          },
+          "supplier": {
+            "name": "Vasquez Electric Inc."
+          }
+        },
+        "reference": "CR-1187-RET",
+        "schema": "settlement-terms/1",
+        "source": {
+          "compiler": "model:zai-org/GLM-5.3-Flash",
+          "text_hash": "0x9f2327384b52de6c498b8905167362a6791ffb722e852090ad63508702ef1964"
+        }
+      },
+      "text": "TERM SHEET CR-1187-RET\n\nBuyer: Calder Ridge Construction\nSupplier: Vasquez Electric Inc.\nReference: CR-1187-RET dated 2026-12-22\n\nAmount: Exactly $14,800.00 USD\nPayment: Net 10 days from the invoice date.\nLate fee: No late fee.\nDelivery: Retention release conditional on the retention balance stated in the subcontract ledger and no good faith dispute open against it; nothing else withheld.\n\nCompiled from: model:zai-org/GLM-5.3-Flash\nCompiled text hash: 0x9f2327384b52de6c498b8905167362a6791ffb722e852090ad63508702ef1964\nSheet digest: 0x23cd19a81862625afc17ab6e67e9d9f719fb5f0cf717c8c45ac074f3c7dbcd79"
+    },
+    "check": {
+      "outpoint": {
+        "txHash": "0x15887d0c669699739181cb43ea7628b48c9a35c1ce8def22e42c5b40787d0974",
+        "index": 0
+      },
+      "anchor_block": "23428538",
+      "sheet_digest": "0x23cd19a81862625afc17ab6e67e9d9f719fb5f0cf717c8c45ac074f3c7dbcd79",
+      "verdict": "past_due",
+      "claim": {
+        "amount_cents": 1480000,
+        "as_of": "2026-12-22",
+        "as_of_days": 20809,
+        "due_date": "2026-12-15",
+        "due_days": 20802,
+        "invoice_date": "2026-12-05",
+        "invoice_days": 20792,
+        "terms_days": 10,
+        "verdict": "past_due",
+        "verdict_code": 0
+      },
+      "invoice": {
+        "amount_cents": 1480000,
+        "invoice_date": "2026-12-05",
+        "reader": {
+          "id": "zai-org/GLM-5.3-Flash",
+          "revision": "zai-org/GLM-5.3-Flash",
+          "simulated": false
+        },
+        "stated_terms_days": 10,
+        "text_hash": "0xcc9377381c19eda8f7894811c756e1d0508be4d9f3dc09f13907de7067f8db0e"
+      },
+      "checks": [
+        {
+          "detail": "equals $14,800.00",
+          "id": "amount",
+          "ok": true
+        },
+        {
+          "detail": "2026-12-15 = 2026-12-05 + 10d",
+          "id": "due_date",
+          "ok": true
+        },
+        {
+          "detail": "net 10",
+          "id": "terms",
+          "ok": true
+        }
+      ],
+      "frame_bytes": 2045
+    },
+    "payment": {
+      "rail": "fiber",
+      "payment_hash": "0x32ad29f625742b55d2ce4218a9985e801b094468bb3da93d94fd28890825afcd",
+      "amount_shannons": "2960000000",
+      "currency": "Fibt",
+      "usd_cents": 1480000,
+      "fx": {
+        "pair": "CKB/USD",
+        "ckb_per_usd": 0.002,
+        "source": "operator constant for this demo, not a market rate"
+      },
+      "payee": {
+        "role": "supplier",
+        "rpc": "http://127.0.0.1:22716"
+      },
+      "invoice_address": "fibt29600000001pev6vkdfkc2gfw0pmm6vkxumcyf74gpmwmcr7vy3md6rjhc3zndeheywawvsksnd2lunazl3f50kk3lcx9vrkpuhm02mjgf8vn6gdwlpkr864ynnsk4vs699c0aumsqzcrj9snfyke0ac3k9zlxc25hwn7m3c3gqu9frmxuk33ck346hkgza4ys9xpqrdlszwfplwzn4k5868w094h53mpsgfn0e75933qx23dxdpqx3ymfcl2ad2058xlehxl7xh54sqc2wzhwwev6tlnejapkwnsy8kgjezudf8ld5rxnadpw6n5yfjfc8zd4jh5lktq03gxwyfke5a05hwlmp4f9c3wf0vxr5zzskur762pksphmpuup"
+    },
+    "settlement": {
+      "settled": true,
+      "invoice_status": "Paid",
+      "payment_status": "Success",
+      "at": "2026-12-18T14:30:05.461Z"
+    },
+    "not_judged_by_the_chain": [
+      "Whether the work described in the delivery condition was actually done is judged by the parties, not the chain.",
+      "The buyer and supplier keys are demo keys held in the browser; they prove agreement on these bytes, not legal identity.",
+      "The amount and dates are enforced by the deployed verifier, but only for the sheet and checks anchored with it."
+    ]
+  },
+  "evidence": "committed copy of a recorded settlement; the preimage and the negotiation text are removed"
+}

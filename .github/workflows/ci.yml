@@ -1,11 +1,14 @@
 name: ci
 
 # Two gates, both offline and deterministic:
-#   1. the engine and the page script: syntax, then the 72 unit tests;
-#   2. the on-chain verifier: it must still cross-compile for CKB-VM's riscv target.
-# Everything that needs a chain (the devnet, Fiber, the page driver, the recordings)
-# stays out of CI and is listed in docs/settlement-compiler.md under "How this was
-# checked", because a devnet in a GitHub runner would test the runner, not the code.
+#   1. the engine and the page script: syntax, then the 92 unit tests, then a
+#      check that every relative link in the docs resolves;
+#   2. the on-chain scripts: every contract builds for CKB-VM with the flags the
+#      VM requires, and the 14 contract tests pass against the built binaries.
+# Everything that needs a chain (the testnet, Fiber, the page driver, the
+# evidence checker) stays out of CI and is listed in docs/verify.md and under
+# "How this was checked" in docs/settlement-compiler.md, because a testnet in a
+# GitHub runner would test the runner, not the code.
 
 on:
   push:
@@ -53,5 +56,11 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: script-starter
-      - name: build the verifier for CKB-VM
-        run: cargo build -p capsule-verify --release --target riscv64imac-unknown-none-elf
+      # The Makefile carries the flags CKB-VM requires (+zba,+zbb,+zbc,+zbs and
+      # the lower-atomic pass), copies each contract into build/release, and
+      # strips it. A binary built without them is rejected by the VM, and an
+      # unstripped 20 MB binary fails with no attributable error code.
+      - name: build every contract for CKB-VM
+        run: make build
+      - name: contract tests
+        run: make test CARGO_ARGS="--release"
