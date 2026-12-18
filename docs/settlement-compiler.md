@@ -153,7 +153,12 @@ tampered digest, false settlement claim, missing record).
 - The hosted page is served through a Cloudflare quick tunnel, so its URL changes
   when the tunnel restarts. The engine is the same one the CLI drives.
 - Two early check records from this build are on devnet and unreadable: they were anchored before the JSON-body guard existed, which is why the guard exists now. They are marked `invalid` in the session and are not referenced by any receipt.
-- The sheet capsule is 3.2 KB because it carries the full term text and both signatures. That is a capacity cost, not a correctness one.
+- The sheet capsule is 3.2 KB because it carries the full term text and both
+  signatures. CKB charges 1 CKB per byte held in a cell, so that is a capacity cost,
+  not a correctness one: 3,731 CKB for the sheet frame and 2,442 for the check frame,
+  6,173 CKB locked per settlement. The fees are 200,000 shannons a transaction.
+  Measured on session `stmxstuyusmlnbt9`; the units matter, and
+  `docs/inference-vm/ECONOMICS.md` works through what they mean at scale.
 
 ## Where this goes next
 

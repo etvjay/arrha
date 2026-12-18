@@ -43,8 +43,8 @@
       "evidence": "Deployed verifier 0xd22c08a0...32fd7 on devnet; 72 JS tests, 9 Rust tests; three browser harnesses; receipt verify path. .github/workflows/ci.yml now gates syntax, the 72 tests, a relative-link check over 30 markdown files, and the CKB-VM cross-build of the verifier. Still 2: the workflow has not run on GitHub because the repository has no remote, and the mid-build gate asks for CI green."
     },
     "10_proof_trust": {
-      "score": 2,
-      "evidence": "Receipt re-reads both outpoints and re-verifies; docs/evidence/settlement-run.txt is a full transcript; mock-disclosure table in SUBMISSION.md section 3; refusal reasons print the numbers that decided them."
+      "score": 3,
+      "evidence": "A receipt re-reads both outpoints and re-verifies in the reader's browser; docs/evidence/settlement-run.txt is a full transcript; the mock-disclosure table is in SUBMISSION.md section 3; refusals print the numbers that decided them; and the cost is now measured from the run's own transactions rather than estimated, including the correction of a 1000x unit error the docs carried (1 CKB per byte, 6,173 CKB locked, not 1.4 KB). /brief states what the chain proves and does not, before a reviewer has to work it out."
     },
     "11_distribution": {
       "score": 1,

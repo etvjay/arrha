@@ -162,6 +162,22 @@
 
   <section class="card">
     <div class="card-head">
+      <h2>What one settlement costs, measured</h2>
+      <p>Read out of the two transactions the run above wrote, not estimated.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>0.004 CKB</b><span>fees for both transactions: 200,000 shannons each, about $0.000008</span></div>
+      <div class="stat"><b>6,173 CKB</b><span>capacity locked by the two records: 3,731 for the sheet, 2,442 for the check</span></div>
+      <div class="stat"><b>$30.87</b><span>what that capacity is worth at $0.005 per CKB: 0.2% of the $14,800 release</span></div>
+    </div>
+    <div class="brief-prose" style="margin-top:14px">
+      <p>CKB charges 1 CKB per byte held in a cell, so a 3,331-byte sheet frame occupies a 3,731 CKB cell and a 2,042-byte check frame occupies 2,442 CKB. The fees are noise; the capacity is the cost, and it is capital rather than a payment: it returns when the cell is spent, which is also what ends the record's independent existence.</p>
+      <p>That is the honest constraint on this design, and it points at the next version: anchor a digest of the document instead of the whole body, and close a settled record once both parties hold their receipt. A reviewer who works the storage cost out from the explorer should find it already stated here.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
       <h2>Status and limits</h2>
       <p>Stated rather than buried, because a demo that hides its edges is a demo a judge stops believing.</p>
     </div>

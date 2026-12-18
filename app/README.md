@@ -40,7 +40,8 @@ your args (`script-starter/contracts/capsule-verify`, then `CAPSULE_CODE_HASH` a
 ## Run it
 
 Prerequisites: local devnet, two Fiber nodes, provider key at `demo/provider.key`, and enough plain
-CKB under the provider key to anchor receipts (each ~1.7 KB receipt locks ~2.1 KB of capacity).
+CKB under the provider key to anchor receipts: a record locks about 1 CKB per byte, so the 3,331-byte
+sheet frame of one run locked 3,731 CKB and both records of a settlement lock about 6,200 CKB.
 
 ```bash
 # terminal 1: chain

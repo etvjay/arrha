@@ -184,8 +184,10 @@ script code.
   type args value and new capsules. No revocation registry yet; that is roadmap.
 - **Keys:** the provider key in this repo is a devnet key. The package must never log a private
   key, and must accept a CCC signer for deployments that keep keys elsewhere.
-- **Anchor cost:** 1 CKB per byte. A 1.3 KB frame locks ~1.4 KB of capacity; document the
-  economics so integrators do not discover it in production.
+- **Anchor cost:** 1 CKB per byte, locked rather than burned. Measured on devnet: a 3,331-byte
+  sheet frame locks 3,731 CKB (frame + 400 bytes of cell overhead), and the two records of one
+  settlement lock 6,173 CKB. Document the economics so integrators do not discover it in
+  production; it is the largest cost item by orders of magnitude.
 - **Deployment hazard:** never fund an anchor from the code cell. Spending it destroys the
   deployment and makes typed capsules unspendable. The chain module filters candidate cells.
 

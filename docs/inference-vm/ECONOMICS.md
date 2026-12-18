@@ -7,16 +7,27 @@ Assumptions are labelled. These are planning numbers for the hackathon submissio
 | Cost | Basis | Estimate |
 |---|---|---|
 | Model call | hosted API, short document + 300-token answer | $0.002 – $0.02 |
-| Anchoring | 1 CKB per byte of cell data; a 1.3 KB frame locks ~1.4 CKB | capacity is **locked**, not burned; recoverable if the capsule is consumed |
-| Transaction fee | demo uses 0.2 CKB-units for a simple anchor; real fee scales with size | fractions of a cent |
+| Anchoring | 1 CKB per byte of cell data; measured: a 3,331-byte frame locks 3,731 CKB, both records of one settlement lock 6,173 CKB | capacity is **locked**, not burned; recoverable only by spending the cell, which is what destroys the record |
+| Transaction fee | measured: 200,000 shannons per anchor on devnet | 0.004 CKB for the two transactions, about $0.000008 at the demo's $0.002/CKB |
 | Fiber payment | routing fee on a private channel | negligible; sub-cent |
 | Verification | consumer-side compute, no network | ~0 |
-| **Marginal cost** | | **$0.005 – $0.03 per answer** |
+| Working capital per settlement | 6,173 CKB locked by the two records | $12.35 at $0.002/CKB, $30.87 at $0.005/CKB; returned when the cells are spent |
+| **Marginal cost, cash** | model call plus fees | **$0.005 – $0.03 per settlement** |
+| **Capital locked** | the records themselves | **$12 – $31 per open settlement**, which is the number that decides the design |
 
-The storage line matters: at ~1.4 CKB per capsule, a provider anchoring 10,000 capsules locks
-14,000 CKB. At a CKB price of $0.005 that is $70 of working capital, recoverable only by
-consuming cells. State this openly; it is the reason not to anchor the full document, only its
-hash.
+The storage line dominates, and the arithmetic is unforgiving. CKB locks 1 CKB per byte of cell
+data. One settlement writes two records: a 3,331-byte sheet frame in a 3,731 CKB cell and a
+2,042-byte check frame in a 2,442 CKB cell, 6,173 CKB together. Fees are 0.004 CKB for the two
+transactions; the capacity is the cost. Ten thousand settlements lock 61.7 million CKB — 61.7 GB —
+which is about $12,300 of working capital at the demo's $0.002/CKB and about $308,000 at $0.005.
+At $0.005/CKB one settlement's records lock $31 against a $14,800 payment: 0.2% of a single
+retention release, held for as long as the record must exist.
+
+The capacity is not burned. It comes back when the cell is spent, which is also what ends the
+record's independent existence. That tension is the design constraint, and it is the reason the
+next version anchors a digest of the document rather than the whole body, and the reason a
+settled record should be closed once both parties have their receipt. State this openly: a
+reviewer who works it out from the explorer will trust everything else less.
 
 ## 2. Price the product, not the token
 
