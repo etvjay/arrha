@@ -14,6 +14,7 @@ import { anchorCheck, anchorReviewNeeded, checkAgainstSheet, readInvoice, verify
 import { collectRefund, formatCkb, fxRate, openRefundHold, openSupplierHold, payHold, settleHold, settlementGate } from "./lib/supplier.mjs";
 import { buildReceipt, summariseReceipt, verifyReceipt } from "./lib/receipt.mjs";
 import { anchorDispute, disputeLines, evaluateDispute, verifyDisputeRecord } from "./lib/dispute.mjs";
+import { advanceLedger, ensureLedger } from "./lib/ledger-tx.mjs";
 import { anchorHeadroom, dryRunFrame, fetchFrame, makeClient, providerAddress, tip } from "./lib/chain.mjs";
 import { network } from "./lib/network.mjs";
 import { health as fiberHealth } from "./lib/fiber.mjs";
@@ -418,7 +419,49 @@ export function createSettlementApi({ json, readBody }) {
         json(res, 409, { ok: false, refused: true, reasons: gate.reasons, session: view(session) });
         return;
       }
+      // Money does not move without the ledger moving with it: the retention
+      // balance lives in a cell whose type script judges this draw. The dry run
+      // happens before the hold is released, so a refusal costs nothing.
+      const cents = Number(passed.claim?.amount_cents ?? 0);
+      let ledgerState;
+      try {
+        ledgerState = await ensureLedger({ sheetDigest: session.compiled.digest, cap: BigInt(session.compiled.terms.amount.cents) });
+        const planned = await advanceLedger({
+          outPoint: ledgerState.outPoint,
+          recordHex: ledgerState.recordHex,
+          paymentHash: session.payment.paymentHash,
+          cents,
+          frameOutPoint: passed.outpoint,
+          dryRun: true,
+        });
+        if (!planned.ok) {
+          session.settlement = { at: new Date().toISOString(), ok: false, reasons: [{ code: "ledger_refused", detail: planned.message }] };
+          saveSession(session);
+          json(res, 409, { ok: false, refused: true, reasons: [{ code: "ledger_refused", detail: planned.message }], session: view(session) });
+          return;
+        }
+      } catch (error) {
+        const detail = String(error?.message ?? error).split("\n")[0].slice(0, 300);
+        const reasons = error?.reasons ?? [{ code: "ledger_unavailable", detail }];
+        session.settlement = { at: new Date().toISOString(), ok: false, reasons };
+        saveSession(session);
+        json(res, 409, { ok: false, refused: true, reasons, session: view(session) });
+        return;
+      }
+
       const settled = await settleHold({ gate, payment: session.payment });
+      let ledgerMove = null;
+      try {
+        ledgerMove = await advanceLedger({
+          outPoint: ledgerState.outPoint,
+          recordHex: ledgerState.recordHex,
+          paymentHash: session.payment.paymentHash,
+          cents,
+          frameOutPoint: passed.outpoint,
+        });
+      } catch (error) {
+        ledgerMove = { ok: false, message: String(error?.message ?? error).split("\n")[0].slice(0, 300) };
+      }
       session.payment.status = settled.settled ? "Success" : settled.invoice;
       session.settlement = {
         at: new Date().toISOString(),
@@ -426,6 +469,7 @@ export function createSettlementApi({ json, readBody }) {
         invoice: settled.invoice,
         payment: settled.payer,
         paymentHash: session.payment.paymentHash,
+        ledger: ledgerMove,
       };
       saveSession(session);
       json(res, 200, { ok: settled.settled, settled: settled.settled, invoice: settled.invoice, payment: settled.payer, session: view(session) });
