@@ -56,11 +56,13 @@ scripts/vercel-deploy.sh <new-host>           # or state it
 ```
 
 The script refuses to deploy an origin that does not answer `/api/settle/health`,
-writes `hosting/arrha/vercel.json` from the template, deploys to production with the
-CLI session already on this box, and then polls `https://arrha.vercel.app` itself. The
-generated rewrite is gitignored; the template is what is reviewed.
-`scripts/swap-hostname.sh` moves every written-down link in one pass once the new name
-answers.
+writes `hosting/arrha/vercel.json` from the template, deploys to production with
+whichever credential is present (a token at `run/vercel.token`, else the CLI session
+already logged in on this box), and then polls `https://arrha.vercel.app` itself. It
+was run end to end to prove that path: `using the CLI session for jaydearcadian`,
+deployed, then `up: https://arrha.vercel.app/settle`. The generated rewrite is
+gitignored; the template is what is reviewed. `scripts/swap-hostname.sh` moves every
+written-down link in one pass once the new name answers.
 
 ## The watchdog
 

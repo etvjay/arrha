@@ -36,8 +36,8 @@ those Fiber RPCs or pretending the money side works.
 ## Deploying
 
 ```bash
-# once, with a Vercel token that can create projects and deployments
-printf '%s' '<token>' > run/vercel.token && chmod 600 run/vercel.token
+# with the CLI session already on the box (it prints a device URL to approve)
+npx vercel@latest login
 
 # each time the origin host changes
 scripts/vercel-deploy.sh
@@ -46,8 +46,9 @@ scripts/vercel-deploy.sh
 scripts/vercel-deploy.sh abc123.trycloudflare.com
 ```
 
-The script writes `vercel.json` from `vercel.json.tmpl`, refuses to deploy an origin
-that does not answer `/api/settle/health`, deploys to production, and then checks the
-public hostname itself.
+A token is optional: if `run/vercel.token` exists it is used, otherwise the CLI
+session is. The script writes `vercel.json` from `vercel.json.tmpl`, refuses to deploy
+an origin that does not answer `/api/settle/health`, deploys to production, and then
+checks the public hostname itself.
 
 `vercel.json` is generated and gitignored; the template is the thing under review.

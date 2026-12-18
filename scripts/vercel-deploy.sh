@@ -13,13 +13,22 @@ DIR=$ROOT/hosting/arrha
 TOKEN_FILE=${VERCEL_TOKEN_FILE:-$ROOT/run/vercel.token}
 PUBLIC_HOST=${PUBLIC_HOST:-arrha.vercel.app}
 
-if [ ! -s "$TOKEN_FILE" ]; then
-  echo "no Vercel token at $TOKEN_FILE" >&2
-  echo "create one at https://vercel.com/account/tokens and save it there with chmod 600" >&2
-  exit 1
+# Two ways in: a token file, or the CLI session already on this box. A token file wins
+# when both exist, so a repo copy can deploy without touching the logged-in account.
+TOKEN_ARGS=()
+if [ -s "$TOKEN_FILE" ]; then
+  chmod 600 "$TOKEN_FILE" 2>/dev/null || true
+  TOKEN_ARGS=(--token "$(tr -d '\n' < "$TOKEN_FILE")")
+  echo "using the token at $TOKEN_FILE"
+else
+  WHO=$(npx --yes vercel@latest whoami 2>/dev/null | tail -1)
+  if [ -z "$WHO" ] || [ "$WHO" = "Error!" ]; then
+    echo "not signed in and no token at $TOKEN_FILE" >&2
+    echo "run: npx vercel@latest login    (it prints a device URL to approve)" >&2
+    exit 1
+  fi
+  echo "using the CLI session for $WHO"
 fi
-chmod 600 "$TOKEN_FILE" 2>/dev/null || true
-TOKEN=$(tr -d '\n' < "$TOKEN_FILE")
 
 ORIGIN=${1:-}
 if [ -z "$ORIGIN" ]; then
@@ -44,7 +53,7 @@ sed "s|__ORIGIN__|$ORIGIN|g" "$DIR/vercel.json.tmpl" > "$DIR/vercel.json"
 echo "wrote $DIR/vercel.json"
 
 cd "$DIR"
-npx --yes vercel@latest deploy --prod --yes --token "$TOKEN" 2>&1 | tee /tmp/vercel-deploy.log | tail -5
+npx --yes vercel@latest deploy --prod --yes "${TOKEN_ARGS[@]}" 2>&1 | tee /tmp/vercel-deploy.log | tail -5
 
 echo
 echo "waiting for https://$PUBLIC_HOST to answer"
