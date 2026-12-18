@@ -66,6 +66,14 @@ The token flow is used instead of `cloudflared tunnel login` because this box is
 headless: the login flow finishes by redirecting a browser to a port on this machine,
 which a browser elsewhere cannot reach.
 
+Then move every written-down link in one pass, which refuses to run until the new
+hostname answers:
+
+```bash
+scripts/swap-hostname.sh --dry-run julian-pool-hitachi-smith.trycloudflare.com arrha.stoalabs.xyz
+scripts/swap-hostname.sh julian-pool-hitachi-smith.trycloudflare.com arrha.stoalabs.xyz
+```
+
 The script creates the tunnel if it does not exist, routes the hostname, checks the
 app is answering, starts the tunnel detached, and polls `https://<hostname>/api/settle/health`
 until it answers. It then lists the files that still carry the old quick-tunnel
