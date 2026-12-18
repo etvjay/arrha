@@ -169,6 +169,7 @@ export function createSettlementApi({ json, readBody }) {
       const cfg = compilerConfig();
       const active = cfg.mode !== "stub" && Boolean(cfg.apiKey);
       json(res, 200, {
+        network: network.name,
         chain,
         fiber: await fiberHealth(),
         compiler: {

@@ -3,207 +3,288 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Arrha — the case, the mechanism, the run, and the limits</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2316191f%22/%3E%3Cpath d=%22M9 21l5-5-5-5%22 stroke=%22%23f5f2ea%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M17 21h6%22 stroke=%22%23f5f2ea%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="/settle.css" />
-<style>
-  .brief-lede { font-family: var(--serif); font-size: 21px; line-height: 1.45; margin: 0 0 14px; max-width: 44ch; }
-  .brief-prose p { color: #2b2f36; max-width: 72ch; margin: 0 0 12px; font-size: 15.5px; }
-  .brief-prose p:last-child { margin-bottom: 0; }
-  .brief-prose h3 { font-family: var(--serif); font-size: 18px; margin: 18px 0 6px; }
-  .brief-prose ul { margin: 0 0 12px; padding-left: 20px; color: #2b2f36; font-size: 15px; max-width: 72ch; }
-  .brief-prose li { margin-bottom: 6px; }
-  .brief-prose code { font-family: var(--mono); font-size: 13px; background: #fffefb; border: 1px solid var(--line); border-radius: 4px; padding: 1px 4px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 4px; }
-  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #fffefb; }
-  .stat b { display: block; font-family: var(--serif); font-size: 22px; letter-spacing: -0.01em; }
-  .stat span { font-size: 12.5px; color: var(--muted); }
-  figure { margin: 4px 0 0; }
-  figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
-  figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; max-width: 80ch; }
-  video { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #000; display: block; }
-  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .col { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fffefb; }
-  .col.bad { border-color: #eec9c3; background: var(--bad-soft); }
-  .col.ok { border-color: #bfdfd1; background: var(--ok-soft); }
-  .col h3 { font-family: var(--serif); font-size: 16px; margin: 0 0 6px; }
-  .col p { font-size: 14px; margin: 0; color: #2b2f36; }
-  footer.brief { border-top: 1px solid var(--line); margin-top: 26px; padding: 18px 0 40px; color: var(--muted); font-size: 12.5px; }
-  footer.brief a { color: var(--accent); }
-  a.cta {
-    display: inline-block; background: var(--ink); color: var(--paper); border: 1px solid var(--ink);
-    border-radius: 8px; padding: 9px 14px; font-size: 14px; font-weight: 600; text-decoration: none;
-  }
-  a.cta:hover { background: #23272f; }
-  .status a.chip { text-decoration: none; }
-</style>
+<meta name="description" content="The case, the mechanism, the recorded run and the limits of Arrha, a payment-rule compiler on CKB and Fiber." />
+<title>Arrha | Brief</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c8ef9e' d='M3 25 13 6h6l10 19h-6L16 12 9 25zM12 25l4-7 4 7z'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/landing.css" />
+<link rel="stylesheet" href="/brief.css" />
+<script src="/landing.js" defer></script>
 </head>
-<body>
-<header class="top">
-  <div class="wrap top-inner">
-    <div class="brand">
-      <h1>Arrha <span class="kicker">settlement compiler</span></h1>
-      <p class="sub">A judge's page: the case, the mechanism, the run, and the limits. The working product is at <a href="/settle">/settle</a>.</p>
-    </div>
-    <div class="status">
-      <a class="chip" href="/settle">See it run →</a>
-      <span class="chip">CKB testnet</span>
-      <span class="chip">Fiber hold</span>
-    </div>
+<body class="brief-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="/landing">
+      <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><path d="M3 25 13 6h6l10 19h-6L16 12 9 25zM12 25l4-7 4 7z" fill="currentColor"/></svg>
+      Arrha
+    </a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <details class="product-nav">
+        <summary>Product <span class="nav-chevron" aria-hidden="true"></span></summary>
+        <div class="product-panel">
+          <ul class="wrap product-panel-inner" role="list">
+            <li><a href="/landing#example"><span class="nav-index" aria-hidden="true">01</span><strong>Why AI</strong><span>From everyday agreements to payment rules.</span></a></li>
+            <li><a href="/landing#use-cases"><span class="nav-index" aria-hidden="true">02</span><strong>Use cases</strong><span>Exact balances, signed caps, and due dates.</span></a></li>
+            <li><a href="/landing#workflow"><span class="nav-index" aria-hidden="true">03</span><strong>Workflow</strong><span>Follow the testnet flow from signature to release.</span></a></li>
+          </ul>
+        </div>
+      </details>
+      <a href="#run">Evidence</a>
+      <a href="https://github.com/etvjay/arrha">Source <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="header-cta button" href="/settle">Try testnet demo <span aria-hidden="true">↗</span></a>
+    <a class="mobile-nav-fallback" href="#footer">Explore Arrha</a>
+    <button class="mobile-nav-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" hidden>Menu <span aria-hidden="true"></span></button>
   </div>
 </header>
+<dialog class="mobile-nav" id="mobile-nav" aria-labelledby="mobile-nav-title">
+  <div class="mobile-nav-bar">
+    <p class="brand" id="mobile-nav-title">Arrha</p>
+    <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+  </div>
+  <nav class="mobile-nav-links" aria-label="Primary">
+    <details open>
+      <summary>Product <span class="nav-chevron" aria-hidden="true"></span></summary>
+      <ul role="list">
+        <li><a href="/landing#example">Why AI</a></li>
+        <li><a href="/landing#use-cases">Use cases</a></li>
+        <li><a href="/landing#workflow">Workflow</a></li>
+      </ul>
+    </details>
+    <a href="#run">Evidence</a>
+    <a href="https://github.com/etvjay/arrha">Source <span aria-hidden="true">↗</span></a>
+    <a class="button mobile-nav-cta" href="/settle">Try testnet demo <span aria-hidden="true">↗</span></a>
+  </nav>
+</dialog>
 
-<main class="wrap" style="padding-top: 22px">
-
-  <section class="card">
-    <div class="card-head">
-      <h2>What it is, in one sentence</h2>
-    </div>
-    <p class="brief-lede">Two parties turn an agreement in plain words into a sheet they both sign, and the money moves on a dated record instead of a promise.</p>
-    <div class="brief-prose">
-      <p>The payer commits the money to a Fiber hold before anyone claims the work is done. The supplier's invoice is read against the sheet the two of them signed. The held money is released only when that check passes, and when it does not, the reason is one a payer could have given on a Tuesday: the sheet says net 10, the invoice says net 30.</p>
-      <p>Nothing here asks either party to understand a blockchain. The only thing a signer holds is a key generated in their own browser.</p>
-    </div>
-    <div class="row">
-      <a class="cta" href="/settle">Run the eight steps</a>
-      <span class="hint">One button, about forty seconds. No login, no wallet to install.</span>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="card-head">
-      <h2>The case the demo runs on</h2>
-      <p>A California direct contractor, an electrical subcontractor, and $14,800 of retention the owner already released on 4 December.</p>
-    </div>
-    <div class="brief-prose">
-      <p>The dates are statutes, not preferences. Civil Code § 8812(a) gives the owner 45 days and § 8814(a) gives the direct contractor 10 days to pass retention down to a subcontractor. § 8814(c) allows the contractor to withhold at most 150% of a good-faith dispute. Under Business and Professions Code § 7108.5(b), withholding money that is not in dispute costs 2% a month, and the subcontractor gets a reasonable attorney's fee.</p>
-      <p>So the payer here is not abstaining from a payment out of malice; the payment is late because nothing in the ordinary flow forces the ten days to be observed. That is the gap the product fills, and it is why the payer, not the supplier, is the party to be sold.</p>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>10 days</b><span>Civ. Code § 8814(a), owner to subcontractor</span></div>
-      <div class="stat"><b>2% / month</b><span>B&amp;P Code § 7108.5(b) on undisputed retention</span></div>
-      <div class="stat"><b>$296</b><span>the penalty on $14,800 for each 30 days of delay</span></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="card-head">
-      <h2>How it works</h2>
-      <p>Eight steps, from a pasted email thread to a receipt a stranger can re-verify. Three of them leave state on the chain.</p>
-    </div>
-    <figure>
-      <img src="/settlement-compiler.svg" alt="Eight steps: compile, ratify, hold the money, anchor the sheet, check the invoice, the gate, release, receipt. Steps 4 to 6 leave state on the chain." />
-      <figcaption>The three blue steps are the only ones the chain holds: the ratified sheet, the dated verdict, and the payment hash tying them to the held money. Compiling, signing, releasing and verifying happen on the parties' own machines.</figcaption>
-    </figure>
-  </section>
-
-  <section class="card">
-    <div class="card-head">
-      <h2>The part that is different</h2>
-    </div>
-    <div class="two">
-      <div class="col bad">
-        <h3>Pay, then check</h3>
-        <p>Payment settles first and the record argues afterwards. The supplier carries the risk while the invoice is disputed, which is the situation the ten-day clock was written to fix.</p>
-      </div>
-      <div class="col ok">
-        <h3>Hold, check, then release</h3>
-        <p>The money is committed and in flight, so the supplier knows it cannot quietly evaporate. The payer keeps control of the release, and the release is only permitted when the sheet, the verdict and the payment hash agree.</p>
+<main id="main">
+  <section class="brief-hero">
+    <div class="brief-inner">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Brief for reviewers</p>
+      <h1><span class="headline-line">The case, the mechanism,</span><span class="headline-line">the run, and the limits.</span></h1>
+      <p class="lede">Two parties turn an agreement in plain words into a sheet they both sign, and the money moves on a dated record instead of a promise.</p>
+      <div class="brief-actions">
+        <a class="button" href="/settle">Run it on testnet <span aria-hidden="true">↗</span></a>
+        <p>One button, about a minute and a half. No login, no wallet to install.</p>
       </div>
     </div>
-    <div class="brief-prose" style="margin-top:14px">
-      <p>Fiber is what makes the left column possible without a custodian: a hold is a real in-flight payment on the supplier's own node, and it is what the record commits to. The chain holds the agreement, the dated verdict and the hash; it does not hold the money and it does not judge the work.</p>
+  </section>
+
+  <section class="brief-section" id="what">
+    <div class="brief-inner brief-grid">
+      <div class="brief-head">
+        <p class="eyebrow">01 / What it is</p>
+        <h2>Hold first. Release on a match.</h2>
+      </div>
+      <div class="brief-prose">
+        <p>The payer commits the money to a Fiber hold before anyone claims the work is done. The supplier's invoice is read against the sheet the two of them signed. The held money is released only when that check passes, and when it does not, the reason is one a payer could have given on a Tuesday: the sheet says net 10, the invoice says net 30.</p>
+        <p>Nothing here asks either party to understand a blockchain. The only thing a signer holds is a key generated in their own browser.</p>
+      </div>
     </div>
   </section>
 
-  <section class="card">
-    <div class="card-head">
-      <h2>The run, recorded</h2>
-      <p>One click on the live page, recorded in a real browser against the public address. The log fills with what each step produced and how long it took.</p>
-    </div>
-    <video controls preload="none" poster="/brief-poster.jpg" src="/settlement-demo.mp4"></video>
-    <div class="row">
-      <span class="hint">1m34s. The two refusals in the middle are the point: a net-30 invoice and a widened amount are both rejected before anything is written.</span>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="card-head">
-      <h2>What the chain proves, and what it does not</h2>
-    </div>
-    <div class="brief-prose">
-      <h3>It proves</h3>
-      <ul>
-        <li>The sheet bytes are the ones both parties signed, and the signatures recover to their stated keys.</li>
-        <li>The verdict was computed from the sheet: <code>due = invoice_date + terms</code>, checked in the script, and the verdict agrees with the dates.</li>
-        <li>The record is bound to one held payment: the payment hash in the capsule must equal the hash of the hold the payer opened.</li>
-        <li>The record cannot be edited afterwards. A receipt is re-verified by re-reading the outpoints, in the reader's browser.</li>
-      </ul>
-      <h3>It does not prove</h3>
-      <ul>
-        <li>That the work was done or that the invoice is honest about it. The chain judges arithmetic and bytes, not workmanship.</li>
-        <li>That the dollars are right: the CKB/USD rate is an operator constant in this demo, not a market rate.</li>
-        <li>That the parties are who they say they are. A key proves control of a key; the demo generates one per browser session.</li>
-      </ul>
-      <p>Every receipt carries a <code>not_judged_by_the_chain</code> list saying the same thing, so the limit travels with the artifact rather than living in a README.</p>
-      <h3>On CKB testnet, right now</h3>
-      <ul>
-        <li>The verifier: <a href="https://pudge.explorer.nervos.org/transaction/0xcc5b6bf3a596e48f9c0516846037a8458b341fd476f7c690b2ef7451c8e29e5a">code cell 0xcc5b6bf3…29e5a</a>, 128,117 CKB, no type script, referenced with <code>data2</code>.</li>
-        <li>A sheet the run anchored: <a href="https://pudge.explorer.nervos.org/transaction/0xb40353f2ba95c60e15452a937c0cc2d4d34c54886de81dd335e5f2750d68374c">0xb40353f2…d68374c</a>.</li>
-        <li>Each settlement locks about 6,173 CKB of capacity permanently, so the hosted key holds capacity for about thirty full runs. The faucet caps an address at 200,000 CKB, so a refill is a deliberate step, not a loop. That is a limit of this deployment, not of the mechanism.</li>
-      </ul>
+  <section class="brief-section" id="case">
+    <div class="brief-inner brief-grid">
+      <div class="brief-head">
+        <p class="eyebrow">02 / The case</p>
+        <h2>The demo runs on California retention.</h2>
+        <p class="brief-sub">A direct contractor, an electrical subcontractor, and $14,800 of retention the owner already released on 4 December.</p>
+      </div>
+      <div class="brief-body">
+        <div class="brief-prose">
+          <p>The dates are statutes, not preferences. Civil Code § 8812(a) gives the owner 45 days and § 8814(a) gives the direct contractor 10 days to pass retention down to a subcontractor. § 8814(c) allows the contractor to withhold at most 150% of a good-faith dispute. Under Business and Professions Code § 7108.5(b), withholding money that is not in dispute costs 2% a month, and the subcontractor gets a reasonable attorney's fee.</p>
+          <p>So the payer here is not abstaining from a payment out of malice; the payment is late because nothing in the ordinary flow forces the ten days to be observed. That is the gap the product fills, and it is why the payer, not the supplier, is the party to be sold.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>10 days</b><span>Civ. Code § 8814(a), owner to subcontractor</span></div>
+          <div class="stat"><b>2% / month</b><span>B&amp;P Code § 7108.5(b) on undisputed retention</span></div>
+          <div class="stat"><b>$296</b><span>the penalty on $14,800 for each 30 days of delay</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="card">
-    <div class="card-head">
-      <h2>How the case was chosen, and what is not known</h2>
-    </div>
-    <div class="brief-prose">
-      <p>The case came from a stated criterion applied to six research reports, not from the loudest use case: it had to be a payment that is routine, is late by default, has a statutory clock, and has a documentable cause. Retention in California construction fits all four; earlier candidates (pallet supply, agency film work) fit fewer.</p>
-      <p>What is not known: whether a pair will pay for it. There is no price on this page, deliberately. The honest test is one question asked of a real contractor and a real subcontractor, and the answer would decide whether this is a product or an interesting mechanism:</p>
-      <p><em>"Show me the last retention release where the owner had already paid, the balance was not in dispute, and the ten days still ran out. What did it cost you, and who would have signed for a rule that released it on day ten?"</em></p>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="card-head">
-      <h2>What one settlement costs, measured</h2>
-      <p>Read out of the two transactions the run above wrote, not estimated.</p>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>0.004 CKB</b><span>fees for both transactions: 200,000 shannons each, about $0.000008</span></div>
-      <div class="stat"><b>6,173 CKB</b><span>capacity locked by the two records: 3,731 for the sheet, 2,442 for the check</span></div>
-      <div class="stat"><b>$30.87</b><span>what that capacity is worth at $0.005 per CKB: 0.2% of the $14,800 release</span></div>
-    </div>
-    <div class="brief-prose" style="margin-top:14px">
-      <p>CKB charges 1 CKB per byte held in a cell, so a 3,331-byte sheet frame occupies a 3,731 CKB cell and a 2,042-byte check frame occupies 2,442 CKB. The fees are noise; the capacity is the cost, and it is capital rather than a payment: it returns when the cell is spent, which is also what ends the record's independent existence.</p>
-      <p>That is the honest constraint on this design, and it points at the next version: anchor a digest of the document instead of the whole body, and close a settled record once both parties hold their receipt. A reviewer who works the storage cost out from the explorer should find it already stated here.</p>
+  <section class="brief-section" id="how">
+    <div class="brief-inner brief-grid">
+      <div class="brief-head">
+        <p class="eyebrow">03 / How it works</p>
+        <h2>Eight steps, three of them on the chain.</h2>
+        <p class="brief-sub">From a pasted email thread to a receipt a stranger can re-verify.</p>
+      </div>
+      <figure class="brief-body">
+        <div class="diagram"><img src="/settlement-compiler.svg" alt="Eight steps: compile, ratify, hold the money, anchor the sheet, check the invoice, the gate, release, receipt. Steps 4 to 6 leave state on the chain." /></div>
+        <figcaption>The three blue steps are the only ones the chain holds: the ratified sheet, the dated verdict, and the payment hash tying them to the held money. Compiling, signing, releasing and verifying happen on the parties' own machines.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="card">
-    <div class="card-head">
-      <h2>Status and limits</h2>
-      <p>Stated rather than buried, because a demo that hides its edges is a demo a judge stops believing.</p>
-    </div>
-    <div class="brief-prose">
-      <ul>
-        <li><b>Testnet only.</b> CKB testnet and a Fiber release candidate. No mainnet deployment, and Fiber is not mainnet-ready.</li>
-        <li><b>The rate is a constant.</b> <code>SETTLEMENT_CKB_PER_USD = 0.002</code>, set by the operator, printed in the record.</li>
-        <li><b>The model is real and named.</b> Reads run on <code>zai-org/GLM-5.3-Flash</code> through Nebius Token Factory; a deterministic reader is the labelled fallback, and the record says which one read it.</li>
-        <li><b>Keys are per session.</b> Generated in the browser for the demo; nothing custodial is claimed.</li>
-        <li><b>This host is one machine.</b> The page, the three Fiber nodes and the anchoring key share it, behind a tunnel whose hostname moves if the process restarts.</li>
-        <li><b>Engineering.</b> A deployed type script with 9 integration tests, 72 JavaScript tests, a nine-route JSON API, three browser harnesses, and a CI workflow that has not yet run on a hosted runner.</li>
-      </ul>
+  <section class="brief-section" id="different">
+    <div class="brief-inner brief-grid">
+      <div class="brief-head">
+        <p class="eyebrow">04 / The difference</p>
+        <h2>Check before the money moves, not after.</h2>
+      </div>
+      <div class="brief-body">
+        <div class="paths">
+          <article class="path path-bad">
+            <p class="eyebrow">Pay, then check</p>
+            <p>Payment settles first and the record argues afterwards. The supplier carries the risk while the invoice is disputed, which is the situation the ten-day clock was written to fix.</p>
+          </article>
+          <article class="path path-ok">
+            <p class="eyebrow">Hold, check, then release</p>
+            <p>The money is committed and in flight, so the supplier knows it cannot quietly evaporate. The payer keeps control of the release, and the release is only permitted when the sheet, the verdict and the payment hash agree.</p>
+          </article>
+        </div>
+        <div class="brief-prose">
+          <p>Fiber is what makes the right-hand path possible without a custodian: a hold is a real in-flight payment on the supplier's own node, and it is what the record commits to. The chain holds the agreement, the dated verdict and the hash; it does not hold the money and it does not judge the work.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <footer class="brief">
-    <div class="wrap" style="padding:0">
-      Arrha · settlement compiler on CKB and Fiber · CKB testnet · <a href="/settle">the working page</a> · built for "Show Me the Use Case", Fiber Network Product Hackathon.
+  <section class="brief-section" id="run">
+    <div class="brief-inner brief-grid">
+      <div class="brief-head">
+        <p class="eyebrow">05 / The run, recorded</p>
+        <h2>One click, a real browser, the public address.</h2>
+        <p class="brief-sub">The log fills with what each step produced and how long it took.</p>
+      </div>
+      <div class="brief-body">
+        <video controls preload="none" poster="/brief-poster.jpg" src="/settlement-demo.mp4"></video>
+        <p class="note">1m34s. The two refusals in the middle are the point: a net-30 invoice and a widened amount are both rejected before anything is written.</p>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <section class="brief-section" id="proves">
+    <div class="brief-inner brief-grid">
+      <div class="brief-head">
+        <p class="eyebrow">06 / What the chain proves</p>
+        <h2>And what it does not.</h2>
+      </div>
+      <div class="brief-body">
+        <div class="paths">
+          <article class="path path-ok">
+            <p class="eyebrow">It proves</p>
+            <ul>
+              <li>The sheet bytes are the ones both parties signed, and the signatures recover to their stated keys.</li>
+              <li>The verdict was computed from the sheet: <code>due = invoice_date + terms</code>, checked in the script, and the verdict agrees with the dates.</li>
+              <li>The record is bound to one held payment: the payment hash in the capsule must equal the hash of the hold the payer opened.</li>
+              <li>The record cannot be edited afterwards. A receipt is re-verified by re-reading the outpoints, in the reader's browser.</li>
+            </ul>
+          </article>
+          <article class="path path-bad">
+            <p class="eyebrow">It does not prove</p>
+            <ul>
+              <li>That the work was done or that the invoice is honest about it. The chain judges arithmetic and bytes, not workmanship.</li>
+              <li>That the dollars are right: the CKB/USD rate is an operator constant in this demo, not a market rate.</li>
+              <li>That the parties are who they say they are. A key proves control of a key; the demo generates one per browser session.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="brief-prose">
+          <p>Every receipt carries a <code>not_judged_by_the_chain</code> list saying the same thing, so the limit travels with the artifact rather than living in a README.</p>
+          <h3>On CKB testnet, right now</h3>
+          <ul>
+            <li>The verifier: <a href="https://pudge.explorer.nervos.org/transaction/0xcc5b6bf3a596e48f9c0516846037a8458b341fd476f7c690b2ef7451c8e29e5a">code cell 0xcc5b6bf3…29e5a</a>, 128,117 CKB, no type script, referenced with <code>data2</code>.</li>
+            <li>A sheet the run anchored: <a href="https://pudge.explorer.nervos.org/transaction/0xb40353f2ba95c60e15452a937c0cc2d4d34c54886de81dd335e5f2750d68374c">0xb40353f2…d68374c</a>.</li>
+            <li>Each settlement locks about 6,200 CKB of capacity permanently, so the hosted key holds capacity for about twelve more full runs. The faucet caps an address at 200,000 CKB, so a refill is a deliberate step, not a loop. That is a limit of this deployment, not of the mechanism.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brief-section" id="case-choice">
+    <div class="brief-inner brief-grid">
+      <div class="brief-head">
+        <p class="eyebrow">07 / The open question</p>
+        <h2>How the case was chosen, and what is not known.</h2>
+      </div>
+      <div class="brief-prose brief-body">
+        <p>The case came from a stated criterion applied to six research reports, not from the loudest use case: it had to be a payment that is routine, is late by default, has a statutory clock, and has a documentable cause. Retention in California construction fits all four; earlier candidates (pallet supply, agency film work) fit fewer.</p>
+        <p>What is not known: whether a pair will pay for it. There is no price on this page, deliberately. The honest test is one question asked of a real contractor and a real subcontractor, and the answer would decide whether this is a product or an interesting mechanism:</p>
+        <blockquote>"Show me the last retention release where the owner had already paid, the balance was not in dispute, and the ten days still ran out. What did it cost you, and who would have signed for a rule that released it on day ten?"</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="brief-section" id="cost">
+    <div class="brief-inner brief-grid">
+      <div class="brief-head">
+        <p class="eyebrow">08 / Cost</p>
+        <h2>What one settlement costs, measured.</h2>
+        <p class="brief-sub">Read out of the two transactions the run above wrote, not estimated.</p>
+      </div>
+      <div class="brief-body">
+        <div class="stats">
+          <div class="stat"><b>0.004 CKB</b><span>fees for both transactions: 200,000 shannons each, about $0.000008</span></div>
+          <div class="stat"><b>6,173 CKB</b><span>capacity locked by the two records: 3,731 for the sheet, 2,442 for the check</span></div>
+          <div class="stat"><b>$30.87</b><span>what that capacity is worth at $0.005 per CKB: 0.2% of the $14,800 release</span></div>
+        </div>
+        <div class="brief-prose">
+          <p>CKB charges 1 CKB per byte held in a cell, so a 3,331-byte sheet frame occupies a 3,731 CKB cell and a 2,042-byte check frame occupies 2,442 CKB. The fees are noise; the capacity is the cost, and it is capital rather than a payment: it returns when the cell is spent, which is also what ends the record's independent existence.</p>
+          <p>That is the honest constraint on this design, and it points at the next version: anchor a digest of the document instead of the whole body, and close a settled record once both parties hold their receipt. A reviewer who works the storage cost out from the explorer should find it already stated here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brief-section" id="limits">
+    <div class="brief-inner brief-grid">
+      <div class="brief-head">
+        <p class="eyebrow">09 / Status and limits</p>
+        <h2>Stated rather than buried.</h2>
+        <p class="brief-sub">A demo that hides its edges is a demo a reviewer stops believing.</p>
+      </div>
+      <div class="brief-prose brief-body">
+        <ul>
+          <li><b>Testnet only.</b> CKB testnet and a Fiber release candidate. No mainnet deployment, and Fiber is not mainnet-ready.</li>
+          <li><b>The rate is a constant.</b> <code>SETTLEMENT_CKB_PER_USD = 0.002</code>, set by the operator, printed in the record.</li>
+          <li><b>The model is real and named.</b> Reads run on <code>zai-org/GLM-5.3-Flash</code> through Nebius Token Factory; a deterministic reader is the labelled fallback, and the record says which one read it.</li>
+          <li><b>Keys are per session.</b> Generated in the browser for the demo; nothing custodial is claimed.</li>
+          <li><b>This host is one machine.</b> The page, the three Fiber nodes and the anchoring key share it, behind a tunnel whose hostname moves if the process restarts.</li>
+          <li><b>Engineering.</b> A deployed verifier and a deployed retention ledger, 92 JavaScript tests and 14 Rust tests (9 verifier, 5 ledger), CI green on GitHub, and 79 of 79 evidence checks re-read from the chain.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="footer" id="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-intro">
+      <p class="eyebrow">Testnet only</p>
+      <h2>See the check<br>before funds move.</h2>
+      <a class="button footer-cta" href="/settle">Try the testnet demo <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="footer-links" aria-label="Explore Arrha">
+      <div>
+        <h3>Product</h3>
+        <ul role="list">
+          <li><a href="/landing#example">Why AI</a></li>
+          <li><a href="/landing#use-cases">Use cases</a></li>
+          <li><a href="/landing#workflow">Workflow</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Evidence</h3>
+        <ul role="list">
+          <li><a href="/landing#proof">Recorded testnet run</a></li>
+          <li><a href="#run">Walkthrough <span aria-hidden="true">↓</span></a></li>
+          <li><a href="https://github.com/etvjay/arrha/blob/main/docs/evidence/testnet/stmxt6txar0bcdcv.json">Recorded receipt <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Developers</h3>
+        <ul role="list">
+          <li><a href="https://github.com/etvjay/arrha">Source on GitHub <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="footer-note">Testnet demo with synthetic agreements. No real funds move.</p>
+    <p class="footer-wordmark">Arrha</p>
+  </div>
+</footer>
 </body>
 </html>

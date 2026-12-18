@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="1358" viewBox="0 0 900 1358" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="The settlement compiler, eight steps: compile, ratify, hold, anchor, check, gate, release, receipt">
 <rect width="900" height="1358" fill="#ffffff"/>
 <text x="40" y="52" font-size="23" font-weight="700" fill="#101828">One settlement, end to end</text>
-<text x="40" y="78" font-size="13.5" fill="#5b6472">The settlement compiler on CKB devnet. Three of the eight steps leave state on the chain;</text>
+<text x="40" y="78" font-size="13.5" fill="#5b6472">The settlement compiler on CKB. Three of the eight steps leave state on the chain;</text>
 <text x="40" y="97" font-size="13.5" fill="#5b6472">the other five run on the parties' own machines.</text>
 <g>
 <rect x="40" y="122" width="600" height="110" rx="10" fill="#ffffff" stroke="#d7dbe2"/>
@@ -49,7 +49,7 @@
 <text x="62" y="602" font-size="12.5" fill="#404a5a">One cell carries a 136-byte v3 capsule: the sheet, both</text>
 <text x="62" y="619" font-size="12.5" fill="#404a5a">signatures, the payment_hash. The deployed verifier reads it</text>
 <text x="62" y="636" font-size="12.5" fill="#404a5a">and the dry run returns verdict 3 (terms_found).</text>
-<text x="62" y="658" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#2f57c4">→ tx outpoint + verdict 3, on devnet</text>
+<text x="62" y="658" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#2f57c4">→ tx outpoint + verdict 3, on chain</text>
 <rect x="664" y="558" width="196" height="26" rx="13" fill="#eef3ff" stroke="#b9c9f0"/>
 <text x="762" y="575" font-size="11.5" text-anchor="middle" fill="#2f57c4">on-chain · capsule v3</text>
 <path d="M70 664 L70 688" stroke="#7f93c0" stroke-width="1.6" fill="none"/>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Settlement workspace | Arrha</title>
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/settle-preview.css">
+  <script src="/settle-preview.js" defer></script>
+</head>
+<body class="workspace">
+  <a class="skip" href="#workspace-main">Skip to workspace</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="/landing">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><path d="M3 25 13 6h6l10 19h-6L16 12 9 25zM12 25l4-7 4 7z" fill="currentColor"/></svg>
+        Arrha
+      </a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="/landing#use-cases">Product</a>
+        <a href="/landing#proof">Evidence</a>
+        <a href="https://github.com/etvjay/arrha">Source <span aria-hidden="true">↗</span></a>
+      </nav>
+      <a class="header-cta button" href="https://arrha.vercel.app/settle">Live testnet app <span aria-hidden="true">↗</span></a>
+      <a class="mobile-nav-fallback" href="/landing#use-cases">Explore Arrha</a>
+      <button class="mobile-nav-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" hidden>Menu <span aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <dialog class="mobile-nav" id="mobile-nav" aria-labelledby="mobile-nav-title">
+    <div class="mobile-nav-bar">
+      <p class="brand" id="mobile-nav-title">Arrha</p>
+      <button id="close-menu" type="button" autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Primary">
+      <a href="/landing#use-cases">Product</a>
+      <a href="/landing#proof">Evidence</a>
+      <a href="https://github.com/etvjay/arrha">Source <span aria-hidden="true">↗</span></a>
+      <a class="button mobile-nav-cta" href="https://arrha.vercel.app/settle">Live testnet app <span aria-hidden="true">↗</span></a>
+    </nav>
+  </dialog>
+  <main class="wrap workspace-main" id="workspace-main" tabindex="-1">
+    <header class="workspace-title">
+      <div>
+        <p class="eyebrow">Settlement workspace</p>
+        <h1>Construction retention</h1>
+      </div>
+      <p class="workspace-badge"><span class="dot" aria-hidden="true"></span> Read-only preview</p>
+    </header>
+    <div class="workspace-layout">
+      <aside class="workspace-rail" aria-label="Demo runs">
+        <details class="run-picker" open>
+          <summary><span>Demo runs <small id="mobile-run-name">Matching invoice</small></span><span class="nav-chevron" aria-hidden="true"></span></summary>
+          <nav class="run-list" aria-label="Choose a demo run">
+            <h2>Demo runs <span class="needs-script" aria-hidden="true">04</span></h2>
+            <p class="rail-label">Interactive samples</p>
+            <a href="#review" data-run-link="match" aria-current="true"><span class="run-icon" aria-hidden="true">01</span><span><strong>Matching invoice</strong><small>Amount and dates agree</small></span></a>
+            <a href="#review/terms" data-run-link="terms" class="needs-script"><span class="run-icon" aria-hidden="true">02</span><span><strong>Changed payment term</strong><small>Invoice asks for Net 30</small></span></a>
+            <a href="#review/amount" data-run-link="amount" class="needs-script"><span class="run-icon" aria-hidden="true">03</span><span><strong>Extra charge</strong><small>Invoice adds $2,400</small></span></a>
+            <p class="rail-label">Testnet evidence</p>
+            <a href="#receipt" data-run-link="receipt"><span class="run-icon" aria-hidden="true">↗</span><span><strong>Recorded release</strong><small>Fiber payment + CKB ledger</small></span></a>
+            <p class="rail-note">Samples don’t sign, submit, or move funds. The recorded run is separate.</p>
+          </nav>
+        </details>
+      </aside>
+      <div class="workspace-content">
+        <header class="run-header needs-script">
+          <p class="eyebrow" id="run-label">Sample 01 / 03</p>
+          <h2 id="run-name">Matching invoice</h2>
+          <nav class="workspace-stages" aria-label="Sample stages">
+            <a href="#review" data-step-link="review"><span aria-hidden="true">01</span> Terms</a>
+            <a href="#check" data-step-link="check"><span aria-hidden="true">02</span> Invoice</a>
+            <a href="#outcome" data-step-link="outcome"><span aria-hidden="true">03</span> Outcome</a>
+          </nav>
+        </header>
+        <section class="work-step" id="review" aria-labelledby="review-title">
+          <div class="work-step-heading">
+            <h2 id="review-title" tabindex="-1">One agreement. One rule.</h2>
+          </div>
+          <div class="work-grid">
+            <article class="work-card">
+              <p class="eyebrow">Input / Synthetic change order</p>
+              <h3>Release the retention</h3>
+              <blockquote>“Release the <strong>$14,800</strong> electrical retention balance, due <strong>10 days after invoicing</strong>.”</blockquote>
+            </article>
+            <article class="work-card work-card-rule">
+              <p class="eyebrow">Output / Sample terms</p>
+              <h3>What both parties approve</h3>
+              <dl class="work-facts">
+                <div><dt>Amount rule</dt><dd>Exactly $14,800.00</dd></div>
+                <div><dt>Payment term</dt><dd>Net 10</dd></div>
+                <div><dt>Due date rule</dt><dd>Invoice + 10 days</dd></div>
+              </dl>
+              <p>For this sample, assume both parties signed.</p>
+            </article>
+          </div>
+          <div class="work-actions"><a class="button" href="#check" data-step-link="check">Check invoice <span aria-hidden="true">→</span></a></div>
+          <p class="work-note">In a live run, AI drafts the rule, both parties sign it, then Arrha funds a Fiber hold and anchors the signed rule and payment hash on CKB. This sample starts with those terms already agreed.</p>
+        </section>
+        <section class="work-step" id="check" aria-labelledby="check-title">
+          <div class="work-step-heading">
+            <h2 id="check-title" tabindex="-1">Does the invoice match?</h2>
+            <p>Sample invoice dated December 5, 2026.</p>
+          </div>
+          <div class="work-verdict" id="sample-verdict" role="status">
+            <strong id="verdict-title">Matches signed terms</strong>
+            <p id="verdict-explanation">The amount and due date match. No payment is made in this sample.</p>
+          </div>
+          <table class="work-compare">
+            <caption class="sr-only">Signed sample terms compared with the selected invoice</caption>
+            <thead><tr><th scope="col">Field</th><th scope="col">Signed rule</th><th scope="col">Invoice</th></tr></thead>
+            <tbody>
+              <tr data-rule="amount"><th scope="row">Amount</th><td>$14,800.00</td><td id="sample-amount">$14,800.00</td></tr>
+              <tr data-rule="term"><th scope="row">Payment term</th><td>Net 10</td><td id="sample-term">Net 10</td></tr>
+              <tr data-rule="term"><th scope="row">Due date</th><td>Dec 15, 2026</td><td id="sample-date">Dec 15, 2026</td></tr>
+            </tbody>
+          </table>
+          <div class="work-actions">
+            <a class="back-link" href="#review" data-step-link="review"><span aria-hidden="true">←</span> Review terms</a>
+            <a class="button" href="#outcome" data-step-link="outcome">See what happens next <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+        <section class="work-step" id="outcome" aria-labelledby="outcome-title">
+          <div class="work-step-heading">
+            <h2 id="outcome-title" tabindex="-1">The invoice passes the check.</h2>
+            <p id="outcome-explanation">The amount and payment term agree with the signed sample rule. No payment is made in this preview.</p>
+          </div>
+          <div class="work-grid">
+            <article class="work-card">
+              <p class="eyebrow">01 / Fiber payment</p>
+              <h3 id="outcome-fiber">Eligible for release</h3>
+              <p id="outcome-fiber-note">In a live run, the hold can be released to the supplier only after the matching check is anchored and verified.</p>
+            </article>
+            <article class="work-card work-card-rule">
+              <p class="eyebrow">02 / CKB retention ledger</p>
+              <h3 id="outcome-ledger">Recorded separately</h3>
+              <p id="outcome-ledger-note">After payment, a separate transaction records the release and the remaining balance. A paid hold is not proof that the ledger committed.</p>
+            </article>
+          </div>
+          <div class="work-actions">
+            <a class="back-link" href="#check" data-step-link="check"><span aria-hidden="true">←</span> Back to invoice</a>
+            <a class="button" href="#receipt" data-run-link="receipt">See the recorded release <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+        <section class="work-step" id="receipt" aria-labelledby="receipt-title">
+          <div class="work-step-heading">
+            <p class="eyebrow">Testnet evidence / Recorded run</p>
+            <h2 id="receipt-title" tabindex="-1">Two records, one release.</h2>
+            <p>In this earlier run, the $14,800 invoice matched the signed Net 10 rule. This is not the result of an interactive sample.</p>
+          </div>
+          <div class="work-grid">
+            <article class="work-card">
+              <p class="eyebrow">01 / Fiber payment</p>
+              <h3>Paid · recorded</h3>
+              <p>The receipt reports <strong>29.6 testnet CKB</strong> paid to the supplier. The demo used a fixed conversion; no USD moved.</p>
+              <a class="work-evidence" href="https://github.com/etvjay/arrha/blob/main/docs/evidence/testnet/stmxt6txar0bcdcv.json">Inspect the receipt <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="work-card work-card-rule">
+              <p class="eyebrow">02 / CKB retention ledger</p>
+              <h3>Committed · on-chain</h3>
+              <p>The ledger recorded the full <strong>$14,800.00</strong> release against the synthetic agreement, leaving <strong>$0.00</strong> in retention.</p>
+              <a class="work-evidence" href="https://testnet.explorer.nervos.org/transaction/0xb0fe9a623bbf9cc0e69cf43f1cb01a275b810d9077fb809c4ba0ea5bd59033a4">Inspect the CKB transaction <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+          <div class="work-actions">
+            <a class="back-link" href="https://arrha.vercel.app/brief">Read the walkthrough <span aria-hidden="true">↗</span></a>
+            <a class="button" href="#review" data-run-link="match">Back to the sample <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap workspace-footer">
+    <span>Arrha / Sample workspace</span>
+    <a href="https://github.com/etvjay/arrha">Source on GitHub <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

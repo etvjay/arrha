@@ -395,14 +395,21 @@ const STATIC = {
   // The compiler at /settle is the product. The hero page kept its own address so
   // its screenshots and the recorded run still resolve.
   "/": ["settle.html", "text/html; charset=utf-8"],
+  "/landing": ["landing.html", "text/html; charset=utf-8"],
+  "/landing.css": ["landing.css", "text/css; charset=utf-8"],
+  "/landing.js": ["landing.js", "text/javascript; charset=utf-8"],
   "/arrha": ["index.html", "text/html; charset=utf-8"],
   "/styles.css": ["styles.css", "text/css; charset=utf-8"],
   "/app.js": ["app.js", "text/javascript; charset=utf-8"],
   "/settle": ["settle.html", "text/html; charset=utf-8"],
   "/settle.js": ["settle.js", "text/javascript; charset=utf-8"],
   "/settle.css": ["settle.css", "text/css; charset=utf-8"],
+  "/settle-preview": ["settle-preview.html", "text/html; charset=utf-8"],
+  "/settle-preview.css": ["settle-preview.css", "text/css; charset=utf-8"],
+  "/settle-preview.js": ["settle-preview.js", "text/javascript; charset=utf-8"],
   // The judge-facing brief, its diagram, and the poster for the recorded run.
   "/brief": ["brief.html", "text/html; charset=utf-8"],
+  "/brief.css": ["brief.css", "text/css; charset=utf-8"],
   "/settlement-compiler.svg": ["settlement-compiler.svg", "image/svg+xml"],
   "/brief-poster.jpg": ["brief-poster.jpg", "image/jpeg"],
 };

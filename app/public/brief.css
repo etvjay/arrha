@@ -1,0 +1,66 @@
+/* The brief. landing.css owns the masthead, footer, type scale and tokens;
+   this file adds only the long-form sections, on the same dark theme and square corners. */
+html:has(.brief-page) { color-scheme: dark; background: var(--night); }
+.brief-page { background: var(--night); color: var(--paper); }
+.brief-page a:hover { color: var(--signal); }
+.brief-page :focus-visible { outline-color: var(--signal); }
+.brief-page .skip:focus { color: var(--night); }
+.brief-page main { display: block; }
+
+.brief-inner { width: min(100% - 2 * clamp(1.625rem, 4.45vw, 4rem), 88rem); margin-inline: auto; }
+
+.brief-hero {
+  padding-block: calc(var(--nav-height) + clamp(3rem, 9vw, 7rem)) clamp(2.5rem, 6vw, 5rem);
+  background:
+    radial-gradient(ellipse 70% 40% at 78% 0%, #2c3a2455, transparent),
+    var(--night);
+}
+.brief-hero .eyebrow { color: var(--mist); }
+.brief-hero h1 { max-width: 20ch; font-size: clamp(2.125rem, 5.2vw, 4.6rem); text-wrap: balance; }
+.brief-hero .lede { max-width: 52ch; }
+.brief-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
+.brief-actions p { margin-top: 1.55rem; color: var(--mist); font-size: .9rem; }
+
+.brief-section { padding-block: clamp(2.5rem, 6vw, 5.5rem); border-top: 1px solid #333b33; scroll-margin-top: var(--nav-height); }
+.brief-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 6vw, 6rem); align-items: start; }
+.brief-head { position: sticky; top: calc(var(--nav-height) + 1.5rem); }
+.brief-head .eyebrow { color: var(--signal); }
+.brief-head h2 { margin: .3em 0 .35em; font-size: clamp(1.75rem, 3.1vw, 2.75rem); text-wrap: balance; }
+.brief-sub { max-width: 38ch; color: var(--mist); }
+.brief-body { display: grid; gap: clamp(1.25rem, 3vw, 2rem); margin: 0; min-width: 0; }
+
+.brief-prose { max-width: 66ch; color: var(--mist); }
+.brief-prose > * + * { margin-top: 1rem; }
+.brief-prose b, .brief-prose strong { color: var(--paper); font-weight: 650; }
+.brief-prose h3 { margin: 1.6rem 0 .4rem; color: var(--paper); font-size: 1.15rem; font-weight: 550; letter-spacing: -.02em; }
+.brief-prose ul, .path ul { margin: 0; padding-left: 1.1rem; }
+.brief-prose li, .path li { margin-bottom: .55rem; }
+.brief-prose a, .path a { color: var(--signal); overflow-wrap: anywhere; }
+.brief-prose a:hover, .path a:hover { color: var(--paper); }
+.brief-prose code, .path code { padding: .08rem .3rem; border: 1px solid #333b33; background: #10130f; color: var(--paper); font: .82rem/1.4 var(--mono); overflow-wrap: anywhere; }
+.brief-prose blockquote { padding: .2rem 0 .2rem 1rem; border-left: 2px solid var(--signal); color: var(--paper); font-size: 1.12rem; line-height: 1.5; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1px; padding: 1px; background: #333b33; }
+.stat { display: grid; align-content: start; gap: .4rem; padding: 1rem 1.1rem; background: #0d100e; }
+.stat b { font: 450 clamp(1.5rem, 2.4vw, 2.1rem)/1.1 system-ui, sans-serif; letter-spacing: -.04em; color: var(--signal); }
+.stat span { color: var(--mist); font-size: .85rem; }
+
+.paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1px; padding: 1px; background: #414a3d; }
+.path { --path-accent: var(--signal); display: grid; align-content: start; gap: .7rem; padding: clamp(1rem, 2.4vw, 1.75rem); border-top: 2px solid var(--path-accent); background: #121812; color: var(--mist); }
+.path-bad { --path-accent: #ffb9a5; background: #221916; }
+.path .eyebrow { color: var(--path-accent); }
+.path p:not(.eyebrow) { margin: 0; }
+
+.diagram { padding: clamp(.6rem, 2vw, 1.25rem); background: var(--sheet); border: 1px solid #53594e; }
+.diagram img { display: block; width: 100%; height: auto; }
+figcaption, .note { max-width: 66ch; color: var(--mist); font-size: .9rem; }
+.brief-body > video { display: block; width: 100%; border: 1px solid #53594e; background: #000; }
+
+@media (width < 56rem) {
+  .brief-grid { grid-template-columns: minmax(0, 1fr); }
+  .brief-head { position: static; }
+}
+@media (width < 32rem) {
+  .brief-hero h1 { font-size: clamp(2.125rem, 9.2vw, 2.65rem); }
+  .brief-actions .button { width: 100%; justify-content: center; }
+}

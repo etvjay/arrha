@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Arrha — agreement in words, money on a signed check</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2316191f%22/%3E%3Cpath d=%22M9 21l5-5-5-5%22 stroke=%22%23f5f2ea%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M17 21h6%22 stroke=%22%23f5f2ea%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3C/svg%3E" />
+<meta name="description" content="Run an agreement through AI drafting, signatures, an invoice check and a Fiber release on CKB testnet." />
+<title>Arrha | Testnet demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c8ef9e' d='M3 25 13 6h6l10 19h-6L16 12 9 25zM12 25l4-7 4 7z'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/landing.css" />
 <link rel="stylesheet" href="/settle.css" />
+<script src="/landing.js" defer></script>
 <script type="importmap">
 {
   "imports": {
@@ -15,56 +18,184 @@
 }
 </script>
 </head>
-<body>
-<header class="top">
-  <div class="wrap top-inner">
-    <div class="brand">
-      <h1>Arrha <span class="kicker">settlement compiler</span></h1>
-      <p class="sub">Two parties write an agreement in plain words. Both sign the same sheet. The money is committed, and it moves on a dated, checkable record — not on a promise.</p>
-    </div>
-    <div class="status" id="status" aria-live="polite">
-      <span class="chip" id="chip-chain">chain · …</span>
-      <span class="chip" id="chip-fiber">fiber · …</span>
-      <span class="chip" id="chip-engine">compiler · …</span>
-      <a class="chip" href="/brief">case &amp; limits →</a>
-    </div>
+<body class="settlement-app">
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="/landing">
+      <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><path d="M3 25 13 6h6l10 19h-6L16 12 9 25zM12 25l4-7 4 7z" fill="currentColor"/></svg>
+      Arrha
+    </a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <details class="product-nav">
+        <summary>Product <span class="nav-chevron" aria-hidden="true"></span></summary>
+        <div class="product-panel">
+          <ul class="wrap product-panel-inner" role="list">
+            <li><a href="/landing#example"><span class="nav-index" aria-hidden="true">01</span><strong>Why AI</strong><span>From everyday agreements to payment rules.</span></a></li>
+            <li><a href="/landing#use-cases"><span class="nav-index" aria-hidden="true">02</span><strong>Use cases</strong><span>Exact balances, signed caps, and due dates.</span></a></li>
+            <li><a href="/landing#workflow"><span class="nav-index" aria-hidden="true">03</span><strong>Workflow</strong><span>Follow the testnet flow from signature to release.</span></a></li>
+          </ul>
+        </div>
+      </details>
+      <a href="#recorded-run">Evidence</a>
+      <a href="https://github.com/etvjay/arrha">Source <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="header-cta button" href="#run-card" aria-current="page">Try testnet demo <span aria-hidden="true">↗</span></a>
+    <a class="mobile-nav-fallback" href="#footer">Explore Arrha</a>
+    <button class="mobile-nav-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" hidden>Menu <span aria-hidden="true"></span></button>
   </div>
 </header>
+<dialog class="mobile-nav" id="mobile-nav" aria-labelledby="mobile-nav-title">
+  <div class="mobile-nav-bar">
+    <p class="brand" id="mobile-nav-title">Arrha</p>
+    <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+  </div>
+  <nav class="mobile-nav-links" aria-label="Primary">
+    <details open>
+      <summary>Product <span class="nav-chevron" aria-hidden="true"></span></summary>
+      <ul role="list">
+        <li><a href="/landing#example">Why AI</a></li>
+        <li><a href="/landing#use-cases">Use cases</a></li>
+        <li><a href="/landing#workflow">Workflow</a></li>
+      </ul>
+    </details>
+    <a href="#recorded-run">Evidence</a>
+    <a href="https://github.com/etvjay/arrha">Source <span aria-hidden="true">↗</span></a>
+    <a class="button mobile-nav-cta" href="#run-card">Try testnet demo <span aria-hidden="true">↗</span></a>
+  </nav>
+</dialog>
 
-<main class="wrap">
-  <section class="card run" id="run-card">
+<main class="app-workspace" id="workspace" tabindex="-1">
+  <aside class="app-rail" aria-label="Workspace options">
+    <details id="scenario-picker" open>
+      <summary>Demo runs <span id="selected-scenario">Matching invoice</span></summary>
+      <div class="app-rail-body">
+        <p class="rail-title"><span class="rail-mark" aria-hidden="true">▦</span> Demo runs</p>
+        <fieldset class="scenarios">
+          <legend>Connected runs</legend>
+          <label><input type="radio" name="scenario" value="pass" checked disabled><span><strong>Matching invoice</strong><small>Match → release</small></span></label>
+          <label><input type="radio" name="scenario" value="terms" disabled><span><strong>Changed payment term</strong><small>Refuse Net 30 → correct</small></span></label>
+          <label><input type="radio" name="scenario" value="amount" disabled><span><strong>Extra charge</strong><small>Refuse $2,400 extra → correct</small></span></label>
+        </fieldset>
+        <nav class="run-alternatives" aria-label="No-write alternatives">
+          <p>Without a live run</p>
+          <a href="/settle-preview"><span aria-hidden="true">◇</span> Browser-only walkthrough</a>
+          <a href="#recorded-run"><span aria-hidden="true">↓</span> Recorded testnet run</a>
+        </nav>
+        <section class="environment" aria-label="Network and compiler">
+          <p>Environment</p>
+          <div class="status" id="status" aria-live="polite">
+            <span class="chip" id="chip-chain">chain · …</span>
+            <span class="chip" id="chip-fiber">fiber · …</span>
+            <span class="chip" id="chip-engine">compiler · …</span>
+          </div>
+        </section>
+      </div>
+    </details>
+  </aside>
+  <div class="app-canvas">
+  <section class="entry" aria-labelledby="demo-title">
+    <p class="eyebrow">Construction retention</p>
+    <h1 id="demo-title"><span class="headline-line">Agree in plain English.</span> <span class="headline-line">Pay on the terms you signed.</span></h1>
+    <p class="lede">AI drafts the rule from the agreement. Both sides sign it. The engine, not the model, checks the invoice before a Fiber hold can release.</p>
+  </section>
+  <section class="card run" id="run-card" tabindex="-1">
     <div class="card-head">
-      <h2>See the whole thing, one click</h2>
-      <p>This walks the eight steps below on the retention case. The model reads the thread, both browser keys sign the same digest, the money is committed to a Fiber hold, the sheet is anchored on the CKB testnet, a net-30 invoice is refused while the matching one passes, the hold releases, and the receipt is re-verified from the chain. About forty seconds, because the reads are real model calls and every record really goes on chain.</p>
+      <p class="run-kicker" id="run-mode">Checking network · No USD moves</p>
+      <h2 id="scenario-title">Matching invoice</h2>
+      <p id="scenario-description">Verify a $14,800 Net 10 invoice against the signed rule, then release the Fiber hold if the check passes.</p>
     </div>
     <div class="row">
-      <button id="run-all" type="button">Run all eight steps</button>
-      <span class="hint" id="run-hint">The two keys are generated in this browser. Nothing leaves the page except signatures over the sheet digest.</span>
+      <button class="primary" id="run-all" type="button" disabled>Review live demo actions</button>
+      <button class="link" id="load-example" type="button" disabled>Load sample agreement</button>
     </div>
-    <ol class="run-log" id="run-log" hidden></ol>
+    <p class="hint" id="run-hint" role="status">Nothing starts until you confirm. Demo private keys stay in this browser.</p>
+  </section>
+  <section class="run-board" id="run-board" aria-label="Run progress">
+    <section aria-labelledby="board-1"><h2 id="board-1"><span aria-hidden="true">01</span> AI drafts. Both sign.</h2><p class="col-note">The model reads the thread. Both demo parties sign the same digest, then the money is held.</p><ol class="run-log" id="board-agreement"></ol></section>
+    <section aria-labelledby="board-2"><h2 id="board-2"><span aria-hidden="true">02</span> The engine checks.</h2><p class="col-note">The invoice is compared with the signed rule. A mismatch is refused and anchors nothing.</p><ol class="run-log" id="board-check"></ol></section>
+    <section aria-labelledby="board-3"><h2 id="board-3"><span aria-hidden="true">03</span> Fiber releases. CKB records.</h2><p class="col-note">The hold releases only after a verified passing check. The receipt re-reads the chain.</p><ol class="run-log" id="board-release"></ol></section>
+  </section>
+  <noscript><p>Live runs require JavaScript. You can still open the recorded evidence.</p></noscript>
+
+  <section class="run-proof" id="recorded-run" aria-labelledby="proof-title" tabindex="-1">
+    <header>
+      <p class="eyebrow" id="proof-origin">Recorded testnet run · Dec 18, 2026 · CR-1187</p>
+      <h2 id="proof-title">What a run produces</h2>
+      <p id="proof-note">Synthetic agreement on CKB testnet. This panel shows the saved run until you start your own, then it shows yours.</p>
+    </header>
+    <div class="proof-grid">
+      <article id="proof-rule" aria-labelledby="proof-rule-title">
+        <h3 id="proof-rule-title"><span aria-hidden="true">01</span> The rule the AI drafted</h3>
+        <blockquote>“We will pay the full retention balance net 10 from the invoice date.”</blockquote>
+        <dl>
+          <div><dt>Amount rule</dt><dd>Exactly $14,800.00</dd></div>
+          <div><dt>Due date rule</dt><dd>Invoice date + 10 days</dd></div>
+          <div><dt>Drafted by</dt><dd>GLM-5.3-Flash</dd></div>
+          <div><dt>Signed by</dt><dd>Buyer and supplier</dd></div>
+        </dl>
+        <p class="note">Both demo parties signed the same sheet digest. If the terms are unclear, the compiler asks instead of guessing. The model never approves or pays.</p>
+        <a href="https://testnet.explorer.nervos.org/transaction/0xb74eb1886e36923832667750a5dcb8c8308ed2262eac1e88fd06f01b9d90d66a">Signed sheet on CKB <span aria-hidden="true">↗</span></a>
+      </article>
+      <article id="proof-check" aria-labelledby="proof-check-title">
+        <h3 id="proof-check-title"><span aria-hidden="true">02</span> The invoice against the rule</h3>
+        <table class="proof-compare">
+          <caption class="sr-only">Signed terms compared with the invoice reading</caption>
+          <thead><tr><th scope="col">Field</th><th scope="col">Signed</th><th scope="col">Invoice</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Amount</th><td>$14,800.00</td><td>$14,800.00</td></tr>
+            <tr><th scope="row">Term</th><td>Net 10</td><td>Net 10</td></tr>
+            <tr><th scope="row">Due</th><td>Dec 15, 2026</td><td>Dec 15, 2026</td></tr>
+          </tbody>
+        </table>
+        <p class="verdict-line">Matches the signed terms. Past due when checked on Dec 18, which is not a mismatch.</p>
+        <p class="note">The model reads the invoice. The engine compares it with the rule. A different amount or term is refused, and nothing is anchored.</p>
+        <a href="https://testnet.explorer.nervos.org/transaction/0xc2b8c70671d24dab8872978df16b927d03fd1767ddf84f5bcb7ca3092c9a243f">Invoice check on CKB <span aria-hidden="true">↗</span></a>
+      </article>
+      <article id="proof-release" aria-labelledby="proof-release-title">
+        <h3 id="proof-release-title"><span aria-hidden="true">03</span> The payment and the record</h3>
+        <dl>
+          <div><dt>Fiber payment</dt><dd>29.6 testnet CKB</dd></div>
+          <div><dt>Ledger</dt><dd>$14,800.00 → $0.00</dd></div>
+        </dl>
+        <p class="note">The supplier’s hold released after the passing check, at a fixed demo rate. No USD moved. A separate CKB ledger draw recorded the release and the payment hash so it cannot be drawn twice.</p>
+        <a href="https://testnet.explorer.nervos.org/transaction/0xb0fe9a623bbf9cc0e69cf43f1cb01a275b810d9077fb809c4ba0ea5bd59033a4">Ledger draw on CKB <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/etvjay/arrha/blob/main/docs/evidence/testnet/stmxt6txar0bcdcv.json">Recorded receipt <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
   </section>
 
-  <nav class="rail" id="rail" aria-label="Steps">
-    <a href="#step-negotiation" data-step="negotiation">1 · Negotiation</a>
-    <a href="#step-sheet" data-step="sheet">2 · Sheet</a>
-    <a href="#step-sign" data-step="sign">3 · Signatures</a>
-    <a href="#step-fund" data-step="fund">4 · Money committed</a>
-    <a href="#step-anchor" data-step="anchor">5 · Anchored record</a>
-    <a href="#step-check" data-step="check">6 · Invoice check</a>
-    <a href="#step-settle" data-step="settle">7 · Settlement</a>
-    <a href="#step-receipt" data-step="receipt">8 · Receipt</a>
-  </nav>
+  <dialog id="run-confirm" aria-labelledby="run-confirm-title">
+    <h2 id="run-confirm-title">Start a live demo run?</h2>
+    <p id="run-network"></p>
+    <p id="run-confirm-scenario"></p>
+    <p>This sends synthetic text and signatures to Arrha, signs as both demo roles, funds a Fiber hold, and writes CKB records. A verified matching check is required before release. This starts a new session.</p>
+    <form method="dialog" class="row">
+      <button value="cancel" autofocus>Cancel</button>
+      <button class="primary" value="run" id="confirm-run">Start live demo</button>
+    </form>
+  </dialog>
 
+  <details class="manual-workspace" id="manual-workspace">
+  <summary>Manual controls and session output</summary>
+  <nav class="rail" id="rail" aria-label="Settlement stages">
+    <a href="#step-negotiation" data-stage="0" aria-current="step">01 · Review terms</a>
+    <a href="#step-check" data-stage="1">02 · Check invoice</a>
+    <a href="#step-settle" data-stage="2">03 · Release and verify</a>
+  </nav>
+  <section class="stage" aria-labelledby="stage-terms">
+  <h2 class="stage-title" id="stage-terms">01 <span>Review terms</span></h2>
   <section class="card" id="step-negotiation">
     <div class="card-head">
       <h2>1 · The negotiation, in words</h2>
       <p>Paste the thread where the amount and the payment terms were agreed. The compiler reads it and shows you every term it extracted. It asks when something is missing and refuses when two statements contradict.</p>
     </div>
     <div class="row">
-      <button class="link" id="load-example" type="button">Load the example thread</button>
       <span class="hint" id="example-hint"></span>
     </div>
-    <textarea id="negotiation" rows="10" spellcheck="false" placeholder="Paste the email thread, the message, or the offer text…"></textarea>
+    <p class="hint" id="agreement-privacy">Use synthetic text. Compiling sends the agreement and these fields to Arrha. When the model is enabled, Arrha sends the agreement and relevant fields to its model provider. Signed terms may later be recorded on CKB. Don’t paste private or confidential information.</p>
+    <label for="negotiation">Agreement text</label>
+    <textarea id="negotiation" aria-describedby="agreement-privacy" rows="10" spellcheck="false" placeholder="Paste a synthetic agreement…"></textarea>
     <div class="grid2">
       <label>Buyer of record <input id="buyer" placeholder="Calder Ridge Construction" /></label>
       <label>Supplier of record <input id="supplier" placeholder="Vasquez Electric Inc." /></label>
@@ -134,6 +265,9 @@
     <div class="result" id="anchor-out" hidden></div>
   </section>
 
+  </section>
+  <section class="stage" aria-labelledby="stage-check">
+  <h2 class="stage-title" id="stage-check">02 <span>Check invoice</span></h2>
   <section class="card locked" id="step-check">
     <div class="card-head">
       <h2>6 · Check the invoice</h2>
@@ -144,14 +278,18 @@
       <button class="link" data-invoice="terms" type="button">Use one that claims net 30</button>
       <button class="link" data-invoice="amount" type="button">Use one that adds a field order</button>
     </div>
-    <textarea id="invoice" rows="8" spellcheck="false" placeholder="Paste the invoice text…"></textarea>
+    <p class="hint" id="invoice-privacy">Use a sample invoice. Checking sends invoice text to Arrha and, when enabled, its model provider. Passing checks are recorded on CKB.</p>
+    <label for="invoice">Invoice text</label>
+    <textarea id="invoice" aria-describedby="invoice-privacy" rows="8" spellcheck="false" placeholder="Paste a synthetic invoice…"></textarea>
     <div class="row">
       <button class="primary" id="check" type="button">Check this invoice</button>
       <span class="hint" id="check-hint"></span>
     </div>
     <div class="result" id="check-out" hidden></div>
   </section>
-
+  </section>
+  <section class="stage" aria-labelledby="stage-release">
+  <h2 class="stage-title" id="stage-release">03 <span>Release and verify</span></h2>
   <section class="card locked" id="step-settle">
     <div class="card-head">
       <h2>7 · Release, or refuse to</h2>
@@ -180,10 +318,12 @@
       <span class="hint">Hand it to the other side. They can verify it without this page's cooperation.</span>
     </div>
   </section>
+  </section>
 
-  <section class="card limits">
+  </details>
+  <details class="card limits">
+    <summary>What this does not judge</summary>
     <div class="card-head">
-      <h2>What this does not judge</h2>
       <p>Stated on every receipt, not in a footnote.</p>
     </div>
     <ul id="limits-list">
@@ -194,12 +334,49 @@
       <li>That a model read the thread or the invoice correctly. That is why both parties ratify between compile and money, and why an unreadable invoice anchors a review instead of guessing.</li>
       <li>This runs on the CKB testnet over Fiber, whose release candidate is not mainnet-ready. It demonstrates the mechanism, not a production payment rail.</li>
     </ul>
-  </section>
+  </details>
+  </div>
 </main>
 
-<footer class="wrap foot">
+<div class="app-status" aria-label="Session status">
   <span id="session-line">no session yet</span>
   <span id="error-line" class="error" role="alert"></span>
+</div>
+
+<footer class="footer" id="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-intro">
+      <p class="eyebrow">Testnet only</p>
+      <h2>See the check<br>before funds move.</h2>
+      <a class="button footer-cta" href="#run-card">Try the testnet demo <span aria-hidden="true">↑</span></a>
+    </div>
+    <nav class="footer-links" aria-label="Explore Arrha">
+      <div>
+        <h3>Product</h3>
+        <ul role="list">
+          <li><a href="/landing#example">Why AI</a></li>
+          <li><a href="/landing#use-cases">Use cases</a></li>
+          <li><a href="/landing#workflow">Workflow</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Evidence</h3>
+        <ul role="list">
+          <li><a href="#recorded-run">Recorded testnet run</a></li>
+          <li><a href="/brief">Walkthrough <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/etvjay/arrha/blob/main/docs/evidence/testnet/stmxt6txar0bcdcv.json">Recorded receipt <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Developers</h3>
+        <ul role="list">
+          <li><a href="https://github.com/etvjay/arrha">Source on GitHub <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="footer-note">Testnet demo with synthetic agreements. No real funds move.</p>
+    <p class="footer-wordmark">Arrha</p>
+  </div>
 </footer>
 
 <script type="module" src="/settle.js"></script>

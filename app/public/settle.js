@@ -29,7 +29,7 @@ const short = (value, head = 10, tail = 6) => {
 const bytes = (hex) => Uint8Array.from(String(hex).replace(/^0x/, "").match(/.{2}/g) ?? [], (b) => Number.parseInt(b, 16));
 const toHex = (arr) => [...arr].map((b) => b.toString(16).padStart(2, "0")).join("");
 
-const state = { session: null, health: null, busy: false };
+const state = { session: null, health: null, busy: false, running: false };
 
 /* ------------------------------------------------------------------ example */
 
@@ -81,6 +81,14 @@ Additional conduit reroute, field order 12: USD 2,400.00
 Total due USD 17,200.00
 Payment net 10`,
 };
+
+const SCENARIOS = {
+  pass: ["Matching invoice", "Verify a $14,800 Net 10 invoice against the signed rule, then release the Fiber hold if the check passes."],
+  terms: ["Changed payment term", "Show why Net 30 is refused, then check the corrected Net 10 invoice and release only after it passes."],
+  amount: ["Extra charge", "Show why the $17,200 invoice is refused, then check the corrected $14,800 invoice and release only after it passes."],
+};
+const selectedScenario = () => $('input[name="scenario"]:checked').value;
+const hasUnreleasedHold = () => Boolean(state.session?.payment && !state.session?.settlement?.ok);
 
 /* --------------------------------------------------------------------- http */
 
@@ -136,13 +144,36 @@ function setBusy(button, busy, label) {
       button.disabled = true;
       button.replaceChildren(el("span", { class: "spin" }), document.createTextNode(` ${label ?? "working"}`));
     } else {
-      button.disabled = false;
       if (button.dataset.label) button.textContent = button.dataset.label;
     }
   }
-  for (const node of document.querySelectorAll("button")) {
-    if (node !== button) node.disabled = busy || node.dataset.blocked === "1";
+  syncControls();
+}
+
+function syncControls() {
+  const session = state.session;
+  const busy = state.busy || state.running;
+  const signed = new Set((session?.ratifications ?? []).map(r => r.role));
+  const passed = session?.checks?.some(c => c.status === "pass");
+  const enabled = {
+    "#load-example": true,
+    "#run-all": !hasUnreleasedHold(),
+    "#compile": !hasUnreleasedHold(),
+    '[data-sign="buyer"]': session?.compiled && !signed.has("buyer"),
+    '[data-sign="supplier"]': session?.compiled && !signed.has("supplier"),
+    "#reset-keys": signed.size === 0,
+    "#fund": signed.size === 2 && !session.payment,
+    "#anchor": session?.payment && !session.sheet,
+    "#check": session?.sheet && !session.settlement?.ok,
+    "#settle": passed && !session.settlement,
+    "#receipt": passed,
+    "#download-receipt": session?.receipt,
+  };
+  for (const [selector, allowed] of Object.entries(enabled)) $(selector).disabled = busy || !allowed;
+  for (const button of document.querySelectorAll("[data-invoice]")) {
+    button.disabled = busy || !session?.sheet || Boolean(session.settlement?.ok);
   }
+  for (const choice of document.querySelectorAll('[name="scenario"]')) choice.disabled = busy;
 }
 
 function showError(error) {
@@ -174,8 +205,8 @@ function reasonText(reason) {
   if (reason.code === "amount_mismatch" && detail.ratified) {
     return `the sheet says ${detail.ratified}, the invoice says ${detail.invoice}`;
   }
-  if (reason.code === "amount_exceeds_cap" && detail.ratified) {
-    return `the invoice exceeds the ${detail.ratified} cap the parties signed`;
+  if (reason.code === "amount_exceeds_cap" && detail.cap) {
+    return `signed cap: ${detail.cap}; invoice: ${detail.invoice}`;
   }
   if (reason.code === "due_date_mismatch" && detail.due_date) {
     return `the invoice implies ${detail.due_date}, the sheet implies ${detail.expected ?? "another date"}`;
@@ -206,9 +237,9 @@ async function loadHealth() {
     state.health = health;
     const chain = $("#chip-chain");
     if (health.chain?.reachable) {
-      const label = health.chain.network === "ckb-testnet" ? "testnet" : "devnet";
-      chain.textContent = `chain · ${label} tip ${Number(health.chain.tip).toLocaleString()}`;
-      chain.className = "chip ok";
+      const label = networkLabel(health.network ?? health.chain.network);
+      chain.textContent = label ? `chain · ${label} tip ${Number(health.chain.tip).toLocaleString()}` : "chain · network unconfirmed";
+      chain.className = label ? "chip ok" : "chip warn";
     } else {
       chain.textContent = "chain · unreachable";
       chain.className = "chip bad";
@@ -221,12 +252,17 @@ async function loadHealth() {
     const engine = $("#chip-engine");
     engine.textContent = health.compiler?.simulated ? "compiler · deterministic" : `compiler · ${health.compiler?.model ?? "model"}`;
     engine.className = health.compiler?.simulated ? "chip warn" : "chip ok";
+    const available = liveNetwork(health);
+    $("#run-mode").textContent = available ? `CKB ${available} · Fiber · No USD moves` : "Live run unavailable · Network not confirmed";
     $("#fund-hint").textContent = health.fx
-      ? `${health.fx.ckb_per_usd} CKB per USD, operator constant for this devnet (not a market rate).`
+      ? `${health.fx.ckb_per_usd} CKB per USD, fixed for this demo (not a market rate).`
       : "";
   } catch (error) {
+    if (state.signerOnly) return;
+    state.health = null;
     $("#chip-chain").textContent = "chain · unknown";
     $("#chip-chain").className = "chip bad";
+    $("#run-mode").textContent = "Live run unavailable · Network not confirmed";
     showError(error);
   }
 }
@@ -234,6 +270,18 @@ async function loadHealth() {
 /* ------------------------------------------------------------------ render */
 
 const STEPS = ["negotiation", "sheet", "sign", "fund", "anchor", "check", "settle", "receipt"];
+
+function networkLabel(name) {
+  return { "ckb-testnet": "testnet", "ckb-devnet": "devnet" }[name] ?? null;
+}
+
+function ledgerStatus(ledger) {
+  if (ledger?.ok === false) return { label: "Write failed", note: "Fiber was released. Do not send another payment to fix the ledger." };
+  if (ledger?.onChain && ledger.ok) return { label: "Confirmed on CKB", confirmed: true };
+  if (ledger?.alreadyDrawn && ledger.ok) return { label: "Draw already recorded", confirmed: true };
+  if (ledger?.ok && (ledger.pending || ledger.txHash)) return { label: "Submitted; confirmation not observed" };
+  return { label: "Not verified in this run" };
+}
 
 function stageIndex(stage) {
   if (!stage || stage === "empty") return 0;
@@ -248,6 +296,17 @@ function stageIndex(stage) {
 }
 
 function render(session) {
+  if (state.session?.id !== session.id) {
+    for (const id of ["compile", "sheet", "sign", "fund", "anchor", "check", "settle", "receipt", "gate"]) {
+      const output = $(`#${id}-out`);
+      output.hidden = true;
+      output.replaceChildren();
+    }
+    $("#download-receipt").hidden = true;
+    $("#fund").textContent = "Open the hold and pay into it";
+    $("#anchor").textContent = "Anchor the sheet";
+    $("#settle").textContent = "Release the money";
+  }
   state.session = session;
   const stage = session.stage;
   const index = stageIndex(stage);
@@ -256,8 +315,11 @@ function render(session) {
     const card = $(`#step-${step}`);
     const done = position < index;
     card.classList.toggle("locked", !done && position !== index);
-    const link = document.querySelector(`.rail a[data-step="${step}"]`);
-    link.className = done ? "done" : position === index ? "current" : "";
+  }
+  const activeStage = index < 5 ? 0 : index === 5 ? 1 : 2;
+  for (const link of document.querySelectorAll(".rail a")) {
+    if (Number(link.dataset.stage) === activeStage) link.setAttribute("aria-current", "step");
+    else link.removeAttribute("aria-current");
   }
 
   $("#session-line").textContent = `session ${session.id} · ${stage}${session.compiled?.terms?.reference ? ` · ${session.compiled.terms.reference}` : ""}`;
@@ -307,7 +369,6 @@ function render(session) {
       const stored = localStorage.getItem(`settle.key.${role}`);
       keyCell.textContent = stored ? `${short(publicKeyFor(role), 12, 8)} · in this browser, not yet used` : "not created yet";
     }
-    card.querySelector("button").dataset.blocked = session.compiled ? "0" : "1";
     // Two parties, two devices: any unsigned role can be signed elsewhere.
     card.querySelector(".handoff")?.remove();
     if (!ratification && session.compiled) {
@@ -376,7 +437,7 @@ function render(session) {
     const nodes = checks.map((check) => {
       const kind = check.status === "pass" ? "ok" : check.status === "refused" ? "bad" : "warn";
       const title = check.status === "pass"
-        ? `Passed · ${check.verdict}${check.claim?.due_date ? ` · due ${check.claim.due_date}` : ""}`
+        ? `Matches signed terms · ${String(check.verdict ?? "").replaceAll("_", " ")}${check.claim?.due_date ? ` · due ${check.claim.due_date}` : ""}`
         : check.status === "refused"
           ? "Refused before anchoring"
           : "Unreadable · anchored as a review";
@@ -402,18 +463,22 @@ function render(session) {
   // 7 · settlement
   if (session.settlement) {
     const s = session.settlement;
+    const ledger = ledgerStatus(s.ledger);
     result(
       $("#settle-out"),
-      s.ok ? "ok" : "bad",
-      el("h3", {}, s.ok ? "Released to the supplier" : "The gate refused to release"),
+      s.ok ? ledger.confirmed ? "ok" : "warn" : "bad",
+      el("h3", {}, s.ok ? ledger.confirmed ? "Payment and ledger recorded" : "Payment released · ledger not confirmed" : "The gate refused to release"),
       s.ok
         ? kv([
-          ["invoice status", s.invoice],
+          ["Fiber payment", s.invoice],
+          ["CKB ledger", ledger.label],
+          ["Ledger transaction", s.ledger?.txHash],
           ["payer", s.payment],
           ["payment hash", s.paymentHash],
           ["at", s.at],
         ])
         : reasonsList(s.reasons),
+      s.ok && ledger.note ? el("p", { class: "hint" }, ledger.note) : null,
     );
     $("#settle").disabled = true;
     $("#settle").textContent = s.ok ? "released" : "refused";
@@ -425,7 +490,7 @@ function render(session) {
     result(
       $("#receipt-out"),
       "ok",
-      el("h3", {}, "Verified from the chain"),
+      el("h3", {}, "Receipt: agreement and invoice records verified"),
       el("p", {}, session.receipt_summary),
       kv([
         ["session", r.session],
@@ -438,6 +503,7 @@ function render(session) {
         ["due rule", r.sheet.terms.due.rule === "net_days" ? `net ${r.sheet.terms.due.days}` : r.sheet.terms.due.rule],
         ["payment", `${r.payment.payment_hash} · ${r.payment.amount_shannons} shannons`],
         ["settled", r.settlement.settled ? `yes · ${r.settlement.invoice_status}/${r.settlement.payment_status}` : "no"],
+        ["CKB ledger", ledgerStatus(session.settlement?.ledger).label],
       ]),
       el("p", { class: "hint" }, "Anyone holding this record can re-read both outpoints and check the same things; that is what verify-receipt does."),
       ...disputeNodes(session, checks),
@@ -445,15 +511,98 @@ function render(session) {
     $("#download-receipt").hidden = false;
   }
 
-  // Buttons that depend on the session rather than on busy state.
-  $("#compile").disabled = state.busy;
-  if (session.compiled && !session.payment) $("#fund").disabled = state.busy || signed.size < 2;
-  if (session.payment && !session.sheet) $("#anchor").disabled = state.busy;
-  if (session.sheet) $("#check").disabled = state.busy;
-  if (checks.some((c) => c.status === "pass") && !session.settlement) $("#settle").disabled = state.busy;
-  if (checks.some((c) => c.status === "pass")) $("#receipt").disabled = state.busy;
+  renderProof(session);
+  syncControls();
 }
 
+/* ---------------------------------------------------- what the run produced */
+
+const usd = (cents) => `$${(Number(cents) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const dueRule = (due) => due?.rule === "net_days" ? `Invoice date + ${due.days} days` : due?.rule === "explicit_date" ? `On ${due.date}` : String(due?.rule ?? "not stated");
+const proofHeading = (id, number, label) => el("h3", { id }, el("span", { "aria-hidden": "true" }, number), ` ${label}`);
+
+function explorerLink(session, hash, label) {
+  if (!hash || (session.network ?? state.health?.network) !== "ckb-testnet") return null;
+  return el("a", { href: `https://testnet.explorer.nervos.org/transaction/${hash}` }, `${label} `, el("span", { "aria-hidden": "true" }, "↗"));
+}
+
+function checkItem(check, terms) {
+  const [label, kind] = check.status === "pass" ? ["Matches signed terms", "ok"]
+    : check.status === "refused" ? ["Refused · nothing anchored", "bad"]
+      : ["Unreadable · anchored as a review", "warn"];
+  const item = el("div", { class: "check-item" }, el("span", { class: `proof-state ${kind}` }, label));
+  if (check.invoice) {
+    const cap = terms.amount.rule === "up_to";
+    const signedTerm = terms.due.rule === "net_days" ? `Net ${terms.due.days}` : dueRule(terms.due);
+    const invoiceTerm = check.invoice.stated_terms_days == null ? "Not stated" : `Net ${check.invoice.stated_terms_days}`;
+    const rows = [
+      ["Amount", `${cap ? "Up to " : ""}${usd(terms.amount.cents)}`, usd(check.invoice.amount_cents),
+        cap ? Number(check.invoice.amount_cents) > Number(terms.amount.cents) : Number(check.invoice.amount_cents) !== Number(terms.amount.cents)],
+      ["Term", signedTerm, invoiceTerm, terms.due.rule === "net_days" && check.invoice.stated_terms_days != null && Number(check.invoice.stated_terms_days) !== Number(terms.due.days)],
+    ];
+    item.append(el("table", { class: "proof-compare" },
+      el("caption", { class: "sr-only" }, "Signed terms compared with the invoice reading"),
+      el("thead", {}, el("tr", {}, ...["Field", "Signed", "Invoice"].map((name) => el("th", { scope: "col" }, name)))),
+      el("tbody", {}, rows.map(([name, signed, invoice, differs]) =>
+        el("tr", {}, el("th", { scope: "row" }, name), el("td", {}, signed), el("td", { class: differs ? "different" : null }, invoice))))));
+  }
+  const reasons = reasonsList(check.reasons);
+  if (reasons) item.append(reasons);
+  if (check.status === "pass") {
+    item.append(el("p", { class: "verdict-line" }, `Verdict: ${String(check.verdict ?? "").replaceAll("_", " ")}${check.claim?.due_date ? ` · due ${check.claim.due_date}` : ""}`));
+  }
+  return item;
+}
+
+// Replaces the saved Dec 18 run with the session on screen. Every value is read
+// from the session the server returned; nothing here decides a verdict.
+function renderProof(session) {
+  if (!session.compiled || !$("#proof-rule")) return;
+  const { terms, engine = {}, digest } = session.compiled;
+  const checks = session.checks ?? [];
+  const passed = [...checks].reverse().find((check) => check.status === "pass");
+  const signed = (session.ratifications ?? []).length;
+  const payment = session.payment;
+  const settlement = session.settlement;
+  const ledger = ledgerStatus(settlement?.ledger);
+  const onTestnet = (session.network ?? state.health?.network) === "ckb-testnet";
+
+  $("#proof-origin").textContent = `Live run · ${short(session.id, 8, 4)} · ${terms.reference}${onTestnet ? " · CKB testnet" : ""}`;
+  $("#proof-note").textContent = "This panel now shows your session as it progresses. Reload the page to see the saved run again.";
+
+  $("#proof-rule").replaceChildren(
+    proofHeading("proof-rule-title", "01", "The rule the AI drafted"),
+    el("pre", { class: "sheet", tabindex: "0" }, session.compiled.render),
+    kv([
+      ["Amount rule", `${terms.amount.rule === "up_to" ? "Up to" : "Exactly"} ${usd(terms.amount.cents)}`],
+      ["Due date rule", dueRule(terms.due)],
+      ["Drafted by", engine.simulated ? "Deterministic fallback (no model)" : engine.id ?? "unknown"],
+      ["Signed by", signed === 2 ? "Buyer and supplier" : `${signed} of 2 signatures`],
+      ["Digest", short(digest, 10, 6)],
+    ]),
+    el("p", { class: "note" }, "Both parties sign this digest. The model never approves or pays."),
+    explorerLink(session, session.sheet?.txHash, "Signed sheet on CKB"),
+  );
+
+  $("#proof-check").replaceChildren(
+    proofHeading("proof-check-title", "02", "The invoice against the rule"),
+    ...(checks.length
+      ? checks.map((check) => checkItem(check, terms))
+      : [el("p", { class: "note" }, "No invoice has been checked yet. The engine compares the invoice with the signed rule. The model cannot approve release.")]),
+    explorerLink(session, passed?.txHash, "Invoice check on CKB"),
+  );
+
+  $("#proof-release").replaceChildren(
+    proofHeading("proof-release-title", "03", "The payment and the record"),
+    kv([
+      ["Fiber hold", payment ? `${payment.amountCkb} ${settlement?.ok || payment.status === "Success" ? "released" : "held in flight"}` : "Not funded yet"],
+      ["Release gate", settlement ? (settlement.ok ? "Passed" : "Refused") : "Waiting for a passing check"],
+      ["CKB ledger", settlement?.ok ? ledger.label : "Not drawn yet"],
+    ]),
+    el("p", { class: "note" }, "The hold releases only after a verified passing check, at a fixed demo rate. No USD moves."),
+    explorerLink(session, settlement?.ledger?.txHash, "Ledger draw on CKB"),
+  );
+}
 // A settled check can still be partly withheld. The notice is its own anchored
 // record: the arithmetic, the two signatures, and the ten days the statute
 // gives before the money is late.
@@ -529,7 +678,7 @@ async function compile() {
   const negotiation = $("#negotiation").value.trim();
   if (negotiation.length < 20) {
     showError(new Error("paste the negotiation first"));
-    return;
+    return null;
   }
   setBusy(button, true, "reading the thread");
   try {
@@ -559,7 +708,8 @@ async function compile() {
     }
     remember(payload.session.id);
     render(payload.session);
-    document.querySelector('#step-sheet').scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!state.running) $("#step-sheet").scrollIntoView({ block: "start" });
+    return payload.session;
   } catch (error) {
     showError(error);
   } finally {
@@ -646,7 +796,7 @@ function signMode(role, sessionId) {
       button,
       already ? el("p", { class: "hint" }, "Signed. Go back to the device that opened the run; it will pick this up on its next read of the session.") : null,
       el("p", { class: "hint" }, "This page holds no funds and can do nothing else with the session: it may only add this role's signature."),
-      el("a", { class: "cta", href: `#s=${session.id}` }, "back to the run"),
+      el("a", { class: "cta", href: `/settle#s=${session.id}` }, "back to the run"),
     );
   };
 
@@ -761,10 +911,9 @@ async function checked(invoice) {
   return checks.at(-1);
 }
 
-const RUN_STEPS = [
+const AGREEMENT_STEPS = [
   {
     label: "Load the retention case",
-    at: "#step-negotiation",
     run: () => {
       loadExample();
       return "the owner released retention on 4 December; $14,800.00 is due net 10";
@@ -772,17 +921,16 @@ const RUN_STEPS = [
   },
   {
     label: "Compile the thread into a sheet",
-    at: "#step-sheet",
     run: async () => {
-      await compile();
-      must(state.session?.compiled, "the compiler produced no sheet");
+      const session = await compile();
+      must(session?.compiled, "the compiler produced no new sheet");
       const { terms, engine } = state.session.compiled;
-      return `${terms.reference} · $${(terms.amount.cents / 100).toFixed(2)} · net ${terms.due.days} · read by ${engine.id ?? "the model"}`;
+      const reader = engine?.simulated ? "deterministic reader" : engine?.id ?? "reader not reported";
+      return `${terms.reference} · $${(terms.amount.cents / 100).toFixed(2)} · net ${terms.due.days} · ${reader}`;
     },
   },
   {
     label: "Sign as the buyer",
-    at: "#step-sign",
     run: async () => {
       await sign("buyer");
       must(signedBy("buyer"), "the buyer signature did not land");
@@ -791,7 +939,6 @@ const RUN_STEPS = [
   },
   {
     label: "Sign as the supplier",
-    at: "#step-sign",
     run: async () => {
       await sign("supplier");
       must(signedBy("supplier"), "the supplier signature did not land");
@@ -800,55 +947,39 @@ const RUN_STEPS = [
   },
   {
     label: "Commit the money to a hold",
-    at: "#step-fund",
     run: async () => {
       await fund();
       const payment = state.session?.payment;
-      must(payment, "the hold was not opened");
+      must(payment?.status === "Inflight" || payment?.status === "Success", "Fiber did not report the hold funded. Review the session before retrying.");
       return `${payment.amountCkb} held in flight · ${short(payment.paymentHash)}`;
     },
   },
   {
     label: "Anchor the sheet on the chain",
-    at: "#step-anchor",
     run: async () => {
       await anchor();
       const sheet = state.session?.sheet;
-      must(sheet, "the sheet was not anchored");
-      return `tx ${short(sheet.txHash)} · ${Number(sheet.frameBytes).toLocaleString()} bytes · verifier ${sheet.dryRun?.accepted ? "accepted" : "refused"}`;
+      must(sheet?.verification?.ok && sheet.dryRun?.accepted, "the signed sheet is not verified on CKB");
+      return `tx ${short(sheet.txHash)} · verifier accepted`;
     },
   },
-  {
-    label: "Refuse an invoice that widens the terms",
-    at: "#step-check",
-    run: async () => {
-      const record = await checked(INVOICES.terms);
-      must(record.status === "refused", `the net-30 invoice was not refused (${record.status})`);
-      return (record.reasons ?? []).map(reasonText).join("; ") || "refused";
-    },
-  },
-  {
-    label: "Accept the invoice that matches",
-    at: "#step-check",
-    run: async () => {
-      const record = await checked(INVOICES.pass);
-      must(record.status === "pass", `the matching invoice did not pass (${record.status})`);
-      return `${record.verdict}${record.claim?.due_date ? ` · due ${record.claim.due_date}` : ""}`;
-    },
-  },
+];
+const RELEASE_STEPS = [
   {
     label: "Release the hold",
-    at: "#step-settle",
     run: async () => {
       await settle();
       const settlement = state.session?.settlement;
       must(settlement?.ok, "the gate did not release the money");
-      return `${settlement.invoice}/${settlement.payment}`;
+      const ledger = ledgerStatus(settlement.ledger);
+      return {
+        text: `Fiber ${settlement.invoice} · CKB ledger: ${ledger.label}`,
+        status: ledger.confirmed ? "Complete" : "Ledger unconfirmed",
+      };
     },
   },
   {
     label: "Assemble and verify the receipt",
-    at: "#step-receipt",
     run: async () => {
       await receipt();
       const record = state.session?.receipt;
@@ -858,61 +989,90 @@ const RUN_STEPS = [
   },
 ];
 
-async function runAll() {
+function buildBoard(scenario) {
+  const checks = [];
+  if (scenario !== "pass") {
+    checks.push({
+      label: scenario === "terms" ? "Check the Net 30 invoice" : "Check the invoice with an extra charge",
+      run: async () => {
+        const record = await checked(INVOICES[scenario]);
+        const reason = scenario === "terms" ? "terms_conflict" : "amount_mismatch";
+        must(record.status === "refused" && record.reasons?.some(item => item.code === reason),
+          "The expected refusal was not observed. The run stopped before release.");
+        return { text: record.reasons.map(reasonText).join("; "), status: "Refused as expected" };
+      },
+    });
+  }
+  checks.push({
+    label: scenario === "pass" ? "Check the matching invoice" : "Check the corrected invoice",
+    run: async () => {
+      const record = await checked(INVOICES.pass);
+      must(record.status === "pass", `the matching invoice did not pass (${record.status})`);
+      return `Matched · ${record.verdict}${record.claim?.due_date ? ` · due ${record.claim.due_date}` : ""}`;
+    },
+  });
+  return [["agreement", AGREEMENT_STEPS], ["check", checks], ["release", RELEASE_STEPS]].flatMap(([column, steps]) => {
+    const list = $(`#board-${column}`);
+    list.replaceChildren();
+    return steps.map(step => {
+      const status = el("span", { class: "board-state" }, "Queued");
+      const detail = el("small", { class: "detail" });
+      const row = el("li", {}, status, el("strong", {}, step.label), detail);
+      list.append(row);
+      return { step, row, status, detail };
+    });
+  });
+}
+
+function liveNetwork(health) {
+  if (!health?.chain?.reachable || !health?.fiber?.payer?.reachable || !health?.fiber?.supplier?.reachable) return null;
+  return networkLabel(health.network ?? health.chain.network);
+}
+
+async function runAll(scenario, confirmedNetwork) {
+  if (state.running || state.busy || hasUnreleasedHold() || !confirmedNetwork) return;
+  state.running = true;
   clearError();
   const button = $("#run-all");
-  const log = $("#run-log");
-  log.hidden = false;
-  log.replaceChildren();
-  button.dataset.blocked = "1";
   setBusy(button, true, "running the whole flow");
-  $("#run-hint").textContent = "Running. The model reads are real and every anchor is a real transaction, so this takes about a minute.";
-
-  const rows = RUN_STEPS.map((step) => {
-    const mark = el("span", { class: "mark" }, "·");
-    const detail = el("span", { class: "detail" });
-    const time = el("span", { class: "time" });
-    const row = el("li", {}, mark, el("span", {}, step.label, detail), time);
-    log.append(row);
-    return { row, mark, detail, time };
-  });
-
-  let failed = null;
-  for (const [index, step] of RUN_STEPS.entries()) {
-    const row = rows[index];
+  $("#run-hint").textContent = "Rechecking the network before starting.";
+  const rows = buildBoard(scenario);
+  let failed;
+  try {
+    const health = await api("/api/settle/health");
+    must(liveNetwork(health) === confirmedNetwork, "Network changed or is unavailable. Review and confirm again.");
+  } catch (error) {
+    failed = error;
+  }
+  for (const { step, row, status, detail } of rows) {
     if (failed) {
-      row.row.className = "skipped";
-      row.mark.textContent = "–";
-      row.time.textContent = "skipped";
+      row.className = "skipped";
+      status.textContent = "Not run";
       continue;
     }
-    row.row.className = "running";
-    row.mark.replaceChildren(el("span", { class: "spin" }));
-    const started = performance.now();
+    row.className = "running";
+    status.textContent = "Running";
+    $("#run-hint").textContent = `Running on CKB ${confirmedNetwork}: ${step.label}.`;
     try {
-      const detail = await step.run();
-      row.row.className = "done";
-      row.mark.textContent = "✓";
-      row.time.textContent = `${((performance.now() - started) / 1000).toFixed(1)}s`;
-      if (detail) row.detail.textContent = ` — ${detail}`;
+      const outcome = await step.run();
+      detail.textContent = outcome?.text ?? outcome ?? "";
+      status.textContent = outcome?.status ?? "Complete";
+      row.className = status.textContent === "Complete" ? "done" : "attention";
     } catch (error) {
       failed = error;
-      row.row.className = "failed";
-      row.mark.textContent = "✗";
-      row.time.textContent = "stopped";
-      row.detail.textContent = ` — ${error.message}`;
-      showError(error);
+      row.className = "failed";
+      status.textContent = "Stopped";
+      detail.textContent = error.message;
     }
-    const target = document.querySelector(step.at);
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  state.running = false;
   setBusy(button, false);
-  button.dataset.blocked = "0";
-  button.textContent = "Run it again";
+  const ledger = ledgerStatus(state.session?.settlement?.ledger);
   $("#run-hint").textContent = failed
-    ? "The run stopped at the step marked ✗; the error is in the footer and every card above is the record it reached. The manual buttons still work."
-    : "Done. The receipt at the end re-reads both outpoints from the chain; nothing in it is taken from this page.";
+    ? `${failed.message}${hasUnreleasedHold() ? " A hold exists. Review this session in Manual controls; do not start another payment." : ""}`
+    : ledger.confirmed ? "Payment and ledger recorded. The receipt re-reads the agreement and check records."
+      : `Payment released. CKB ledger: ${ledger.label}. See the release step before doing anything else.`;
 }
 
 /* --------------------------------------------------------------------- boot */
@@ -926,8 +1086,60 @@ function loadExample() {
   $("#example-hint").textContent = "A direct contractor releasing retention to an electrical subcontractor inside the ten days the statute gives it.";
 }
 
-$("#run-all").addEventListener("click", runAll);
-$("#load-example").addEventListener("click", () => loadExample());
+const runDialog = $("#run-confirm");
+const picker = $("#scenario-picker");
+const narrow = matchMedia("(width < 48rem)");
+let confirmation;
+function showScenario() {
+  const scenario = selectedScenario();
+  const [name, description] = SCENARIOS[scenario];
+  $("#selected-scenario").textContent = name;
+  $("#scenario-title").textContent = name;
+  $("#scenario-description").textContent = description;
+  $("#run-hint").textContent = hasUnreleasedHold()
+    ? "This session already has a hold. Review it in Manual controls before starting another run."
+    : "Nothing starts until you confirm. Demo private keys stay in this browser.";
+  buildBoard(scenario);
+}
+function adaptPicker() {
+  picker.open = !narrow.matches || picker.querySelector(".app-rail-body").contains(document.activeElement);
+}
+picker.addEventListener("change", showScenario);
+narrow.addEventListener("change", adaptPicker);
+adaptPicker();
+showScenario();
+$("#run-all").addEventListener("click", () => {
+  const name = liveNetwork(state.health);
+  const available = Boolean(name && !hasUnreleasedHold());
+  const scenario = selectedScenario();
+  confirmation = available ? { scenario, network: name } : null;
+  $("#run-confirm-scenario").textContent = SCENARIOS[scenario].join(". ");
+  $("#run-network").textContent = available ? `Connected network: CKB ${name}.` :
+    "Live run unavailable. The network and both Fiber nodes must be confirmed. You can still load the sample or view the recorded run.";
+  $("#confirm-run").disabled = !available;
+  runDialog.returnValue = "";
+  runDialog.showModal();
+});
+runDialog.addEventListener("close", () => {
+  if (runDialog.returnValue === "run" && confirmation) runAll(confirmation.scenario, confirmation.network);
+  confirmation = null;
+});
+$("#load-example").addEventListener("click", () => {
+  loadExample();
+  $("#manual-workspace").open = true;
+  $("#negotiation").focus({ preventScroll: true });
+  $("#step-negotiation").scrollIntoView({ block: "start" });
+});
+$("#rail").addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link || !new URLSearchParams(location.hash.slice(1)).has("s") ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const target = $(link.hash);
+  target.setAttribute("tabindex", "-1");
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: "start" });
+});
 
 for (const button of document.querySelectorAll("[data-invoice]")) {
   button.addEventListener("click", () => {
@@ -960,12 +1172,19 @@ $("#download-receipt").addEventListener("click", () => {
   link.remove();
 });
 
+syncControls();
 loadHealth();
 const query = new URLSearchParams(location.search);
 const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
 if (query.get("sign") && hash.get("s")) {
   signMode(query.get("sign"), hash.get("s"));
 } else if (hash.get("s")) {
-  refresh(hash.get("s")).catch(showError);
+  $("#manual-workspace").open = true;
+  setBusy(null, true);
+  refresh(hash.get("s")).then(() => {
+    $("#run-hint").textContent = hasUnreleasedHold()
+      ? "Resumed a session with a hold. Continue in Manual controls; do not start another payment."
+      : "Session restored in Manual controls. The board shows the plan for a new run, not the restored history.";
+  }).catch(showError).finally(() => setBusy(null, false));
 }
 setInterval(loadHealth, 30_000);

@@ -20,6 +20,16 @@ either side can check a payment against, so when the invoice arrives the payer r
 against a document written by the party getting paid. The money stops, and nobody can point at the
 sentence that decided it.
 
+**Why AI, why Fiber?** Contractors agree to payment terms in emails, contracts, and
+change orders. A payment rail can move the money, but it cannot tell what the parties
+meant by “release retention within ten days of the owner’s payment.” Arrha uses AI to
+draft a term sheet from that language and extract dates and amounts from the invoice.
+The point is to let people see what they’re authorizing without having to understand
+the blockchain first. Both parties review and sign the same sheet. The settlement
+engine, not the model, applies the signed rules before releasing the Fiber hold. CKB
+records the signed sheet and the invoice check so either party can verify those
+records later.
+
 Arrha compiles the thread into a term sheet, gets a signature from each party, commits the
 amount to a Fiber hold invoice, then checks the arriving invoice against the signed sheet. If the
 check passes, the hold settles and the supplier is paid. If it fails, the page names the reason, no
@@ -120,7 +130,7 @@ The hackathon lists ten. This is where each one is.
 | Video showing Fiber functionality | [/settlement-demo.mp4](https://arrha.vercel.app/settlement-demo.mp4), recorded from the hosted page |
 | Technical breakdown of Fiber use | [docs/settlement-compiler.md](docs/settlement-compiler.md), [docs/inference-vm/DESIGN.md](docs/inference-vm/DESIGN.md) |
 | Roadmap and go-to-market | [Economics and go-to-market design notes](docs/inference-vm/ECONOMICS.md) |
-| AI allowance claim | Model spend is one JSON-mode call per compile on `zai-org/GLM-5.3-Flash`; the provider is named in the receipt |
+| AI allowance claim | With model mode enabled, both term compilation and invoice reading use `zai-org/GLM-5.3-Flash` in the hosted demo. See [what it costs to run](#what-it-costs-to-run) |
 | Code available to judges | [github.com/etvjay/arrha](https://github.com/etvjay/arrha) — public, default branch `main`, with the CI workflow that builds every contract and runs both test suites |
 | Functional demo, mocked parts stated | Live demo above; see [Honest limits](#honest-limits) |
 
@@ -298,8 +308,9 @@ pointing at the same cell with `data` made CKB testnet reject every anchor with
   0.000154 CKB (15,420 shannons) on the draw above.
 - **29.6 CKB moved** for a $14,800 settlement at the demo constant of 0.002 CKB/USD. The constant is
   stamped on the receipt as an operator constant, not a market rate.
-- **One model call per compile.** No per-check model call, no per-page call. The AI allowance claim
-  rests on this.
+- **Model calls happen during term compilation and invoice reading**, not on page load.
+  With model mode enabled, a truncated response can trigger another request. If the model
+  request fails, the engine can fall back to a labeled deterministic reader.
 - The provider address holds **78,537 CKB**, which is twelve more settlements before the operator
   tops it up. Testnet tokens have no value; the number is stated because capacity is the thing that
   breaks a demo in front of a judge.
