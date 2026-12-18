@@ -1,0 +1,57 @@
+name: ci
+
+# Two gates, both offline and deterministic:
+#   1. the engine and the page script: syntax, then the 72 unit tests;
+#   2. the on-chain verifier: it must still cross-compile for CKB-VM's riscv target.
+# Everything that needs a chain (the devnet, Fiber, the page driver, the recordings)
+# stays out of CI and is listed in docs/settlement-compiler.md under "How this was
+# checked", because a devnet in a GitHub runner would test the runner, not the code.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - name: syntax
+        run: npm run check
+      - name: unit tests
+        run: npm test
+      - name: relative links in the docs resolve
+        run: node ../scripts/check-doc-links.mjs
+
+  contract:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: script-starter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: riscv64imac-unknown-none-elf
+      # ckb-std's C dependencies are built with the bare-metal riscv gcc, which the
+      # riscv target alone does not provide.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gcc-riscv64-unknown-elf
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: script-starter
+      - name: build the verifier for CKB-VM
+        run: cargo build -p capsule-verify --release --target riscv64imac-unknown-none-elf

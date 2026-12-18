@@ -52,6 +52,8 @@ not prove.
 | Receipt assembled from the two outpoints and verified the way a stranger would verify it | working; `verify-receipt` re-reads the chain |
 | One button on the page runs the whole flow and prints what each step produced | working; 10 of 10 steps in 35–39 s in a real browser, measured twice, no page errors |
 | Money is not committed unless the anchored record can follow it | working; a funding-capacity preflight refuses before the hold opens, after a real failure where the anchor ran out of capacity with the payment in flight |
+| HTTP API for the same flow, so the mechanism is usable without a browser | working; nine routes documented in `../../docs/settle-api.md` with the refusal codes |
+| CI gate | **written, not yet run on GitHub**: `.github/workflows/ci.yml` runs the syntax check, the 72 tests, a relative-link check and the CKB-VM cross-build of the verifier. Those five commands pass on this machine; the workflow itself has not executed until the repository has a remote |
 | Hosted page at `/` (`/settle`), served from this machine through a Cloudflare quick tunnel | live; the tunnel URL is **ephemeral** and moves if the process restarts |
 | CLI that drives the same engine and stores sessions in the same directory | working; `cli/demo.sh` is a full run |
 | `inference-vm` toolkit package and x402 adapter | **designed only, not built** |
@@ -60,9 +62,14 @@ not prove.
 
 This table is the mock disclosure. Do not soften it.
 
+![The eight steps, and which three leave state on the chain](../settlement-compiler.svg)
+
+The diagram is `docs/settlement-compiler.svg`, drawn from the same facts the code
+uses; it opens the technical breakdown.
+
 ## 4. The video
 
-`app/data/settlement-demo.mp4` (1m34s), recorded in a real browser against the
+`../../app/data/settlement-demo.mp4` (1m34s), recorded in a real browser against the
 public URL. It opens on the one button, clicks it, and lets the page run: the log
 fills step by step with what each step produced and how long it took — the sheet
 the model read, both browser signatures, the 29.6 CKB hold in flight, the anchor
@@ -81,6 +88,8 @@ buttons for anyone who wants to drive one step at a time.
 - Video demonstration: above.
 - Technical breakdown: `../../docs/settlement-compiler.md` for the engine, the
   deployed code hash, the header offsets and the rules the chain enforces.
+- HTTP API: `../../docs/settle-api.md`. The page is a client of it, so the whole
+  mechanism is reachable without a browser.
 - Problem and evidence: `../../docs/settlement-problem.md`, with the six research
   reports under `../../docs/research/settlement/`.
 - Flow transcript: `../../docs/evidence/settlement-run.txt` — one uninterrupted
@@ -97,6 +106,21 @@ research reports at the ultra tier that moved the case from pallet supply to
 agency film work to retention. Model cost per settlement is cents; the research
 runs are the larger share.
 
+### Pricing: unpriced, on purpose
+
+There is no price on this page and none in this submission. The reason is that the
+number that matters is not ours to invent: the buyer is the payer, the payer is the
+party the mechanism asks to commit first, and no pair has yet told us what a
+released tranche on day ten is worth to them. Section 8 names the question that
+settles it. Putting a figure here before that answer would be a demand claim with a
+dollar sign on it.
+
+What is decided: it will not be priced per seat, because a construction office does
+not buy seats for a payment it makes ten times a year. What would be tested first,
+with the three pilot pairs, is a per-release fee and whether the general contractor
+or the owner carries it. Both are open, and this section will be replaced with a
+real number when a real pair gives one.
+
 ### Team
 
 `TEAM_NAME`, `MEMBER_1`, `MEMBER_2` are placeholders until supplied. The build and
@@ -112,8 +136,8 @@ them.
 | Relevance to Fiber and CKB | the money is a Fiber hold created on the payee's own node; the payment hash sits in the anchored record; the deployed script enforces the date arithmetic and the record's immutability |
 | Technical soundness | deployed verifier, 9 Rust integration tests, 72 JavaScript tests, a page driver, a published trust model, and a receipt that re-verifies from the chain |
 | User friendliness | the terms are ordinary language; the only thing a signer holds is a key in their browser |
-| Market viability | the statutory clock and penalty give the payer a reason to release; the case was chosen by a stated criterion, not by loudness — and willingness to pay is flagged as unproven |
-| Documentation quality | problem, engine, evidence transcript, six research reports |
+| Market viability | the statutory clock and penalty give the payer a reason to release; the case was chosen by a stated criterion, not by loudness — and willingness to pay is flagged as unproven, with the pricing position stated in section 5 and the question that settles it in section 8 |
+| Documentation quality | problem, engine, API reference (`../../docs/settle-api.md`), evidence transcript, six research reports |
 | Practical usefulness | one decided payment tranche, ten days late, with a documentable cause |
 | Potential | the same capsule and script cover any documentary release: retention, loss drafts, documentary credits |
 

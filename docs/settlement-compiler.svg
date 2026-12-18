@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1358" viewBox="0 0 900 1358" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="The settlement compiler, eight steps: compile, ratify, hold, anchor, check, gate, release, receipt">
+<rect width="900" height="1358" fill="#ffffff"/>
+<text x="40" y="52" font-size="23" font-weight="700" fill="#101828">One settlement, end to end</text>
+<text x="40" y="78" font-size="13.5" fill="#5b6472">The settlement compiler on CKB devnet. Three of the eight steps leave state on the chain;</text>
+<text x="40" y="97" font-size="13.5" fill="#5b6472">the other five run on the parties' own machines.</text>
+<g>
+<rect x="40" y="122" width="600" height="110" rx="10" fill="#ffffff" stroke="#d7dbe2"/>
+<rect x="40" y="132" width="4" height="90" rx="2" fill="#93a0b4"/>
+<text x="62" y="150" font-size="15" font-weight="650" fill="#101828">1 · Compile the negotiation</text>
+<text x="62" y="170" font-size="12.5" fill="#404a5a">The pasted thread goes to a model (zai-org/GLM-5.3-Flash) or to</text>
+<text x="62" y="187" font-size="12.5" fill="#404a5a">a deterministic reader. Missing or conflicting terms come back as</text>
+<text x="62" y="204" font-size="12.5" fill="#404a5a">questions, never as defaults.</text>
+<text x="62" y="226" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5b6472">→ term sheet: parties, amount, due, delivery, digest</text>
+<rect x="664" y="126" width="196" height="26" rx="13" fill="#f6f7f9" stroke="#d7dbe2"/>
+<text x="762" y="143" font-size="11.5" text-anchor="middle" fill="#5b6472">off-chain</text>
+<path d="M70 232 L70 256" stroke="#b6becb" stroke-width="1.6" fill="none"/>
+<path d="M65 250 L70 256 L75 250" stroke="#b6becb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g>
+<rect x="40" y="266" width="600" height="110" rx="10" fill="#ffffff" stroke="#d7dbe2"/>
+<rect x="40" y="276" width="4" height="90" rx="2" fill="#93a0b4"/>
+<text x="62" y="294" font-size="15" font-weight="650" fill="#101828">2 · Ratify</text>
+<text x="62" y="314" font-size="12.5" fill="#404a5a">Buyer and supplier each sign the 32-byte sheet digest with a</text>
+<text x="62" y="331" font-size="12.5" fill="#404a5a">key generated in their own browser. Neither key leaves the page,</text>
+<text x="62" y="348" font-size="12.5" fill="#404a5a">and one key cannot sign both roles.</text>
+<text x="62" y="370" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5b6472">→ ratified sheet: digest + two signatures</text>
+<rect x="664" y="270" width="196" height="26" rx="13" fill="#f6f7f9" stroke="#d7dbe2"/>
+<text x="762" y="287" font-size="11.5" text-anchor="middle" fill="#5b6472">off-chain</text>
+<path d="M70 376 L70 400" stroke="#b6becb" stroke-width="1.6" fill="none"/>
+<path d="M65 394 L70 400 L75 394" stroke="#b6becb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g>
+<rect x="40" y="410" width="600" height="110" rx="10" fill="#ffffff" stroke="#d7dbe2"/>
+<rect x="40" y="420" width="4" height="90" rx="2" fill="#93a0b4"/>
+<text x="62" y="438" font-size="15" font-weight="650" fill="#101828">3 · Hold the money</text>
+<text x="62" y="458" font-size="12.5" fill="#404a5a">The supplier's Fiber node issues an invoice for 29.6 CKB</text>
+<text x="62" y="475" font-size="12.5" fill="#404a5a">($14,800 at the demo's $0.002/CKB); the payer's node holds it.</text>
+<text x="62" y="492" font-size="12.5" fill="#404a5a">The hold is expiring, and it is what makes release meaningful.</text>
+<text x="62" y="514" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5b6472">→ payment_hash, Inflight on the stream</text>
+<rect x="664" y="414" width="196" height="26" rx="13" fill="#f6f7f9" stroke="#d7dbe2"/>
+<text x="762" y="431" font-size="11.5" text-anchor="middle" fill="#5b6472">off-chain</text>
+<path d="M70 520 L70 544" stroke="#7f93c0" stroke-width="1.6" fill="none"/>
+<path d="M65 538 L70 544 L75 538" stroke="#7f93c0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g>
+<rect x="40" y="554" width="600" height="110" rx="10" fill="#eef3ff" stroke="#b9c9f0"/>
+<rect x="40" y="564" width="4" height="90" rx="2" fill="#3b6ef0"/>
+<text x="62" y="582" font-size="15" font-weight="650" fill="#101828">4 · Anchor the sheet</text>
+<text x="62" y="602" font-size="12.5" fill="#404a5a">One cell carries a 136-byte v3 capsule: the sheet, both</text>
+<text x="62" y="619" font-size="12.5" fill="#404a5a">signatures, the payment_hash. The deployed verifier reads it</text>
+<text x="62" y="636" font-size="12.5" fill="#404a5a">and the dry run returns verdict 3 (terms_found).</text>
+<text x="62" y="658" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#2f57c4">→ tx outpoint + verdict 3, on devnet</text>
+<rect x="664" y="558" width="196" height="26" rx="13" fill="#eef3ff" stroke="#b9c9f0"/>
+<text x="762" y="575" font-size="11.5" text-anchor="middle" fill="#2f57c4">on-chain · capsule v3</text>
+<path d="M70 664 L70 688" stroke="#7f93c0" stroke-width="1.6" fill="none"/>
+<path d="M65 682 L70 688 L75 682" stroke="#7f93c0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g>
+<rect x="40" y="698" width="600" height="110" rx="10" fill="#eef3ff" stroke="#b9c9f0"/>
+<rect x="40" y="708" width="4" height="90" rx="2" fill="#3b6ef0"/>
+<text x="62" y="726" font-size="15" font-weight="650" fill="#101828">5 · Check the invoice</text>
+<text x="62" y="746" font-size="12.5" fill="#404a5a">The invoice is read against the sheet and refused on</text>
+<text x="62" y="763" font-size="12.5" fill="#404a5a">terms_conflict, amount_mismatch or an over-cap amount — before</text>
+<text x="62" y="780" font-size="12.5" fill="#404a5a">anything is written. If it passes, a second capsule is anchored.</text>
+<text x="62" y="802" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#2f57c4">→ verdict 2 (due_today), same sheet digest, same payment_hash</text>
+<rect x="664" y="702" width="196" height="26" rx="13" fill="#eef3ff" stroke="#b9c9f0"/>
+<text x="762" y="719" font-size="11.5" text-anchor="middle" fill="#2f57c4">on-chain · capsule v3</text>
+<path d="M70 808 L70 832" stroke="#7f93c0" stroke-width="1.6" fill="none"/>
+<path d="M65 826 L70 832 L75 826" stroke="#7f93c0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g>
+<rect x="40" y="842" width="600" height="110" rx="10" fill="#eef3ff" stroke="#b9c9f0"/>
+<rect x="40" y="852" width="4" height="90" rx="2" fill="#3b6ef0"/>
+<text x="62" y="870" font-size="15" font-weight="650" fill="#101828">6 · The gate</text>
+<text x="62" y="890" font-size="12.5" fill="#404a5a">Both cells are re-read from the chain. Verified sheet, ratified</text>
+<text x="62" y="907" font-size="12.5" fill="#404a5a">by both, check on this sheet, verdict due, matching</text>
+<text x="62" y="924" font-size="12.5" fill="#404a5a">payment_hash, payee is the supplier — or the money stays held.</text>
+<text x="62" y="946" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#2f57c4">→ 9 named refusals, each one a reason a payer could live with</text>
+<rect x="664" y="846" width="196" height="26" rx="13" fill="#eef3ff" stroke="#b9c9f0"/>
+<text x="762" y="863" font-size="11.5" text-anchor="middle" fill="#2f57c4">on-chain · capsule v3</text>
+<path d="M70 952 L70 976" stroke="#7f93c0" stroke-width="1.6" fill="none"/>
+<path d="M65 970 L70 976 L75 970" stroke="#7f93c0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g>
+<rect x="40" y="986" width="600" height="110" rx="10" fill="#ffffff" stroke="#d7dbe2"/>
+<rect x="40" y="996" width="4" height="90" rx="2" fill="#93a0b4"/>
+<text x="62" y="1014" font-size="15" font-weight="650" fill="#101828">7 · Release</text>
+<text x="62" y="1034" font-size="12.5" fill="#404a5a">The supplier's node sends the preimage and the hold settles.</text>
+<text x="62" y="1051" font-size="12.5" fill="#404a5a">There is no cancel_payment in this Fiber build, so a hold that</text>
+<text x="62" y="1068" font-size="12.5" fill="#404a5a">nobody settles returns to the payer when it expires.</text>
+<text x="62" y="1090" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5b6472">→ payment settled: hash, preimage, final status</text>
+<rect x="664" y="990" width="196" height="26" rx="13" fill="#f6f7f9" stroke="#d7dbe2"/>
+<text x="762" y="1007" font-size="11.5" text-anchor="middle" fill="#5b6472">off-chain</text>
+<path d="M70 1096 L70 1120" stroke="#b6becb" stroke-width="1.6" fill="none"/>
+<path d="M65 1114 L70 1120 L75 1114" stroke="#b6becb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g>
+<rect x="40" y="1130" width="600" height="110" rx="10" fill="#ffffff" stroke="#d7dbe2"/>
+<rect x="40" y="1140" width="4" height="90" rx="2" fill="#93a0b4"/>
+<text x="62" y="1158" font-size="15" font-weight="650" fill="#101828">8 · Receipt</text>
+<text x="62" y="1178" font-size="12.5" fill="#404a5a">Two outpoints, the verdicts, and the amounts. The reader's</text>
+<text x="62" y="1195" font-size="12.5" fill="#404a5a">browser re-runs the verifier over the capsule bytes instead of</text>
+<text x="62" y="1212" font-size="12.5" fill="#404a5a">trusting this text.</text>
+<text x="62" y="1234" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5b6472">→ receipt, with not_judged_by_the_chain spelled out</text>
+<rect x="664" y="1134" width="196" height="26" rx="13" fill="#f6f7f9" stroke="#d7dbe2"/>
+<text x="762" y="1151" font-size="11.5" text-anchor="middle" fill="#5b6472">off-chain</text>
+</g>
+<line x1="664" y1="594" x2="860" y2="594" stroke="#e2e6ee"/>
+<text x="664" y="614" font-size="11.5" fill="#5b6472">the chain holds:</text>
+<text x="664" y="629" font-size="11.5" fill="#5b6472">sheet + 2 signatures</text>
+<text x="664" y="644" font-size="11.5" fill="#5b6472">+ payment_hash</text>
+<line x1="664" y1="738" x2="860" y2="738" stroke="#e2e6ee"/>
+<text x="664" y="758" font-size="11.5" fill="#5b6472">the chain holds:</text>
+<text x="664" y="773" font-size="11.5" fill="#5b6472">verdict + date</text>
+<text x="664" y="788" font-size="11.5" fill="#5b6472">+ sheet digest</text>
+<line x1="664" y1="882" x2="860" y2="882" stroke="#e2e6ee"/>
+<text x="664" y="902" font-size="11.5" fill="#5b6472">the chain does</text>
+<text x="664" y="917" font-size="11.5" fill="#5b6472">not hold the money</text>
+<text x="664" y="932" font-size="11.5" fill="#5b6472">or judge the work</text>
+<text x="40" y="1301" font-size="12" fill="#404a5a" font-weight="600">Legend</text>
+<rect x="100" y="1290" width="14" height="14" rx="3" fill="#ffffff" stroke="#c8ced8"/>
+<rect x="100" y="1290" width="4" height="14" rx="2" fill="#93a0b4"/>
+<text x="121" y="1301" font-size="12" fill="#404a5a">off-chain: the parties' machines</text>
+<rect x="330" y="1290" width="14" height="14" rx="3" fill="#eef3ff" stroke="#b9c9f0"/>
+<rect x="330" y="1290" width="4" height="14" rx="2" fill="#3b6ef0"/>
+<text x="351" y="1301" font-size="12" fill="#404a5a">on-chain: a capsule and its verdict</text>
+<line x1="40" y1="1318" x2="860" y2="1318" stroke="#e2e6ee"/>
+<text x="40" y="1336" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5b6472">verifier 0xd22c08a0…f1732fd7 · hash_type data2 · header 136 bytes · 29.6 CKB = $14,800 × 0.002</text>
+</svg>

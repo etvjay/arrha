@@ -27,11 +27,15 @@ The deployed verifier is the `capsule-verify` type script, version 3:
 code hash `0xd22c08a0ae45a94f3842c18c4f73ac9147274e3d447f0d0f8cda42c4f1732fd7`, `data2`,
 code cell `0xadc9d6862445b0f35a2f753b80b62b58ba48bbaca03939bc5917e3acadf7b5b2:0`.
 It checks framing, the provider signature, immutability, `due = invoice + terms`, and that the
-verdict agrees with the dates. Version 2 (`0x92afd00d…93ee5`) stays deployed for its own cells.
+verdict agrees with the dates. Version 2 (`0x92afd00d…93ee5`, code cell
+`0x87a068e4…c3f614:0`) stays deployed so its older cells still verify; the app does not use it.
 
-The deployed verifier is the existing `capsule-verify` type script:
-code hash `0x92afd00dca722c7bd572eb3674da6a32bdf9a68c8bbafd4388df44f228293ee5`, `data2`,
-code cell `0x87a068e41e8e3ed9fadfbd30f626cad9bc47beef6559996754c4b66800c3f614:0`.
+### Using your own provider key
+
+The script's args are `blake160(provider pubkey)`, so the deployed copy only accepts capsules
+signed by this demo's provider. To anchor with your own key, build and deploy the script with
+your args (`script-starter/contracts/capsule-verify`, then `CAPSULE_CODE_HASH` and
+`CAPSULE_CODE_TX` point the app at it), and set `PROVIDER_KEY_PATH` to your key.
 
 ## Run it
 
@@ -43,13 +47,13 @@ CKB under the provider key to anchor receipts (each ~1.7 KB receipt locks ~2.1 K
 offckb node
 
 # terminal 2: Fiber nodes, if they are not already running
-offckb fiber start --nodes 2 --binary-path /root/.fiber/fnn
+offckb fiber start --nodes 2 --binary-path "$(which fnn)"
 
 # once: fund anchor capacity (provider address, not the deploy account)
 offckb deposit <provider-address> 6000
 
-# terminal 3: the app
-cd /root/nervos/app && node server.mjs        # http://127.0.0.1:8801
+# terminal 3: the app, from the repository root
+cd app && node server.mjs        # http://127.0.0.1:8801
 ```
 
 `node --watch server.mjs` is convenient while editing. Sessions are written to `data/sessions/` and
@@ -109,8 +113,9 @@ Claim enforcement was proven by dry run against the deployed script before ancho
 The mock evidence is kept for the fallback path: session `232d195f` (`model.id = mock-openai-1`,
 tx `0xa0b9769b…beb4b`) and session `64ec3fb2` (stub with `fallback_from`, tx `0xc0cb2457…ecb647`).
 
-Model config comes from `/root/.env` (`nebius_api_key`, `base_url`, `model`), which the run
-command sources. `/root/apart/.env` holds an unusable `sk-or-v1-…` key and is not used.
+Model config is read from the environment (`MODEL_PROVIDER`, `MODEL_BASE_URL`, `MODEL_ID`,
+`MODEL_API_KEY`). On this machine those four are exported from a `.env` outside the repository,
+so no key is ever committed; without them the app runs the stub reader and says so in the record.
 
 ## Flow
 

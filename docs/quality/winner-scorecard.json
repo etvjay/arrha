@@ -1,0 +1,62 @@
+{
+  "product": "settlement compiler (CKB + Fiber)",
+  "tier": "track",
+  "date": "2026-12-18",
+  "gate": "submission",
+  "hard_rules_clear": true,
+  "waivers": [],
+  "axes": {
+    "1_venue_fit": {
+      "score": 2,
+      "evidence": "Built on the venue's own primitives: Fiber held invoice + settle-on-preimage, CKB type script for the record. Sources read: docs.nervos.org/llms.txt, fiber.world/docs, offckb. Fit sentence in SUBMISSION.md section 2. Not 3: no sponsor roadmap item named and no sponsor contact."
+    },
+    "2_customer_wedge": {
+      "score": 2,
+      "evidence": "California direct contractor releasing retention to an electrical sub, with statutes fetched from leginfo.legislature.ca.gov (Civ. Code 8812(a), 8814(a),(c), B&P 7108.5(b)); workaround cost = 2%/month penalty, 10-day clock. docs/settlement-problem.md. Not 3: no customer has been observed doing the job."
+    },
+    "3_founder_fit": {
+      "score": 0,
+      "evidence": "TEAM_NAME / MEMBER_1 / MEMBER_2 are still placeholders in docs/inference-vm/SUBMISSION.md. Nothing a judge can check. Blocked on the owner."
+    },
+    "4_mechanism": {
+      "score": 2,
+      "evidence": "Ratified sheet + held money + dated check + named refusal codes; the hold is what separates it from x402 pay-then-check. docs/settlement-compiler.md, now opened by docs/settlement-compiler.svg, an eight-step diagram that marks which three steps leave state on the chain. Still 2, not 3: the delta a payer can feel is unmeasured on a real pair."
+    },
+    "5_business_model": {
+      "score": 1,
+      "evidence": "Present as a stated position, not a number: docs/inference-vm/SUBMISSION.md section 5, 'Pricing: unpriced, on purpose' says what would be charged (per release, not per seat), that the payer is the party to be sold, and that no pair has priced the released tranche yet. 1 = claimed, on purpose, by the owner's decision; the willingness-to-pay evidence is still absent (section 8)."
+    },
+    "6_narrative": {
+      "score": 2,
+      "evidence": "SUBMISSION.md runs pain -> wedge -> mechanism -> proof -> expansion, with a stated kill question in section 8."
+    },
+    "7_live_surface": {
+      "score": 2,
+      "evidence": "https://julian-pool-hitachi-smith.trycloudflare.com opens cold, no login, one button runs the flow (10/10 steps, 35.5 s, session stmxrzvatwy9i71n). Not 3: the tunnel URL is ephemeral."
+    },
+    "8_onboarding": {
+      "score": 2,
+      "evidence": "cli/ui-one-click.mjs drives a fresh browser profile with no stored keys: load -> receipt in 35-39 s, no page errors. Recorded in app/data/settlement-demo.mp4 (1m34s). No human stranger observed."
+    },
+    "9_engineering": {
+      "score": 2,
+      "evidence": "Deployed verifier 0xd22c08a0...32fd7 on devnet; 72 JS tests, 9 Rust tests; three browser harnesses; receipt verify path. .github/workflows/ci.yml now gates syntax, the 72 tests, a relative-link check over 30 markdown files, and the CKB-VM cross-build of the verifier. Still 2: the workflow has not run on GitHub because the repository has no remote, and the mid-build gate asks for CI green."
+    },
+    "10_proof_trust": {
+      "score": 2,
+      "evidence": "Receipt re-reads both outpoints and re-verifies; docs/evidence/settlement-run.txt is a full transcript; mock-disclosure table in SUBMISSION.md section 3; refusal reasons print the numbers that decided them."
+    },
+    "11_distribution": {
+      "score": 1,
+      "evidence": "The machine surface exists and is documented: docs/settle-api.md covers all nine /api/settle routes with curl, the refusal codes and the limits, and the API answers on the live tunnel. 1, not 2, because nothing outside this machine can read the doc yet: the repository is not public. Flips to 2 the moment the repo is pushed."
+    },
+    "12_packaging": {
+      "score": 2,
+      "evidence": "Video + submission + README + engine/problem/API/evidence docs, and scripts/check-doc-links.mjs now verifies every relative link and asset resolves (30 markdown files, 4 web files). 3 needs a submission page a judge lands on rather than a repo path."
+    },
+    "13_momentum": {
+      "score": 1,
+      "evidence": "docs/settlement-compiler.md has a 'Where this goes next' section; nothing outside the repo points at the product."
+    }
+  }
+}

@@ -18,6 +18,8 @@ time it took, so a stranger can see the mechanism in one click instead of six.
 Measured 35–39 seconds end to end in a real browser, because the model reads are
 real and each anchor is a devnet transaction.
 
+![The eight steps, and which of them leave state on the chain](settlement-compiler.svg)
+
 ## The flow, command by command
 
 | Step | Command | What it produces |
