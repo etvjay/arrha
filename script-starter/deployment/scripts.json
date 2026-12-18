@@ -31,6 +31,18 @@
           }
         }
       ]
+    },
+    "retention-ledger": {
+      "codeHash": "0x6d3cd034590de553a3591ff1d12f32cceaf0574da96189d276e5cdf226e477ec",
+      "hashType": "data2",
+      "cellDeps": {
+        "outPoint": {
+          "txHash": "0x8905c744458ebbca04e378a281456d653d43ae5319f135d360bba7d34b2c1b23",
+          "index": 0
+        }
+      },
+      "bytes": 43520,
+      "capacityCkb": 43581
     }
   },
   "mainnet": {}

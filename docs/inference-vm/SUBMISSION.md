@@ -221,3 +221,15 @@ Asked of a real pair, and it is the honest test of the whole thing:
 
 If the pair cannot produce such a payment, the sector evidence is not enough and
 the right response is to stop.
+
+
+### The retention ledger
+
+Deployed on testnet as a plain data cell (43,520 bytes, 43,581 CKB), code hash
+`0x6d3cd034590de553a3591ff1d12f32cceaf0574da96189d276e5cdf226e477ec` at
+`0x8905c744458ebbca04e378a281456d653d43ae5319f135d360bba7d34b2c1b23:0`,
+referenced with `data2`. Identity is the code hash plus the 32-byte ledger id in
+the type args, which is stable without Type ID: the rules are not meant to
+change, so an upgrade is a new script and a new id rather than a mutable one.
+**Not yet wired**: `settle()` does not require the transition, so the balance is
+deployed and tested but not yet part of a settlement.
