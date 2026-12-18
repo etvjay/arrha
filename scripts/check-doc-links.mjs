@@ -36,13 +36,29 @@ function publicRoot(file) {
   return path.dirname(file);
 }
 
+// Root-relative paths may name a file in public/ or a route the server answers.
+// The route list is read from server.mjs so it cannot drift from the code.
+const SERVER = path.join(ROOT, "app", "server.mjs");
+const ROUTES = new Set();
+if (fs.existsSync(SERVER)) {
+  const source = fs.readFileSync(SERVER, "utf8");
+  for (const m of source.matchAll(/^\s*"(\/[^"]*)":\s*\[/gm)) ROUTES.add(m[1]);
+  if (/url\.pathname === "(\/[^"]+)"/.test(source)) ROUTES.add(/url\.pathname === "(\/[^"]+)"/.exec(source)[1]);
+}
+if (!ROUTES.size) {
+  console.error("no routes parsed out of app/server.mjs; the page check would be blind");
+  process.exit(1);
+}
+
 function check(from, target, kind) {
   if (!target || target.startsWith("#")) return;
   if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith("//")) return;
   const bare = target.split("#")[0].split("?")[0];
   if (!bare) return;
+  const rootRelative = bare.startsWith("/");
+  if (rootRelative && ROUTES.has(bare)) return;
   // "/settle.css" is served from the server's static root, which is public/.
-  const resolved = bare.startsWith("/")
+  const resolved = rootRelative
     ? path.join(publicRoot(from), bare)
     : path.resolve(path.dirname(from), bare);
   const key = `${from} -> ${bare}`;

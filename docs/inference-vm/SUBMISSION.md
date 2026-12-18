@@ -13,10 +13,13 @@ Fiber hold, the invoice is checked against the sheet the two parties signed, and
 the hold is released only when the check passes. Every receipt says what it does
 not prove.
 
-**Where to click:** <https://julian-pool-hitachi-smith.trycloudflare.com/settle>.
-No login, no wallet to install: the two signing keys are generated in the browser.
-Press **Run all eight steps** and the page walks the retention case end to end in
-35–44 seconds and prints what each step produced (50 and 63 seconds when two runs share the devnet).
+**Where to click:** <https://julian-pool-hitachi-smith.trycloudflare.com/brief> is a
+one-page brief a judge can read cold: the case, the mechanism, the recorded run, the
+limits. <https://julian-pool-hitachi-smith.trycloudflare.com/settle> is the working
+product. No login, no wallet to install: the two signing keys are generated in the
+browser. Press **Run all eight steps** and the page walks the retention case end to
+end in 35–44 seconds and prints what each step produced (50 and 63 seconds when two
+runs share the devnet).
 
 That hostname is a Cloudflare quick tunnel in front of this machine, so it moves if
 the tunnel process restarts. If it does not answer, the recording in section 4 is
@@ -64,6 +67,7 @@ the same run, and `app/README.md` starts the same page locally in three commands
 | HTTP API for the same flow, so the mechanism is usable without a browser | working; nine routes documented in `../../docs/settle-api.md` with the refusal codes |
 | CI gate | **written, not yet run on GitHub**: `.github/workflows/ci.yml` runs the syntax check, the 72 tests, a relative-link check and the CKB-VM cross-build of the verifier. Those five commands pass on this machine; the workflow itself has not executed until the repository has a remote |
 | Hosted page at `/` (`/settle`), served from this machine through a Cloudflare quick tunnel | live; the tunnel URL is **ephemeral** and moves if the process restarts |
+| Judge-facing brief at `/brief`: the case with its statutes, the eight-step diagram, the recorded run playable in place, what the chain proves and does not, the limits | working; the call to action lands on the working page, the diagram decodes at full size, the video streams with range support; checked in a browser on localhost and through the tunnel |
 | CLI that drives the same engine and stores sessions in the same directory | working; `cli/demo.sh` is a full run |
 | `inference-vm` toolkit package and x402 adapter | **designed only, not built** |
 | Testnet or mainnet deployment | **not done**; devnet only, and Fiber 0.11.0-rc2 is not mainnet-ready |
@@ -74,11 +78,13 @@ This table is the mock disclosure. Do not soften it.
 ![The eight steps, and which three leave state on the chain](../settlement-compiler.svg)
 
 The diagram is `docs/settlement-compiler.svg`, drawn from the same facts the code
-uses; it opens the technical breakdown.
+uses; it opens the technical breakdown and is embedded in the brief page.
 
 ## 4. The video
 
-`../../app/data/settlement-demo.mp4` (1m34s), recorded in a real browser against the
+`../../app/data/settlement-demo.mp4` (1m34s), also playable at
+<https://julian-pool-hitachi-smith.trycloudflare.com/brief>, recorded in a real
+browser against the
 public URL. It opens on the one button, clicks it, and lets the page run: the log
 fills step by step with what each step produced and how long it took — the sheet
 the model read, both browser signatures, the 29.6 CKB hold in flight, the anchor

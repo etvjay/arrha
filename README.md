@@ -5,6 +5,9 @@ a term sheet they both sign, commit the money to a Fiber hold, check the invoice
 against the signed sheet, and release the money only when the check passes. Every
 receipt states what it does not prove.
 
+- The one-page brief: <https://julian-pool-hitachi-smith.trycloudflare.com/brief> — the
+  case, the mechanism diagram, the recorded run (playable there), and the limits, for
+  a reader who wants the argument before the buttons.
 - Hosted page: <https://julian-pool-hitachi-smith.trycloudflare.com/settle> (a Cloudflare
   quick tunnel in front of this machine, so the hostname moves if the tunnel restarts;
   `cloudflared tunnel --url http://127.0.0.1:8801` recreates it). One button on it

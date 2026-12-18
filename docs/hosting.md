@@ -15,6 +15,10 @@ and dies with the process. The page, the devnet (`127.0.0.1:8114`) and the three
 Fiber nodes all live on the same box, so the tunnel is a front door, not a
 deployment.
 
+Four paths are served: `/brief` (the one-page argument), `/settle` (the working
+product), `/settlement-demo.mp4` (the recorded run, streamed with range support so a
+reviewer can scrub it), and the `/api/settle/*` JSON API.
+
 Processes are started detached so they survive the shell:
 
 ```bash
