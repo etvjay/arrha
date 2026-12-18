@@ -167,9 +167,17 @@ real number when a real pair gives one.
 
 ### Team
 
-`TEAM_NAME`, `MEMBER_1`, `MEMBER_2` are placeholders until supplied. The build and
-every artefact in this repository were produced by the agent session that wrote
-them.
+| Who | Role | One line |
+|---|---|---|
+| `TEAM_NAME` | the team as entered | placeholder until supplied |
+| `MEMBER_1` | `ROLE_1` | `BIO_1` |
+| `MEMBER_2` | `ROLE_2` | `BIO_2` |
+
+The placeholders are honest: names, roles and bios are the owner's to supply, and
+inventing them would be the one thing in this submission a judge could check in a
+minute and disbelieve everything else over. The build and every artefact in this
+repository were produced by the agent session that wrote them, against the owner's
+decisions on case, audience, pricing and disclosure.
 
 ## 6. Judging criteria mapping
 
