@@ -10,7 +10,8 @@
     "vendor": "bash ../scripts/vendor-noble.sh",
     "page-drive": "node cli/page-drive.mjs",
     "check": "for f in server.mjs settlement-api.mjs provider.mjs lib/*.mjs cli/*.mjs public/settle.js; do node --check \"$f\" || exit 1; done",
-    "one-click": "node cli/ui-one-click.mjs"
+    "one-click": "node cli/ui-one-click.mjs",
+    "keep-alive": "node ../scripts/keep-alive.mjs"
   },
   "engines": {
     "node": ">=20"
