@@ -1,3 +1,7 @@
+// A deploy runs on the key that pays for it. The default is the deploy key; the
+// provider key can pay instead when the deploy key is short (DEPLOY_KEY=<path>).
+const keyFromEnv = () => new URL(process.env.DEPLOY_KEY ?? new URL("../run/testnet-deploy.key", import.meta.url).pathname, "file://");
+
 // Deploy the verifier as a plain data cell: no type script, immutable, referenced
 // with hash_type "data". offckb's own deployer double-counts earlier deployments
 // on this key, so this builds the transaction directly.
@@ -10,7 +14,7 @@ const { ccc } = createRequire(new URL("../app/package.json", import.meta.url))("
 const NETWORKS = {
   devnet: {
     rpc: process.env.CKB_RPC_URL ?? "http://127.0.0.1:8114",
-    key: new URL("../run/testnet-deploy.key", import.meta.url),
+    key: keyFromEnv(),
     secpCellDep: {
       txHash: "0xd4db254e9012470a7d7cb3035f164dc2c9968884005fe09a4072ce692c770818",
       index: 0,
@@ -18,7 +22,7 @@ const NETWORKS = {
   },
   testnet: {
     rpc: process.env.CKB_RPC_URL ?? "https://testnet.ckb.dev/rpc",
-    key: new URL("../run/testnet-deploy.key", import.meta.url),
+    key: keyFromEnv(),
     secpCellDep: null,
   },
 };
