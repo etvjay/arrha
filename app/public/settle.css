@@ -297,3 +297,8 @@ dl.kv dd { margin: 0; font-family: var(--mono); font-size: 12.5px; word-break: b
 .run-log li.running { color: var(--ink); }
 .run-log li.running .mark { color: var(--ink); }
 .run-log li.skipped { opacity: 0.55; }
+
+/* The signer screen: one role, one device, nothing else on the page. */
+.signer-screen { max-width: 620px; margin: 40px auto; padding: 0 20px; display: grid; gap: 12px; }
+.signer-screen h1 { font-family: var(--serif); font-size: 24px; margin: 0; }
+.signer-screen button.primary { margin-top: 4px; }

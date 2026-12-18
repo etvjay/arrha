@@ -5,24 +5,48 @@ a term sheet they both sign, commit the money to a Fiber hold, check the invoice
 against the signed sheet, and release the money only when the check passes. Every
 receipt states what it does not prove.
 
+**Status:** running on the public **CKB testnet**, at
+<https://julian-pool-hitachi-smith.trycloudflare.com/settle>. The verifier is a
+deployed RISC-V script, not an emulation: code cell
+[`0xcc5b6bf3…29e5a`](https://pudge.explorer.nervos.org/transaction/0xcc5b6bf3a596e48f9c0516846037a8458b341fd476f7c690b2ef7451c8e29e5a)
+(128,117 CKB, referenced with `data2`), and each settlement anchors two typed
+cells that anyone can re-read from a public RPC.
+
 - The one-page brief: <https://julian-pool-hitachi-smith.trycloudflare.com/brief> — the
-  case, the mechanism diagram, the recorded run (playable there), and the limits, for
-  a reader who wants the argument before the buttons.
+  case, the mechanism diagram, the recorded run (playable there), the testnet
+  evidence, and the limits, for a reader who wants the argument before the buttons.
 - Hosted page: <https://julian-pool-hitachi-smith.trycloudflare.com/settle> (a Cloudflare
   quick tunnel in front of this machine, so the hostname moves if the tunnel restarts;
   `cloudflared tunnel --url http://127.0.0.1:8801` recreates it). One button on it
   runs the whole flow — compile, both signatures, the hold, the anchor, a refused
   invoice, the matching one, the release, the verified receipt — and prints what each
-  step produced. Measured 35.5 s, 39.1 s and 43.6 s on an idle machine, and 50 s and 63 s when two runs share the devnet.
+  step produced. Measured 35.5 s, 39.1 s and 43.6 s on an idle machine, 50 s and 63 s
+  when two runs share the chain, and about a minute per run on testnet because the
+  confirmations are real.
+- Two devices, two parties: each unsigned role in the sign step carries a link
+  (`/settle?sign=supplier#s=<session>`). Opening it on another device makes a key
+  there, signs the same digest there, and posts only that signature back; the page
+  refuses one key signing as both parties. `node cli/sign-drive.mjs <base>` proves it
+  in a clean browser profile.
 - The case in the demo: a California direct contractor releasing retention inside the
   ten days Civ. Code § 8814 gives it, where B&P Code § 7108.5 puts 2% a month on what
   it withholds without a good faith dispute.
 - Read `docs/settlement-problem.md` for why this case, `docs/settlement-compiler.md`
   for the engine, `docs/evidence/settlement-run.txt` for a full devnet transcript.
-- Run it: `cd app && npm install && npm run vendor && npm test`, then with the devnet
-  and three Fiber nodes up, `bash cli/demo.sh`. The page needs `PORT` (default 8801)
-  and the model variables `MODEL_PROVIDER`, `MODEL_BASE_URL`, `MODEL_ID`,
-  `MODEL_API_KEY`.
+- Run it: `cd app && npm install && npm run vendor && npm test`. For the chain the app
+  talks to, set `CKB_NETWORK=testnet` or leave it on `devnet`; `app/lib/network.mjs`
+  holds the only differences (RPC, verifier cell, Fiber ports, currency code `Fibt`
+  against `Fibd`). The testnet Fiber nodes come up with
+  `scripts/testnet-nodes.sh init && scripts/testnet-nodes.sh start`, and the verifier
+  deploys with `node scripts/deploy-verifier.mjs testnet <binary>`. The page needs
+  `PORT` (default 8801) and the model variables `MODEL_PROVIDER`, `MODEL_BASE_URL`,
+  `MODEL_ID`, `MODEL_API_KEY`.
+
+Two things this cost, kept here because they will cost the next person the same:
+build the contract through `contracts/capsule-verify/Makefile` (the `+zba,+zbb,+zbc,+zbs`
+target features are not optional; without them the VM rejects the binary), and
+reference the code cell with `data2` — pointing at the same cell with `data` made
+CKB testnet reject the anchor with `VM Internal Error: MemWriteOnExecutablePage`.
 
 ---
 

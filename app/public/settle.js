@@ -198,11 +198,16 @@ function result(node, kind, ...children) {
 
 async function loadHealth() {
   try {
+    // The signer screen replaces the page body, so the chips are gone: skip both
+    // before the request and after it, because the body changes while it is out.
+    if (state.signerOnly || !$("#chip-chain")) return;
     const health = await api("/api/settle/health");
+    if (state.signerOnly) return;
     state.health = health;
     const chain = $("#chip-chain");
     if (health.chain?.reachable) {
-      chain.textContent = `chain · devnet tip ${Number(health.chain.tip).toLocaleString()}`;
+      const label = health.chain.network === "ckb-testnet" ? "testnet" : "devnet";
+      chain.textContent = `chain · ${label} tip ${Number(health.chain.tip).toLocaleString()}`;
       chain.className = "chip ok";
     } else {
       chain.textContent = "chain · unreachable";
@@ -303,6 +308,13 @@ function render(session) {
       keyCell.textContent = stored ? `${short(publicKeyFor(role), 12, 8)} · in this browser, not yet used` : "not created yet";
     }
     card.querySelector("button").dataset.blocked = session.compiled ? "0" : "1";
+    // Two parties, two devices: any unsigned role can be signed elsewhere.
+    card.querySelector(".handoff")?.remove();
+    if (!ratification && session.compiled) {
+      card.append(el("p", { class: "hint handoff" },
+        "or open this on the other party's device: ",
+        el("a", { href: handoffLink(role, session.id) }, `sign as ${role} there`)));
+    }
   }
   if (signed.size === 2) {
     result(
@@ -521,6 +533,75 @@ async function sign(role) {
   }
 }
 
+/* ------------------------------------------------------ signing on two devices */
+
+// The one-click run signs both roles in this browser so a judge can watch it end
+// to end. A real settlement has two parties, so the signer also opens as its own
+// screen: /settle?sign=supplier#s=<session> can be handed to the other device,
+// where it makes its own key, signs the same digest, and posts only that.
+function handoffLink(role, sessionId) {
+  return `${location.origin}/settle?sign=${role}#s=${sessionId}`;
+}
+
+function signMode(role, sessionId) {
+  if (!["buyer", "supplier"].includes(role)) return false;
+  document.title = `Sign as ${role} · ClauseProof`;
+  state.signerOnly = true;
+  const app = el("main", { class: "signer-screen" });
+  document.body.replaceChildren(app);
+
+  const show = (session) => {
+    const terms = session?.compiled?.terms;
+    if (!terms) {
+      app.replaceChildren(
+        el("h1", {}, "Nothing to sign yet"),
+        el("p", {}, "The sheet has not been compiled for this session."),
+        el("a", { class: "cta", href: "/settle" }, "open the working page"),
+      );
+      return;
+    }
+    const already = (session.ratifications ?? []).find((r) => r.role === role);
+    const button = el("button", { class: "primary", type: "button" }, already ? "signed" : `Sign as ${role} in this browser`);
+    button.disabled = Boolean(already);
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        const payload = await api(`/api/settle/sessions/${session.id}/sign`, {
+          method: "POST",
+          body: { role, public_key: publicKeyFor(role), signature: signDigest(role, session.compiled.digest) },
+        });
+        show(payload.session);
+      } catch (error) {
+        button.disabled = false;
+        app.append(el("p", { class: "error" }, error.message));
+      }
+    });
+
+    app.replaceChildren(
+      el("p", { class: "hint" }, "This device signs one role only"),
+      el("h1", {}, `Sign this sheet as the ${role}`),
+      el("p", {}, `${terms.reference} · ${terms.parties?.supplier?.name ?? "supplier"} → ${terms.parties?.buyer?.name ?? "buyer"} · $${(terms.amount.cents / 100).toFixed(2)} ${terms.currency}`),
+      el("dl", { class: "kv" },
+        el("div", {}, el("dt", {}, "digest"), el("dd", {}, session.compiled.digest)),
+        el("div", {}, el("dt", {}, "key"), el("dd", { id: `${role}-key-signer` }, already ? short(already.public_key, 12, 8) : "a key will be made in this browser")),
+      ),
+      button,
+      already ? el("p", { class: "hint" }, "Signed. Go back to the device that opened the run; it will pick this up on its next read of the session.") : null,
+      el("p", { class: "hint" }, "This page holds no funds and can do nothing else with the session: it may only add this role's signature."),
+      el("a", { class: "cta", href: `#s=${session.id}` }, "back to the run"),
+    );
+  };
+
+  (async () => {
+    try {
+      show(await api(`/api/settle/sessions/${sessionId}`));
+    } catch (error) {
+      app.replaceChildren(el("h1", {}, "That session could not be read"), el("p", { class: "error" }, error.message));
+    }
+  })();
+  return true;
+}
+
 async function fund() {
   clearError();
   const button = $("#fund");
@@ -670,7 +751,7 @@ const RUN_STEPS = [
     },
   },
   {
-    label: "Anchor the sheet on devnet",
+    label: "Anchor the sheet on the chain",
     at: "#step-anchor",
     run: async () => {
       await anchor();
@@ -727,7 +808,7 @@ async function runAll() {
   log.replaceChildren();
   button.dataset.blocked = "1";
   setBusy(button, true, "running the whole flow");
-  $("#run-hint").textContent = "Running. The model reads are real and every anchor is a devnet transaction, so this takes about a minute.";
+  $("#run-hint").textContent = "Running. The model reads are real and every anchor is a real transaction, so this takes about a minute.";
 
   const rows = RUN_STEPS.map((step) => {
     const mark = el("span", { class: "mark" }, "·");
@@ -822,8 +903,11 @@ $("#download-receipt").addEventListener("click", () => {
 });
 
 loadHealth();
+const query = new URLSearchParams(location.search);
 const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
-if (hash.get("s")) {
+if (query.get("sign") && hash.get("s")) {
+  signMode(query.get("sign"), hash.get("s"));
+} else if (hash.get("s")) {
   refresh(hash.get("s")).catch(showError);
 }
 setInterval(loadHealth, 30_000);

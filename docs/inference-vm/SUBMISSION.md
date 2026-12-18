@@ -83,10 +83,10 @@ and the check, and a gate that refuses release on nine named grounds.
 | Item | State |
 |---|---|
 | Compiler: negotiation text to a structured term sheet, with questions when a term is missing and refusal when the text contradicts itself | working, model-backed (`zai-org/GLM-5.3-Flash` on Nebius Token Factory), with a deterministic fallback that is labelled in the record |
-| Ratification: buyer and supplier each sign the sheet digest with a key held in their own browser | working; the server never sees either private key and accepts a signature only if it recovers to the stated public key |
-| v3 capsule anchored on CKB devnet, carrying the sheet, both signatures and the held payment hash | working; deployed script `0xd22c08a0…32fd7` on devnet, accepted the sheet frame in 8.6M cycles |
+| Ratification: buyer and supplier each sign the sheet digest with a key held in their own browser, optionally on **separate devices** | working; each unsigned role carries a handoff link (`/settle?sign=supplier#s=<session>`), the second device makes its own key and posts only a signature, the server recovers it and refuses one key signing as both parties; `cli/sign-drive.mjs` proves it in a clean browser profile |
+| v3 capsule anchored on CKB **testnet**, carrying the sheet, both signatures and the held payment hash | working; the same verifier is deployed on both networks (code hash `0xd22c08a0…32fd7`), testnet code cell `0xcc5b6bf3…29e5a` referenced with `data2`, accepted the sheet frame in 8.6M cycles |
 | Invoice check against the ratified sheet with named reasons (`terms_conflict`, `amount_mismatch`, …) and a dated verdict, or `review_needed` | working; two refusals and one pass in the recorded run |
-| Fiber hold opened on the supplier's own node, paid by the buyer, released only after the gate re-reads both records from the chain | working end to end on devnet |
+| Fiber hold opened on the supplier's own node, paid by the buyer, released only after the gate re-reads both records from the chain | working end to end on both networks; on testnet the three nodes run against `https://testnet.ckb.dev/rpc` with real testnet keys and a 2,000 CKB channel opened between them |
 | Receipt assembled from the two outpoints and verified the way a stranger would verify it | working; `verify-receipt` re-reads the chain |
 | One button on the page runs the whole flow and prints what each step produced | working; 10 of 10 steps in 35.5 s, 39.1 s and 43.6 s in a real browser, 50.2 s and 63.5 s with two runs at once, no page errors |
 | Money is not committed unless the anchored record can follow it | working; a funding-capacity preflight refuses before the hold opens, after a real failure where the anchor ran out of capacity with the payment in flight |
@@ -97,7 +97,8 @@ and the check, and a gate that refuses release on nine named grounds.
 | Cost per settlement, measured from the run's own transactions | fees 0.004 CKB (200,000 shannons each); capacity locked 6,173 CKB for the two records, against the 500,000 CKB funded for anchoring. The submission states the design consequence rather than hiding it: 1 CKB per byte makes the record the largest cost item, so the next version anchors a digest of the body |
 | CLI that drives the same engine and stores sessions in the same directory | working; `cli/demo.sh` is a full run |
 | `inference-vm` toolkit package and x402 adapter | **designed only, not built** |
-| Testnet or mainnet deployment | **not done**; devnet only, and Fiber 0.11.0-rc2 is not mainnet-ready |
+| Mainnet deployment | **not done**, and Fiber is not mainnet-ready. Testnet is live: verifier cell `0xcc5b6bf3…29e5a`, and the hosted page anchors real testnet records |
+| Capacity for the hosted key | **about nineteen full runs**: each settlement locks 6,173 CKB permanently in two typed cells, so the funded key is finite and a refill is a manual step. Stated here because a judge who runs it ten times will hit it |
 | Team names | **placeholders** |
 
 This table is the mock disclosure. Do not soften it.
@@ -183,7 +184,7 @@ decisions on case, audience, pricing and disclosure.
 
 | Criterion | What to show |
 |---|---|
-| Functional completeness | the page runs compile → signatures → hold → anchor → check → release → receipt, with two refusals, on devnet |
+| Functional completeness | the page runs compile → signatures (optionally on two devices) → hold → anchor → check → release → receipt, with two refusals, on CKB testnet |
 | User flow and experience | one button runs all eight steps and prints what each produced; the manual path is still there for anyone who wants to drive it step by step, and every hash is shown next to the thing it commits |
 | Relevance to Fiber and CKB | the money is a Fiber hold created on the payee's own node; the payment hash sits in the anchored record; the deployed script enforces the date arithmetic and the record's immutability |
 | Technical soundness | deployed verifier, 9 Rust integration tests, 72 JavaScript tests, a page driver, a published trust model, and a receipt that re-verifies from the chain |
@@ -200,7 +201,7 @@ Say:
 - "The chain enforces the arithmetic and the immutability of the record. It does
   not judge the work."
 - "Both parties sign the same digest, and each key stays in its owner's browser."
-- "This is devnet. The model is real and named in the record."
+- "This is testnet. The model is real and named in the record."
 
 Do not say:
 
