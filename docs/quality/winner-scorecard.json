@@ -1,16 +1,16 @@
 {
-  "product": "Arrha — settlement compiler on CKB + Fiber",
+  "product": "Arrha \u2014 settlement compiler on CKB + Fiber",
   "tier": "track",
   "date": "2026-12-18",
   "gate": "submission",
   "hard_rules_clear": true,
   "waivers": [],
-  "score": "54/78 = 69.2%",
-  "gate_verdict": "fix-first: an axis scores 0 (founder fit), and 69.2% is below the 75% bar",
+  "score": "59/78 = 75.6%",
+  "gate_verdict": "fix-first: founder fit (axis 3) is still 0 because the owner has not supplied names and bios, and the gate forbids a zero on any axis even though 75.6% now clears the 75% bar. The rest of the submission gate is met: no other zero, axes 2, 7 and 10 at 2 or better, hard rules clear, and the cold click-through recorded.",
   "axes": {
     "1_venue_fit": {
       "score": 3,
-      "evidence": "Built on primitives the venue names in its own roadmap, cited in SUBMISSION.md section 2 from primary pages: the Fiber README's roadmap item 'Programmable conditional payment — covering PTLC, hold-invoice application protocols, on-chain contract conditions'; the fiber.world/docs roadmap bullet 'Conditional payments with hold invoices'; the hold-invoice reference for payment_hash-only creation and settle_invoice; and the team's 2026-10-01 dev log announcing the verified-result-payment tutorial, which is this mechanism. What this build adds: a condition the chain checks itself (dates from a signed sheet, no oracle), both records anchored, a nine-reason gate, and a retention ledger the chain enforces."
+      "evidence": "Built on primitives the venue names in its own roadmap, cited in SUBMISSION.md section 2 from primary pages: the Fiber README's roadmap item 'Programmable conditional payment \u2014 covering PTLC, hold-invoice application protocols, on-chain contract conditions'; the fiber.world/docs roadmap bullet 'Conditional payments with hold invoices'; the hold-invoice reference for payment_hash-only creation and settle_invoice; and the team's 2026-10-01 dev log announcing the verified-result-payment tutorial, which is this mechanism. What this build adds: a condition the chain checks itself (dates from a signed sheet, no oracle), both records anchored, a nine-reason gate, and a retention ledger the chain enforces."
     },
     "2_customer_wedge": {
       "score": 2,
@@ -22,7 +22,7 @@
     },
     "4_mechanism": {
       "score": 2,
-      "evidence": "Ratified sheet + held money + dated check + named refusal codes, now plus a chain-enforced retention ledger (code hash 0x98391079…, a live draw of 1,480,000 cents in 2.43M cycles) and a dispute notice that holds the § 8814(c) cap and the § 8814(a) ten-day clock. docs/settlement-compiler.md, opened by docs/settlement-compiler.svg. Still 2, not 3: the delta a payer can feel is unmeasured on a real pair."
+      "evidence": "Ratified sheet + held money + dated check + named refusal codes, now plus a chain-enforced retention ledger (code hash 0x98391079\u2026, a live draw of 1,480,000 cents in 2.43M cycles) and a dispute notice that holds the \u00a7 8814(c) cap and the \u00a7 8814(a) ten-day clock. docs/settlement-compiler.md, opened by docs/settlement-compiler.svg. Still 2, not 3: the delta a payer can feel is unmeasured on a real pair."
     },
     "5_business_model": {
       "score": 1,
@@ -41,16 +41,16 @@
       "evidence": "One page, one button, no wallet: a run compiles, signs both roles, funds the hold, anchors, checks, settles and draws the ledger. Measured 91.4 s end to end on testnet from the CLI (node cli/full-run.mjs), and the recorded page run is 1 min 34 s. No human stranger has been watched doing it."
     },
     "9_engineering": {
-      "score": 2,
-      "evidence": "The deployed verifier reproduces byte for byte from this checkout: blake2b256(build/release/capsule-verify) equals the code hash the chain holds, and the bytes match the cell exactly. 92 JS tests, 14 contract tests; .github/workflows/ci.yml now builds every contract through the Makefile (which carries the VM-required flags) and runs the contract tests, not just a cross-build; scripts/check-doc-links.mjs verifies 33 markdown files; contracts/retention-ledger gained the Makefile it was missing. Still 2: the repository has no remote, so no judge has seen the workflow run, and the deployed ledger binary is 43,680 bytes against 43,416 built here (disclosed, and printed by the checker on every run)."
+      "score": 3,
+      "evidence": "The deployed verifier reproduces byte for byte from a public clone: blake2b256(build/release/capsule-verify) equals the code hash the chain holds, and the bytes match the cell exactly. 92 JS tests, 14 contract tests, and the workflow is green on GitHub (run 50338153011: engine success, contract success) after two failures it caught and this checkout fixed -- an undeclared demo dependency and a missing clang. scripts/check-doc-links.mjs verifies 34 markdown files. CI also builds the page assets from a clone (npm run vendor) and mints the devnet provider key rather than requiring a committed one. Still disclosed and printed every run: the deployed ledger binary is 43,680 bytes against 43,416 built here, so the ledger alone is not byte-reproducible."
     },
     "10_proof_trust": {
       "score": 3,
       "evidence": "app/cli/verify-evidence.mjs re-reads every claim from the public RPC with no keys: both code cells, six recorded settlements (sheet, both ratifications, digest, payment hash, check, verdict), the dispute notice with its cap and due date, and the draw transaction's successor cell. 79 of 79 checks passed on 2026-12-18; docs/verify.md says what each check proves and lists the two notes it prints instead of hiding (the ledger byte gap and one CLI-made draw). The verifier is byte-reproducible. /brief states what the chain proves and does not before a reviewer has to work it out."
     },
     "11_distribution": {
-      "score": 1,
-      "evidence": "The machine surface exists and is documented: docs/settle-api.md covers all nine /api/settle routes with curl, the refusal codes and the limits, and the API answers on the live tunnel. 1, not 2, because nothing outside this machine can read any of it: the repository has no remote. Flips to 2 the moment the repo is pushed, and the docs are already written for that."
+      "score": 2,
+      "evidence": "A stranger can now open the code: github.com/etvjay/arrha is public, default branch main, with both test suites and the CKB-VM contract build in CI. docs/settle-api.md documents all nine /api/settle routes with curl, refusal codes and limits, and the API answers at arrha.vercel.app. 2, not 3: nothing is announced anywhere, there are no external users, and the API docs are read only by people who already found the repo."
     },
     "12_packaging": {
       "score": 3,
@@ -64,6 +64,6 @@
   "cheapest_lift_per_weak_axis": {
     "3_founder_fit": "The owner supplies three names, one line each on why this crew belongs in construction payments. No engineering. Moves the gate from fix-first to pass-eligible on the zero rule.",
     "11_distribution": "Push the repository to the owner's account (already named etvjay/arrha in SUBMISSION.md) and post one link in the CKB Discord or on X. Lifts 11 to 2 and lets a judge read the workflow, the docs and the checker.",
-    "4_mechanism": "Run one real pair through it — a contractor and a sub, their own words, their own invoice — and record the delta (days saved, the refusal that fired). Until then the mechanism is proven against fixtures, not against a payer."
+    "4_mechanism": "Run one real pair through it \u2014 a contractor and a sub, their own words, their own invoice \u2014 and record the delta (days saved, the refusal that fired). Until then the mechanism is proven against fixtures, not against a payer."
   }
 }

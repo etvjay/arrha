@@ -6,6 +6,7 @@
 [![evidence](https://img.shields.io/badge/evidence-79%2F79%20re--read%20from%20chain-1f7a4d)](#check-it-yourself-in-90-seconds)
 [![live](https://img.shields.io/badge/live-brief%20%C2%B7%20settle-141413)](https://arrha.vercel.app/brief)
 [![repo](https://img.shields.io/badge/github-etvjay%2Farrha-141413)](https://github.com/etvjay/arrha)
+[![ci](https://github.com/etvjay/arrha/actions/workflows/ci.yml/badge.svg)](https://github.com/etvjay/arrha/actions/workflows/ci.yml)
 
 **Arrha turns the words two parties agreed on into a term sheet they both sign, holds the
 money on Fiber, and releases it only when the invoice matches what they signed.**
@@ -172,7 +173,7 @@ The nine criteria in the announcement, and where each one is answered.
 | **Functional completeness** | One run does the whole job: compile, two signatures on two devices, hold funded, sheet anchored, a refused invoice, a matching invoice, the release, the ledger draw, the receipt. [Measured](#measured): 91.4 s on testnet |
 | **User flow and experience** | [/settle](https://arrha.vercel.app/settle) is one page with one button; each stage prints what it produced and links its transaction. A refusal is a sentence with both amounts, not an error code |
 | **Relevance to Fiber and CKB** | Fiber holds the money (hold invoice against the supplier's node, `settle_invoice` only after the gates); CKB enforces the terms (three type scripts: capsule-verify, the check reference, the retention ledger). [How it works](#how-it-works) |
-| **Technical soundness** | 92 + 14 tests; the deployed verifier reproduces byte for byte from this checkout; the script dry-runs every frame before broadcasting; `make build && make test` is the CI gate. [Why the build flags matter](#run-it-yourself) |
+| **Technical soundness** | 92 + 14 tests, green in CI on a public clone ([run](https://github.com/etvjay/arrha/actions/runs/50338153011)); the deployed verifier reproduces byte for byte from this checkout; the script dry-runs every frame before broadcasting; `make build && make test` is the CI gate. [Why the build flags matter](#run-it-yourself) |
 | **User friendliness** | No wallet, no login, no key management to watch the demo. Value appears before identity: the whole flow runs on demo keys the operator holds, and the page says so |
 | **Market viability** | The payer is the party with the statutory clock and the penalty exposure; the price would be per release, not per seat. **Unpriced on purpose** — no pair has priced a released tranche yet, and the submission says so rather than inventing a number |
 | **Documentation quality** | Problem, engine, API, design, economics, submission, evidence and a repository map. `scripts/check-doc-links.mjs` verifies every relative target in 31 markdown files |
