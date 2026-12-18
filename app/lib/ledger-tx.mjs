@@ -12,6 +12,8 @@ const CODE_DEP = () => ccc.CellDep.from({ outPoint: ccc.OutPoint.from(LEDGER_OUT
 
 export const ledgerIdFor = (sheetDigest) => blake2b256(Buffer.from(String(sheetDigest).replace(/^0x/, ""), "hex"));
 
+const plainRecord = (record) => ({ ...record, cap: String(record.cap), balance: String(record.balance), released: String(record.released) });
+
 const ledgerType = (ledgerId) => ccc.Script.from({ codeHash: LEDGER_CODE_HASH, hashType: "data2", args: ledgerId });
 
 async function signerFor(client) {
@@ -55,6 +57,11 @@ export async function advanceLedger({ outPoint, recordHex, paymentHash, cents, f
   const signer = await signerFor(client);
   const lock = (await signer.getAddressObjSecp256k1()).script;
   const record = decodeLedger(Buffer.from(String(recordHex).replace(/^0x/, ""), "hex"));
+  // A retried settlement must not rebuild a transaction the node already holds:
+  // if the record already carries this invoice, the draw is done.
+  if (record.drawn.some((h) => h.toLowerCase() === String(paymentHash).toLowerCase())) {
+    return { ok: true, alreadyDrawn: true, next: plainRecord(record), record: encodeLedger(record) };
+  }
   const plan = applyDraw(record, { paymentHash, cents });
   if (!plan.ok) throw Object.assign(new Error(`the ledger refuses this draw: ${plan.reasons.join("; ")}`), { code: "LEDGER_REFUSED", reasons: plan.reasons });
 
@@ -78,9 +85,9 @@ export async function advanceLedger({ outPoint, recordHex, paymentHash, cents, f
   const signed = await signer.signTransaction(tx);
   if (dryRun) {
     try {
-      return { ok: true, dryRun: true, cycles: String(await client.sendTransactionDry(signed)), next: plan.next };
+      return { ok: true, dryRun: true, cycles: String(await client.sendTransactionDry(signed)), next: plainRecord(plan.next) };
     } catch (error) {
-      return { ok: false, dryRun: true, message: String(error?.message ?? error).split("\n")[0], next: plan.next };
+      return { ok: false, dryRun: true, message: String(error?.message ?? error).split("\n")[0], next: plainRecord(plan.next) };
     }
   }
   const txHash = await client.sendTransaction(signed);
@@ -89,8 +96,8 @@ export async function advanceLedger({ outPoint, recordHex, paymentHash, cents, f
     ok: true,
     txHash,
     outPoint: { txHash, index: 0 },
-    next: plan.next,
-    onChain: successor ? decodeLedger(successor.outputData) : null,
+    next: plainRecord(plan.next),
+    onChain: successor ? plainRecord(decodeLedger(successor.outputData)) : null,
   };
 }
 

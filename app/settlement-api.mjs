@@ -449,7 +449,17 @@ export function createSettlementApi({ json, readBody }) {
         return;
       }
 
-      const settled = await settleHold({ gate, payment: session.payment });
+      let settled;
+      try {
+        settled = await settleHold({ gate, payment: session.payment });
+      } catch (error) {
+        const message = String(error?.message ?? error);
+        // The invoice can already be paid by an earlier attempt whose response
+        // was lost, or whose ledger step failed after the money moved. That is a
+        // settlement, not a failure: finish the ledger and record it.
+        if (!/already paid|already settled/i.test(message)) throw error;
+        settled = { settled: true, invoice: "Paid", payer: "Success", recovered: true };
+      }
       let ledgerMove = null;
       try {
         ledgerMove = await advanceLedger({
@@ -460,7 +470,11 @@ export function createSettlementApi({ json, readBody }) {
           frameOutPoint: passed.outpoint,
         });
       } catch (error) {
-        ledgerMove = { ok: false, message: String(error?.message ?? error).split("\n")[0].slice(0, 300) };
+        const message = String(error?.message ?? error).split("\n")[0];
+        // An identical draw already in the pool is the draw, not a failure.
+        ledgerMove = /DuplicatedTransaction|already exists/.test(message)
+          ? { ok: true, pending: true, message: message.slice(0, 200) }
+          : { ok: false, message: message.slice(0, 300) };
       }
       session.payment.status = settled.settled ? "Success" : settled.invoice;
       session.settlement = {
