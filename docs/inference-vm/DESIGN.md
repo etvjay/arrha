@@ -1,8 +1,7 @@
 # Inference VM — toolkit design
 
 Status: design only. Nothing in `packages/` exists yet; this document is the build target.
-Author: session ending 2026-12-16. Companion docs: `API.md`, `ECONOMICS.md`, `SUBMISSION.md`,
-`HANDOFF.md`.
+Author: session ending 2026-12-16. Companion docs: `API.md`, `ECONOMICS.md`, and `HANDOFF.md`.
 
 ## 1. What the toolkit is
 

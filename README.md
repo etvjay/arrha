@@ -113,16 +113,16 @@ The hackathon lists ten. This is where each one is.
 
 | Required | Where |
 |---|---|
-| Project summary | This file; [docs/inference-vm/SUBMISSION.md](docs/inference-vm/SUBMISSION.md) |
-| Team name and members | **Not supplied yet.** The owner is providing names and bios; the submission sheet still carries `TEAM_NAME`, and this is the weakest thing in the entry |
-| Target audience, market research, fit, acquisition | [docs/settlement-problem.md](docs/settlement-problem.md) with four ultra-tier research passes and their sources in [docs/research/settlement/](docs/research/settlement) |
+| Project summary | This README and the [product brief](https://arrha.vercel.app/brief) |
+| Team name and members | Not listed in this repository |
+| Target audience, market research, fit, acquisition | [Case and statutes](#the-case-and-the-statutes-it-quotes) and [research reports and sources](docs/research/settlement/) |
 | Hosted product interface | [/settle](https://arrha.vercel.app/settle) — no login, one button |
 | Video showing Fiber functionality | [/settlement-demo.mp4](https://arrha.vercel.app/settlement-demo.mp4), recorded from the hosted page |
 | Technical breakdown of Fiber use | [docs/settlement-compiler.md](docs/settlement-compiler.md), [docs/inference-vm/DESIGN.md](docs/inference-vm/DESIGN.md) |
-| Roadmap and go-to-market | [docs/inference-vm/SUBMISSION.md](docs/inference-vm/SUBMISSION.md) § 5–7, [docs/inference-vm/ECONOMICS.md](docs/inference-vm/ECONOMICS.md) |
+| Roadmap and go-to-market | [Economics and go-to-market design notes](docs/inference-vm/ECONOMICS.md) |
 | AI allowance claim | Model spend is one JSON-mode call per compile on `zai-org/GLM-5.3-Flash`; the provider is named in the receipt |
 | Code available to judges | [github.com/etvjay/arrha](https://github.com/etvjay/arrha) — public, default branch `main`, with the CI workflow that builds every contract and runs both test suites |
-| Functional demo, mocked parts stated | Live demo above; mocks and simulations are enumerated in the limits below and in the submission's disclosure table |
+| Functional demo, mocked parts stated | Live demo above; see [Honest limits](#honest-limits) |
 
 ### Measured
 
@@ -240,7 +240,7 @@ owner paid retention.
 | Civ. Code § 8814(c) | With a good faith dispute, no more than 150% of the estimated value of the disputed amount may be withheld | The cap the dispute path enforces, and refuses to exceed |
 | B&P Code § 7108.5(b) | A violation makes the licensee liable for 2% of the amount due per month | The payer's reason to settle on time |
 
-[Why this case, and the four that failed before it](docs/settlement-problem.md).
+[Read the research reports and sources](docs/research/settlement/).
 
 ### Deployed on testnet
 
@@ -316,7 +316,7 @@ Public at [github.com/etvjay/arrha](https://github.com/etvjay/arrha). Default br
 | `script-starter/contracts/capsule-verify/` | the deployed v3 type script, `README.md`, its `Makefile`, and the frame layout |
 | `script-starter/contracts/retention-ledger/` | the ledger script and `SPEC.md`: seven rules, error codes, fifteen cases |
 | `script-starter/tests/` | `ckb-testtool` tests: 9 for the verifier, 5 for the ledger |
-| `docs/` | [problem](docs/settlement-problem.md) · [engine](docs/settlement-compiler.md) · [API](docs/settle-api.md) · [verify](docs/verify.md) · [design](docs/inference-vm/DESIGN.md) · [submission](docs/inference-vm/SUBMISSION.md) · [hosting](docs/hosting.md) |
+| `docs/` | [research](docs/research/settlement/) · [engine](docs/settlement-compiler.md) · [API](docs/settle-api.md) · [verify](docs/verify.md) · [design](docs/inference-vm/DESIGN.md) · [hosting](docs/hosting.md) |
 | `docs/evidence/` | the committed transcripts and the six testnet settlement records the checker reads |
 | `docs/quality/winner-scorecard.json` | the 13-axis score with its evidence, including the zeros |
 | `hosting/arrha/` | the Vercel rewrite that serves [arrha.vercel.app](https://arrha.vercel.app), and why it is a front door rather than a host |
@@ -331,8 +331,6 @@ Public at [github.com/etvjay/arrha](https://github.com/etvjay/arrha). Default br
 - **The parties are demo keys, not wallets.** A judge cannot sign as the supplier with their own
   wallet yet; the link hands the second role a key made on that device. Real wallet support is the
   next piece of work, not a thing this build has.
-- **The team section is empty.** `TEAM_NAME` and the member list are still placeholders because the
-  owner has not supplied them. Judges cannot score founder fit, and the scorecard says so.
 - **The repository is public, and the history is honest.** [etvjay/arrha](https://github.com/etvjay/arrha)
   was pushed with its commit messages intact, including the ones that record a stranded deploy, an
   unreproducible ledger binary and a name that did not survive scrutiny.

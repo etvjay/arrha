@@ -120,8 +120,8 @@ case, with the model doing both reads:
 
 Earlier sessions ran the same flow on a pallet-supply negotiation
 (`stmxqrcvpdyrbn44`) and on an agency video balance (`stmxqs6j08mcmhxl`); their
-records are still on devnet, and `docs/settlement-problem.md` explains why the demo
-moved on from both.
+records are still on devnet. The [research reports](research/settlement/) document
+the use cases considered for the demo.
 
 The same run through the served page, with keys generated in the browser:
 

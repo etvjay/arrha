@@ -10,15 +10,15 @@
   "axes": {
     "1_venue_fit": {
       "score": 3,
-      "evidence": "Built on primitives the venue names in its own roadmap, cited in SUBMISSION.md section 2 from primary pages: the Fiber README's roadmap item 'Programmable conditional payment \u2014 covering PTLC, hold-invoice application protocols, on-chain contract conditions'; the fiber.world/docs roadmap bullet 'Conditional payments with hold invoices'; the hold-invoice reference for payment_hash-only creation and settle_invoice; and the team's 2026-10-01 dev log announcing the verified-result-payment tutorial, which is this mechanism. What this build adds: a condition the chain checks itself (dates from a signed sheet, no oracle), both records anchored, a nine-reason gate, and a retention ledger the chain enforces."
+      "evidence": "Built on primitives the venue names in its own roadmap, documented in primary Fiber sources: the Fiber README's roadmap item 'Programmable conditional payment \u2014 covering PTLC, hold-invoice application protocols, on-chain contract conditions'; the fiber.world/docs roadmap bullet 'Conditional payments with hold invoices'; the hold-invoice reference for payment_hash-only creation and settle_invoice; and the team's 2026-10-01 dev log announcing the verified-result-payment tutorial, which is this mechanism. What this build adds: a condition the chain checks itself (dates from a signed sheet, no oracle), both records anchored, a nine-reason gate, and a retention ledger the chain enforces."
     },
     "2_customer_wedge": {
       "score": 2,
-      "evidence": "California direct contractor releasing retention to an electrical sub, ten days after the owner paid retention, with statutes fetched from leginfo.legislature.ca.gov (Civ. Code 8812(a), 8814(a),(c), B&P 7108.5(b)); workaround cost = 2%/month penalty, 10-day clock. docs/settlement-problem.md. Not 3: no customer has been observed doing the job, and the problem doc says so."
+      "evidence": "California direct contractor releasing retention to an electrical sub, ten days after the owner paid retention, with statutes fetched from leginfo.legislature.ca.gov (Civ. Code 8812(a), 8814(a),(c), B&P 7108.5(b)); workaround cost = 2%/month penalty, 10-day clock. See the case in README.md and the reports in docs/research/settlement/. Not 3: no customer has been observed doing the job."
     },
     "3_founder_fit": {
       "score": 0,
-      "evidence": "TEAM_NAME / MEMBER_1 / MEMBER_2 are still placeholders in docs/inference-vm/SUBMISSION.md. Nothing a judge can check, and the README says so in the deliverables table and the limits. Blocked on the owner supplying names, roles and bios. Cheapest lift available and it is not engineering."
+      "evidence": "No public team bios or evidence of founder fit are available."
     },
     "4_mechanism": {
       "score": 2,
@@ -26,11 +26,11 @@
     },
     "5_business_model": {
       "score": 1,
-      "evidence": "A stated position, not a number: SUBMISSION.md section 5, 'Pricing: unpriced, on purpose', says what would be charged (per release, not per seat), that the payer is the party with the statutory clock, and that no pair has priced a released tranche yet. Kept at 1 by the owner's decision rather than by omission; the willingness-to-pay evidence is still absent (section 8)."
+      "evidence": "Arrha is unpriced. A per-release model is a hypothesis; willingness to pay has not been demonstrated."
     },
     "6_narrative": {
       "score": 2,
-      "evidence": "The README now runs pain -> wedge -> mechanism -> proof -> expansion with the statute in the first screen and the kill question in SUBMISSION.md section 8. Still 2: the spine is complete but no outside voice has retold it."
+      "evidence": "The README now runs pain -> wedge -> mechanism -> proof -> expansion with the statute in the first screen. Still 2: the spine is complete but no outside voice has retold it."
     },
     "7_live_surface": {
       "score": 2,
@@ -63,7 +63,7 @@
   },
   "cheapest_lift_per_weak_axis": {
     "3_founder_fit": "The owner supplies three names, one line each on why this crew belongs in construction payments. No engineering. Moves the gate from fix-first to pass-eligible on the zero rule.",
-    "11_distribution": "Push the repository to the owner's account (already named etvjay/arrha in SUBMISSION.md) and post one link in the CKB Discord or on X. Lifts 11 to 2 and lets a judge read the workflow, the docs and the checker.",
+    "11_distribution": "The repository is public. The next step is to measure whether the public app and API reach users beyond the repository.",
     "4_mechanism": "Run one real pair through it \u2014 a contractor and a sub, their own words, their own invoice \u2014 and record the delta (days saved, the refusal that fired). Until then the mechanism is proven against fixtures, not against a payer."
   }
 }

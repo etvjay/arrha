@@ -1,7 +1,7 @@
 # Handoff — build the Inference VM toolkit and the product on top
 
 For the next agent picking this up. Everything below was verified in this session on 2026-12-16
-unless marked otherwise. Read `DESIGN.md`, `API.md`, `ECONOMICS.md`, `SUBMISSION.md` first.
+unless marked otherwise. Read `DESIGN.md`, `API.md`, and `ECONOMICS.md` first.
 
 ## 1. Mission
 
@@ -13,7 +13,7 @@ Two deliverables, in this order of importance:
    verify surface, Fiber gate. Designed, not built.
 
 Product-first framing is a hard rule: the product is the submission, the toolkit is the layer
-underneath. See `SUBMISSION.md` section 7 for what not to say.
+underneath.
 
 ## 2. What already works (do not rebuild)
 

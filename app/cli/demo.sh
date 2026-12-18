@@ -9,8 +9,7 @@
 # contractor releasing retention to an electrical subcontractor inside the ten days
 # the statute gives it (Civ. Code 8814), where withholding past entitlement carries
 # 2 percent per month (B&P Code 7108.5). The money is already held as retention, and
-# the payer benefits from releasing it. See docs/settlement-problem.md for why this
-# case and not the earlier ones.
+# the payer benefits from releasing it. See README.md for the case and statutes.
 #
 # Requires: CKB devnet on 127.0.0.1:8114, payer node on 21714, supplier node on
 # 21716 with a channel from the payer, and a provider key at demo/provider.key.
