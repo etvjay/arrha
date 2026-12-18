@@ -11,3 +11,21 @@ codegen-units = 1
 debug = 2
 overflow-checks = true
 strip = false
+
+# A smaller verifier for networks where a script cell costs 1 CKB per byte.
+# Build it the way the Makefile builds the default profile (see
+# contracts/capsule-verify/Makefile: the +zba,+zbb,+zbc,+zbs target features and
+# lower-atomic pass are required, or the VM rejects the binary), then strip with
+# llvm-objcopy --strip-debug --strip-all:
+#   RUSTFLAGS="-C target-feature=+zba,+zbb,+zbc,+zbs -C passes=lower-atomic -C debug-assertions" \
+#     cargo build -p capsule-verify --profile release-small --target riscv64imac-unknown-none-elf
+# Measured 2026-12-18: 94,600 bytes against 128,056 for the release profile. It
+# passes ckb-debugger's VM, but CKB testnet rejected the first anchored frame
+# with "VM Internal Error: MemWriteOnExecutablePage", so the testnet deployment
+# uses the release build. Do not deploy this profile until that is understood.
+[profile.release-small]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"

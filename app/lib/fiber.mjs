@@ -3,16 +3,17 @@
 // decimal shannons because that is what fnn-cli accepts.
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { network } from "./network.mjs";
 
 const run = promisify(execFile);
 
 const FNN_BIN = process.env.FNN_BIN ?? "/root/.fiber/fnn-cli";
-export const PAYER_RPC = process.env.FIBER_PAYER_RPC ?? "http://127.0.0.1:21714";
-export const PAYEE_RPC = process.env.FIBER_PAYEE_RPC ?? "http://127.0.0.1:21715";
+export const PAYER_RPC = network.fiber.payer;
+export const PAYEE_RPC = network.fiber.payee;
 // The supplier runs on its own node so the money is paid to the party that is
 // owed it, not to the provider that wrote the receipt.
-export const SUPPLIER_RPC = process.env.FIBER_SUPPLIER_RPC ?? "http://127.0.0.1:21716";
-export const CURRENCY = process.env.FIBER_CURRENCY ?? "Fibd";
+export const SUPPLIER_RPC = network.fiber.supplier;
+export const CURRENCY = network.currency;
 
 async function cli(url, args, { raw = false } = {}) {
   try {

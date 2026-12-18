@@ -14,6 +14,7 @@ import { anchorCheck, anchorReviewNeeded, checkAgainstSheet, readInvoice, verify
 import { formatCkb, fxRate, openSupplierHold, payHold, settleHold, settlementGate } from "./lib/supplier.mjs";
 import { buildReceipt, summariseReceipt, verifyReceipt } from "./lib/receipt.mjs";
 import { anchorHeadroom, dryRunFrame, fetchFrame, makeClient, providerAddress, tip } from "./lib/chain.mjs";
+import { network } from "./lib/network.mjs";
 import { health as fiberHealth } from "./lib/fiber.mjs";
 import { loadSession, newId, saveSession } from "./lib/store.mjs";
 
@@ -115,7 +116,7 @@ function fail(status, error, extra = {}) {
   return err;
 }
 
-// A small brake for a public demo: the devnet wallet and the Fiber channel are
+// A small brake for a public demo: the anchoring wallet and the Fiber channel are
 // finite, and every compile costs model tokens. Keyed by the client address the
 // tunnel reports, falling back to the socket.
 const LIMITS = new Map();
@@ -142,7 +143,7 @@ function rateLimit(req, kind, max, windowMs) {
 function globalFundLimit() {
   const now = Date.now();
   GLOBAL.funds = GLOBAL.funds.filter((at) => now - at < 3_600_000);
-  if (GLOBAL.funds.length >= 60) throw fail(429, "the devnet channel has done enough settlements this hour; try later");
+  if (GLOBAL.funds.length >= 60) throw fail(429, `the ${network.label} channel has done enough settlements this hour; try later`);
   GLOBAL.funds.push(now);
 }
 
@@ -256,7 +257,7 @@ export function createSettlementApi({ json, readBody }) {
       // flight with no record of what they were for, so check first.
       const headroom = await anchorHeadroom();
       if (BigInt(headroom.largestShannons) < ANCHOR_FLOOR_SHANNONS) {
-        throw fail(503, "the devnet account this demo anchors with is short of capacity, so the record could not be anchored after the money was held. Nothing was committed; the operator tops the account up with offckb deposit.");
+        throw fail(503, `the ${network.label} account this demo anchors with is short of capacity, so the record could not be anchored after the money was held. Nothing was committed; the operator tops the account up.`);
       }
       const terms = session.compiled.terms;
       const payment = await openSupplierHold({ terms, sessionId: session.id, expirySeconds: 1800 });

@@ -1,35 +1,30 @@
-// Devnet chain access: the deployed capsule-verify type script, typed anchoring,
+// Chain access: the deployed capsule-verify type script, typed anchoring,
 // read-back, and a dry run that proves a tampered receipt is rejected.
+// The network (devnet or public testnet) comes from lib/network.mjs.
 import fs from "node:fs";
 import { ccc } from "@ckb-ccc/core";
+import { network } from "./network.mjs";
 
-const RPC_URL = process.env.CKB_RPC_URL ?? "http://127.0.0.1:8114";
+const RPC_URL = network.rpcUrl;
 
-// Devnet uses a non-default secp256k1 cell dep; without this override lock
-// validation fails with -31 (ERROR_PUBKEY_BLAKE160_HASH).
-const DEVNET_SECP_OUTPOINT = {
-  txHash: "0xd4db254e9012470a7d7cb3035f164dc2c9968884005fe09a4072ce692c770818",
-  index: 0,
-};
-
-export const CODE_HASH = process.env.CAPSULE_CODE_HASH ?? "0xd22c08a0ae45a94f3842c18c4f73ac9147274e3d447f0d0f8cda42c4f1732fd7";
-export const CODE_OUTPOINT = {
-  txHash: process.env.CAPSULE_CODE_TX ?? "0xadc9d6862445b0f35a2f753b80b62b58ba48bbaca03939bc5917e3acadf7b5b2",
-  index: 0,
-};
-export const NETWORK = "ckb-devnet";
+export const CODE_HASH = network.codeHash;
+export const CODE_OUTPOINT = { txHash: network.codeTx, index: 0 };
+export const NETWORK = network.name;
+const HASH_TYPE = network.hashType;
 
 const FEE = 200_000n;
 const SHANNON = 100_000_000n;
 const CAPSULE_OVERHEAD_BYTES = 400n;
 const MIN_CHANGE = 100n * SHANNON;
 const FUNDING_CEILING = 500_000n * SHANNON;
-const PROVIDER_KEY_PATH = process.env.PROVIDER_KEY_PATH ?? new URL("../../demo/provider.key", import.meta.url);
+const PROVIDER_KEY_PATH = process.env.PROVIDER_KEY_PATH
+  ?? new URL(network.providerKeyPath, import.meta.url);
 
 export async function makeClient() {
   const base = new ccc.ClientPublicTestnet({ url: RPC_URL });
+  if (!network.secpCellDep) return base;
   const scripts = JSON.parse(JSON.stringify(base.scripts));
-  scripts[ccc.KnownScript.Secp256k1Blake160].cellDeps[0].cellDep.outPoint = DEVNET_SECP_OUTPOINT;
+  scripts[ccc.KnownScript.Secp256k1Blake160].cellDeps[0].cellDep.outPoint = network.secpCellDep;
   return new ccc.ClientPublicTestnet({ url: RPC_URL, scripts });
 }
 
@@ -120,7 +115,7 @@ export function anchorFrame(frame) {
     const signer = await providerSigner(client);
     const address = await signer.getAddressObjSecp256k1();
     const lock = address.script;
-    const type = ccc.Script.from({ codeHash: CODE_HASH, hashType: "data2", args: lock.args });
+    const type = ccc.Script.from({ codeHash: CODE_HASH, hashType: HASH_TYPE, args: lock.args });
     const capsuleCapacity = BigInt(frame.length) * SHANNON + CAPSULE_OVERHEAD_BYTES * SHANNON;
 
     const attempt = async () => {
@@ -142,7 +137,22 @@ export function anchorFrame(frame) {
       if (!tx) throw Object.assign(new Error("funding cell is too small"), { code: "INSUFFICIENT_CAPACITY" });
 
       const signed = await signer.signTransaction(tx);
-      const txHash = await client.sendTransaction(signed);
+      let txHash;
+      try {
+        txHash = await client.sendTransaction(signed);
+      } catch (error) {
+        // A rejected anchor is the one failure worth a second look: the same
+        // transaction as a dry run tells us whether the script refused the frame
+        // (a rule) or the VM could not run it (a deployment problem).
+        let dry;
+        try {
+          dry = { accepted: true, cycles: String(await client.sendTransactionDry(signed)) };
+        } catch (dryError) {
+          dry = { accepted: false, message: String(dryError?.message ?? dryError).split("\n")[0] };
+        }
+        console.error(`anchor rejected: ${String(error.message).split("\n")[0]} | dry run: ${JSON.stringify(dry)} | frame bytes: ${frame.length}`);
+        throw error;
+      }
       await client.waitTransaction(txHash, 0, 60_000);
       const outpoint = { txHash, index: 0 };
       const live = await client.getCellLive(outpoint, true);
@@ -200,7 +210,7 @@ export async function dryRunFrame(frame) {
   const signer = await providerSigner(client);
   const address = await signer.getAddressObjSecp256k1();
   const lock = address.script;
-  const type = ccc.Script.from({ codeHash: CODE_HASH, hashType: "data2", args: lock.args });
+  const type = ccc.Script.from({ codeHash: CODE_HASH, hashType: HASH_TYPE, args: lock.args });
   const cells = await fundingCells(client, lock);
   const capsuleCapacity = BigInt(frame.length) * SHANNON + CAPSULE_OVERHEAD_BYTES * SHANNON;
   const pick = cells.find((c) => c.cellOutput.capacity >= capsuleCapacity + FEE + MIN_CHANGE)

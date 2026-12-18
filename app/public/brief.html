@@ -47,7 +47,7 @@
     </div>
     <div class="status">
       <a class="chip" href="/settle">See it run →</a>
-      <span class="chip">CKB devnet</span>
+      <span class="chip">CKB testnet</span>
       <span class="chip">Fiber hold</span>
     </div>
   </div>
@@ -146,6 +146,12 @@
         <li>That the parties are who they say they are. A key proves control of a key; the demo generates one per browser session.</li>
       </ul>
       <p>Every receipt carries a <code>not_judged_by_the_chain</code> list saying the same thing, so the limit travels with the artifact rather than living in a README.</p>
+      <h3>On CKB testnet, right now</h3>
+      <ul>
+        <li>The verifier: <a href="https://pudge.explorer.nervos.org/transaction/0xcc5b6bf3a596e48f9c0516846037a8458b341fd476f7c690b2ef7451c8e29e5a">code cell 0xcc5b6bf3…29e5a</a>, 128,117 CKB, no type script, referenced with <code>data2</code>.</li>
+        <li>A sheet the run anchored: <a href="https://pudge.explorer.nervos.org/transaction/0xb40353f2ba95c60e15452a937c0cc2d4d34c54886de81dd335e5f2750d68374c">0xb40353f2…d68374c</a>.</li>
+        <li>Each settlement locks about 6,173 CKB of capacity permanently, so the hosted key has capacity for roughly nineteen full runs before it needs a refill. That is a limit of this deployment, not of the mechanism.</li>
+      </ul>
     </div>
   </section>
 
@@ -183,11 +189,11 @@
     </div>
     <div class="brief-prose">
       <ul>
-        <li><b>Devnet only.</b> CKB devnet and a Fiber release candidate. No testnet or mainnet deployment, and Fiber is not mainnet-ready.</li>
+        <li><b>Testnet only.</b> CKB testnet and a Fiber release candidate. No mainnet deployment, and Fiber is not mainnet-ready.</li>
         <li><b>The rate is a constant.</b> <code>SETTLEMENT_CKB_PER_USD = 0.002</code>, set by the operator, printed in the record.</li>
         <li><b>The model is real and named.</b> Reads run on <code>zai-org/GLM-5.3-Flash</code> through Nebius Token Factory; a deterministic reader is the labelled fallback, and the record says which one read it.</li>
         <li><b>Keys are per session.</b> Generated in the browser for the demo; nothing custodial is claimed.</li>
-        <li><b>This host is one machine.</b> The page, the devnet and the Fiber nodes share it, behind a tunnel whose hostname moves if the process restarts.</li>
+        <li><b>This host is one machine.</b> The page, the three Fiber nodes and the anchoring key share it, behind a tunnel whose hostname moves if the process restarts.</li>
         <li><b>Engineering.</b> A deployed type script with 9 integration tests, 72 JavaScript tests, a nine-route JSON API, three browser harnesses, and a CI workflow that has not yet run on a hosted runner.</li>
       </ul>
     </div>
@@ -195,7 +201,7 @@
 
   <footer class="brief">
     <div class="wrap" style="padding:0">
-      Settlement compiler · CKB devnet · <a href="/settle">the working page</a> · built for "Show Me the Use Case", Fiber Network Product Hackathon.
+      Settlement compiler · CKB testnet · <a href="/settle">the working page</a> · built for "Show Me the Use Case", Fiber Network Product Hackathon.
     </div>
   </footer>
 </main>

@@ -17,7 +17,7 @@ import {
 } from "./fiber.mjs";
 
 /**
- * The devnet settles CKB, the agreement is in USD. This is an operator-set
+ * The rail settles CKB, the agreement is in USD. This is an operator-set
  * constant, not a market rate, and every receipt that carries it says so.
  */
 export const DEFAULT_CKB_PER_USD = 0.002;
@@ -28,7 +28,7 @@ export function fxRate(env = process.env) {
   return {
     pair: "CKB/USD",
     ckb_per_usd: rate,
-    source: "operator constant for the devnet demo, not a market rate",
+    source: "operator constant for this demo, not a market rate",
   };
 }
 

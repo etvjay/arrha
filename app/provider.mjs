@@ -12,7 +12,7 @@ import {
 } from "./lib/capsule3.mjs";
 import { secp256k1 } from "@noble/curves/secp256k1.js";
 import { answerBytes, readDocuments } from "./lib/model.mjs";
-import { anchorFrame, fetchFrame, makeClient, providerAddress, providerKey, tip } from "./lib/chain.mjs";
+import { anchorFrame, fetchFrame, makeClient, NETWORK, providerAddress, providerKey, tip } from "./lib/chain.mjs";
 
 export function documentBundle({ clause, invoice }) {
   return Buffer.from(`CLAUSE\n---\n${clause.trim()}\n\nINVOICE\n---\n${invoice.trim()}\n`, "utf8");
@@ -37,7 +37,7 @@ export function buildCapsule({ clause, invoice, question, answer, paymentHash, a
       content_hash: sourceHash,
       fetched_at: new Date().toISOString(),
     }],
-    anchor: { network: "ckb-devnet", block_number: Number(blockNumber), block_hash: blockHash },
+    anchor: { network: NETWORK, block_number: Number(blockNumber), block_hash: blockHash },
     claim,
     output: { hash: outputHash, summary: answer },
     payment: { rail: "fiber", payment_hash: paymentHash, amount_shannons: String(amountShannons) },
