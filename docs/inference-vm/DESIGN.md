@@ -330,7 +330,8 @@ error the server is expected to remember.
 
 ### 14.2 What it costs, and why it is worth it
 
-A new script and a deploy of about 130k CKB from the remaining capacity. That
+A new script and a deploy of about 44k CKB from the remaining capacity (measured:
+the stripped binary is 43,520 bytes). That
 buys the property the product actually claims: the ledger is not a table we are
 trusted to keep honest, it is the chain's state. The gate keeps its role for the
 things the chain cannot know (whether an amount matches a sheet), and the

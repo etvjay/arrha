@@ -2,6 +2,7 @@
 members = [
     "contracts/capsule-verify",
     "contracts/hello-world",
+    "contracts/retention-ledger",
     "tests",
 ]
 resolver = "2"

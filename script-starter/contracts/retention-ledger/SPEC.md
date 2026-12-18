@@ -89,6 +89,10 @@ Rejection, one case per error:
 
 ## Build
 
+Measured 2026-12-18: 20,189,616 bytes with debug info, **43,520 bytes**
+stripped, which is about 43.7k CKB of capacity to deploy — inside the ~200k the
+provider holds, unlike the 130k estimate this was planned against.
+
 Use `contracts/capsule-verify/Makefile`'s flags — a build without
 `-C target-feature=+zba,+zbb,+zbc,+zbs -C passes=lower-atomic` produces
 instructions CKB-VM rejects, and that cost hours to find once already. Strip with
