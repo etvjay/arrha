@@ -302,3 +302,47 @@ both ratifications, and the forward and refund payment hashes.
 
 Cost: one settlement (6,173 CKB) plus one notice capsule (about 3.7k CKB), with
 the refund travelling inside the existing channel.
+
+## 14. The retention ledger
+
+Several invoices are paid out of one retention balance: each release draws the
+balance down, the balance may never go negative, and no invoice may be paid
+twice. The owner's call is to **enforce that on chain, whatever it costs**, so
+the balance is a cell rather than a number the server remembers.
+
+### 14.1 Shape
+
+One live **retention cell** per sheet, holding a data record: the sheet digest,
+the balance in shannons, the total released, and the set of payment hashes
+already drawn against it. Its type script, not the API, decides whether a
+transition is allowed:
+
+- the successor cell carries the same sheet digest (identity cannot be swapped),
+- released + this draw ≤ balance, and the new balance is exactly the old minus
+  the draw (no arithmetic drift between record and money),
+- the balance never exceeds the retention cap and never goes below zero,
+- a payment hash already in the set cannot be drawn again (no double counting),
+- the set only grows, and the record's own counters agree with its history.
+
+Because the cell must be consumed and recreated on every settlement, a double
+spend of the same invoice is a transaction the script rejects rather than an
+error the server is expected to remember.
+
+### 14.2 What it costs, and why it is worth it
+
+A new script and a deploy of about 130k CKB from the remaining capacity. That
+buys the property the product actually claims: the ledger is not a table we are
+trusted to keep honest, it is the chain's state. The gate keeps its role for the
+things the chain cannot know (whether an amount matches a sheet), and the
+verifier keeps checking dates and verdicts.
+
+### 14.3 Order of work
+
+1. `contracts/retention-ledger`: type script with the five rules above, plus
+   ckb-testtool cases for each rejection (wrong sheet, overdraft, replay, cap).
+2. `scripts/deploy-verifier.mjs` already deploys a plain data cell; the ledger
+   needs a type-args deployment (Type ID) so the identity survives a redeploy.
+3. `app/lib/ledger.mjs`: build the transition, sign it, send it, and re-read the
+   new cell.
+4. Wire `settle` to require the transition, and show the balance and the drawn
+   hashes on the receipt.
