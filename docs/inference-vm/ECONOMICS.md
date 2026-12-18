@@ -1,6 +1,6 @@
 # Inference VM — unit economics and pricing (draft)
 
-Assumptions are labelled. These are planning numbers for the hackathon submission, not quotes.
+Assumptions are labelled. These are planning numbers, not quotes.
 
 ## 1. Cost to serve one answer
 

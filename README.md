@@ -123,13 +123,13 @@ The hackathon lists ten. This is where each one is.
 
 | Required | Where |
 |---|---|
-| Project summary | This README and the [product brief](https://arrha.vercel.app/brief) |
-| Team name and members | Not listed in this repository |
+| Project summary | This README, the [submission page](docs/SUBMISSION.md) and the [product brief](https://arrha.vercel.app/brief) |
+| Team name and members | Not recorded in this repository; see [Team](docs/SUBMISSION.md#team) |
 | Target audience, market research, fit, acquisition | [Case and statutes](#the-case-and-the-statutes-it-quotes) and [research reports and sources](docs/research/settlement/) |
 | Hosted product interface | [/settle](https://arrha.vercel.app/settle) — no login, one button |
 | Video showing Fiber functionality | [/settlement-demo.mp4](https://arrha.vercel.app/settlement-demo.mp4), recorded from the hosted page |
 | Technical breakdown of Fiber use | [docs/settlement-compiler.md](docs/settlement-compiler.md), [docs/inference-vm/DESIGN.md](docs/inference-vm/DESIGN.md) |
-| Roadmap and go-to-market | [Economics and go-to-market design notes](docs/inference-vm/ECONOMICS.md) |
+| Roadmap and go-to-market | [Roadmap](docs/SUBMISSION.md#roadmap) and [what is not built](docs/settlement-compiler.md#not-built); the pricing position is in [the submission](docs/SUBMISSION.md#audience-market-and-evidence-of-demand) |
 | AI allowance claim | With model mode enabled, both term compilation and invoice reading use `zai-org/GLM-5.3-Flash` in the hosted demo. See [what it costs to run](#what-it-costs-to-run) |
 | Code available to judges | [github.com/etvjay/arrha](https://github.com/etvjay/arrha) — public, default branch `main`, with the CI workflow that builds every contract and runs both test suites |
 | Functional demo, mocked parts stated | Live demo above; see [Honest limits](#honest-limits) |
@@ -188,7 +188,7 @@ The nine criteria in the announcement, and where each one is answered.
 | **Market viability** | The payer is the party with the statutory clock and the penalty exposure; the price would be per release, not per seat. **Unpriced on purpose** — no pair has priced a released tranche yet, and the submission says so rather than inventing a number |
 | **Documentation quality** | Problem, engine, API, design, economics, submission, evidence and a repository map. `scripts/check-doc-links.mjs` verifies every relative target in 31 markdown files |
 | **Practical usefulness** | The mechanism is aimed at the one tranche where the trigger is documentary and the penalty is statutory: retention release inside the ten days § 8814(a) gives the contractor |
-| **Potential for further development** | The ledger is the first multi-invoice object; the same three scripts cover progress payments, documentary credits and escrow release. [docs/settlement-compiler.md](docs/settlement-compiler.md) ends with what is next and what is deliberately not built |
+| **Potential for further development** | The ledger is the first multi-invoice object; the same three scripts cover progress payments, documentary credits and escrow release. [docs/settlement-compiler.md](docs/settlement-compiler.md) ends with what is not built and the roadmap |
 
 ### How it works
 
@@ -327,7 +327,7 @@ Public at [github.com/etvjay/arrha](https://github.com/etvjay/arrha). Default br
 | `script-starter/contracts/capsule-verify/` | the deployed v3 type script, `README.md`, its `Makefile`, and the frame layout |
 | `script-starter/contracts/retention-ledger/` | the ledger script and `SPEC.md`: seven rules, error codes, fifteen cases |
 | `script-starter/tests/` | `ckb-testtool` tests: 9 for the verifier, 5 for the ledger |
-| `docs/` | [research](docs/research/settlement/) · [engine](docs/settlement-compiler.md) · [API](docs/settle-api.md) · [verify](docs/verify.md) · [design](docs/inference-vm/DESIGN.md) · [hosting](docs/hosting.md) |
+| `docs/` | [submission](docs/SUBMISSION.md) · [research](docs/research/settlement/) · [engine](docs/settlement-compiler.md) · [API](docs/settle-api.md) · [verify](docs/verify.md) · [design](docs/inference-vm/DESIGN.md) · [hosting](docs/hosting.md) |
 | `docs/evidence/` | the committed transcripts and the six testnet settlement records the checker reads |
 | `docs/quality/winner-scorecard.json` | the 13-axis score with its evidence, including the zeros |
 | `hosting/arrha/` | the Vercel rewrite that serves [arrha.vercel.app](https://arrha.vercel.app), and why it is a front door rather than a host |
@@ -348,7 +348,7 @@ Public at [github.com/etvjay/arrha](https://github.com/etvjay/arrha). Default br
 - **The public name is stable; the origin behind it is not.** `arrha.vercel.app` is a Vercel
   rewrite, and that rewrite points at a Cloudflare quick tunnel whose hostname changes when the
   tunnel restarts. `scripts/vercel-deploy.sh` repoints it in one command, but that is a redeploy,
-  not a self-healing service. A named tunnel on the owner's own domain removes the hop; the DNS
+  not a self-healing service. A named tunnel on a domain of its own removes the hop; the DNS
   work for it is staged in `docs/hosting.md`.
 - **The ledger binary is not byte-reproducible.** The deployed ledger cell holds 43,680 bytes; this
   checkout builds 43,416 from the same `src/main.rs`, so `make build` does not reproduce the deployed

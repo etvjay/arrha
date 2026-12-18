@@ -156,9 +156,33 @@ tampered digest, false settlement claim, missing record).
 - The sheet capsule is 3.2 KB because it carries the full term text and both
   signatures. CKB charges 1 CKB per byte held in a cell, so that is a capacity cost,
   not a correctness one: 3,731 CKB for the sheet frame and 2,442 for the check frame,
-  6,173 CKB locked per settlement. The fees are 200,000 shannons a transaction.
+  6,173 CKB locked on that session (later runs with larger frames lock 6,201 CKB). The fees are 200,000 shannons a transaction.
   Measured on session `stmxstuyusmlnbt9`; the units matter, and
   `docs/inference-vm/ECONOMICS.md` works through what they mean at scale.
+
+## Not built
+
+- **Wallet signing.** The buyer and supplier keys are demo keys made in the browser. There is no wallet
+  connection and no identity binding.
+- **Mainnet.** Testnet only. Fiber is not mainnet-ready.
+- **Digest-only anchoring.** The capsule carries the full term text and both signatures. A digest of the
+  body would cut the capacity cost, and a settled record cannot yet be closed.
+- **A byte-reproducible ledger build.** The verifier reproduces from source; the ledger does not.
+- **Real-pair validation.** No contractor and subcontractor have used it, and nothing is priced.
+- **The `inference-vm` package and the x402 adapter.** Designed, not built.
+- **Legal judgement.** The product checks arithmetic and dates. It does not decide whether a dispute is in
+  good faith or whether the work was done.
+
+## Roadmap
+
+1. Wallet signing and identity binding.
+2. A named tunnel on a domain of its own, replacing the quick tunnel.
+3. Digest-only anchoring and closing a settled record.
+4. A reproducible ledger build.
+5. One real contractor and subcontractor pair in shadow mode, measuring days saved and the refusal that fired.
+6. Mainnet once Fiber is ready.
+7. Other jurisdictions and payment types that fit the same scripts: progress payments, documentary credits,
+   escrow release.
 
 ## Where this goes next
 

@@ -1,7 +1,7 @@
 # Inference VM — toolkit design
 
 Status: design only. Nothing in `packages/` exists yet; this document is the build target.
-Author: session ending 2026-12-16. Companion docs: `API.md`, `ECONOMICS.md`, and `HANDOFF.md`.
+Written 2026-12-16. Companion docs: `API.md` and `ECONOMICS.md`.
 
 ## 1. What the toolkit is
 
@@ -306,7 +306,7 @@ the refund travelling inside the existing channel.
 
 Several invoices are paid out of one retention balance: each release draws the
 balance down, the balance may never go negative, and no invoice may be paid
-twice. The owner's call is to **enforce that on chain, whatever it costs**, so
+twice. The design choice is to **enforce that on chain, whatever it costs**, so
 the balance is a cell rather than a number the server remembers.
 
 ### 14.1 Shape

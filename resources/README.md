@@ -19,7 +19,6 @@ Version-sensitive items are flagged. Re-check release tags before pinning depend
 | `../docs/inference-vm/DESIGN.md` | Toolkit design: roles, trust model, frame v3, modules, security, roadmap |
 | `../docs/inference-vm/API.md` | TypeScript API contract for provider, consumer, verify and Fiber surfaces |
 | `../docs/inference-vm/ECONOMICS.md` | Cost to serve, pricing models, why partners would not fork it, GTM |
-| `../docs/inference-vm/HANDOFF.md` | Build handoff: current state, acceptance criteria, pitfalls, commands |
 | `../demo/` | Working capsule demo: hold invoice → signed capsule → CKB anchor → verify → settle (no UI) |
 | `../reference/` | `llms.txt` and `llms-full.txt` from the official docs (offline corpus) |
 | `../sandbox/` | Node project with CCC, Fiber, Spore, UDT SDKs (smoke-tested) |

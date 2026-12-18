@@ -2,8 +2,8 @@
 
 Date: 2026-12-14. Based on the brief: a dedicated environment where anyone can call LLMs from smart contracts, producing a response capsule bound to a cited source, pinned at a block, attested by a provider anyone can verify, so real-world information becomes hashed, readable, and programmable for agreements that go beyond code.
 
-> Toolkit design, API contract and build handoff now live in `../docs/inference-vm/`
-> (`DESIGN.md`, `API.md`, `ECONOMICS.md`, `HANDOFF.md`). This file stays as the
+> Toolkit design and API contract now live in `../docs/inference-vm/`
+> (`DESIGN.md`, `API.md`, `ECONOMICS.md`). This file stays as the
 > architecture assessment that led there.
 
 ## 1. The hard boundary first
