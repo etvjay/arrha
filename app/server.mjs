@@ -417,11 +417,13 @@ const STATIC = {
 // The recorded run is 3.7 MB and a reviewer should be able to scrub it, so this is
 // the one asset served in ranges rather than read whole.
 const VIDEO_PATH = path.join(HERE, "data", "settlement-demo.mp4");
+// The two-minute walkthrough: animation plus the real page, shown to judges.
+const DEMO_VIDEO_PATH = path.join(HERE, "data", "arrha-demo.mp4");
 
-function serveVideo(req, res) {
+function serveVideo(req, res, file = VIDEO_PATH) {
   let size;
   try {
-    size = fs.statSync(VIDEO_PATH).size;
+    size = fs.statSync(file).size;
   } catch {
     res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
     res.end("no recording");
@@ -431,7 +433,7 @@ function serveVideo(req, res) {
   const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
   if (!range) {
     res.writeHead(200, { ...headers, "content-length": size });
-    fs.createReadStream(VIDEO_PATH).pipe(res);
+    fs.createReadStream(file).pipe(res);
     return;
   }
   const start = range[1] ? Number(range[1]) : 0;
@@ -442,7 +444,7 @@ function serveVideo(req, res) {
     return;
   }
   res.writeHead(206, { ...headers, "content-range": `bytes ${start}-${end}/${size}`, "content-length": end - start + 1 });
-  fs.createReadStream(VIDEO_PATH, { start, end }).pipe(res);
+  fs.createReadStream(file, { start, end }).pipe(res);
 }
 
 // Vendored browser ESM for the signing keys (and anything else under /vendor/).
@@ -492,6 +494,9 @@ const server = http.createServer(async (req, res) => {
   }
   if (method === "GET" && url.pathname === "/settlement-demo.mp4") {
     return serveVideo(req, res);
+  }
+  if (method === "GET" && url.pathname === "/arrha-demo.mp4") {
+    return serveVideo(req, res, DEMO_VIDEO_PATH);
   }
   if (method === "GET" && url.pathname.startsWith("/vendor/")) {
     return serveVendor(res, url.pathname);
