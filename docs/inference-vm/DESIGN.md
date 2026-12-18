@@ -220,3 +220,48 @@ script code.
 2. `0.3`: contract-side helper crate + example escrow that reads header offsets.
 3. `0.4`: bonded optimistic challenge (stake, dispute window) to move beyond pure provider trust.
 4. `1.0`: optional TEE attestation path, `attestation.type = tee-quote` with `quote_hash`.
+
+## 13. The dispute path
+
+A check that is not paid in full is the normal case in construction, not the
+exception, so the withholding rules are part of the product rather than a
+footnote.
+
+### 13.1 The arithmetic, which is testable
+
+`app/lib/dispute.mjs` holds the only numbers the engine trusts:
+
+| Rule | Source | Where it is enforced |
+|---|---|---|
+| Withholding may not exceed 150% of the disputed amount | Cal. Civ. Code § 8814(c) | `evaluateDispute`, refuses one cent over |
+| The undisputed part is due within 10 days | Cal. Civ. Code § 8814(a) | `releaseBy` on the notice; past it the notice expires |
+| 2% a month on amounts wrongfully withheld | Cal. Bus. & Prof. Code § 7108.5(b) | stated once the notice expires |
+
+The module returns the payable amount, the cap, the release date and the reason
+for every refusal. It refuses rather than clamps: a payee that asked to withhold
+$3,600.01 against a $2,400 dispute is told it broke the cap, not silently given
+$3,600. `app/test/dispute.test.mjs` covers the cap boundary, a dispute larger
+than its check, a malformed date, and the day the window closes.
+
+### 13.2 The constraint that shapes the money
+
+Fiber lets an invoice be cancelled **only while it is `Open`**
+(`fnn-cli invoice cancel_invoice --help`). Once the payer has paid it, the hold
+cannot be cancelled or partially settled, so a withholding decided after the
+money is held cannot shrink that hold. The sheet also commits the payment hash
+before it anchors, which is why the money is committed before the record exists.
+Two ways out:
+
+1. **Declare the dispute before the hold.** The check would have to be read
+   before funding, and the sheet would have to anchor before the check exists.
+   That breaks the binding between the anchored record and the money it names,
+   which is the property the whole design rests on.
+2. **Pay in full, then return the withheld part.** The hold releases in full to
+   the supplier, the supplier sends the withheld amount back to the payer in a
+   second Fiber payment on the same channel, and one dispute capsule anchors the
+   notice with both parties' signatures: the check, the disputed amount, the
+   withheld amount inside the cap, the release date, and both payment hashes.
+
+Option 2 keeps the binding and costs one extra anchored capsule (about 3.7k CKB)
+per disputed run. It is not yet wired: the module and its tests are in place, the
+flow is not.
