@@ -1,0 +1,52 @@
+# Where this runs, and how it gets a durable hostname
+
+## Today
+
+The app is a Node process on this machine (`PORT=8801`) behind a Cloudflare quick
+tunnel:
+
+```bash
+cloudflared tunnel --url http://127.0.0.1:8801    # prints https://<random>.trycloudflare.com
+```
+
+The current hostname is in `README.md` and in the submission. It answers now, and
+it is honest about what it is: a quick tunnel gets a random hostname, has no SLA,
+and dies with the process. The page, the devnet (`127.0.0.1:8114`) and the three
+Fiber nodes all live on the same box, so the tunnel is a front door, not a
+deployment.
+
+Processes are started detached so they survive the shell:
+
+```bash
+cd app && PORT=8801 setsid nohup node --watch server.mjs > /tmp/settle-server.log 2>&1 &
+cloudflared tunnel --url http://127.0.0.1:8801 > /tmp/cloudflared.log 2>&1 &
+```
+
+## A durable hostname
+
+A named tunnel needs two things the connected Cloudflare account does not have yet:
+
+1. **A zone.** The account currently has zero zones, so `cloudflared tunnel route
+   dns` has no hostname to bind. The domain's nameservers have to point at
+   Cloudflare (or the domain has to be added there), and that is done at the
+   registrar.
+2. **One interactive login.** `cloudflared tunnel login` opens a browser and writes
+   `~/.cloudflared/cert.pem`, which authorises the tunnel for that zone. It cannot
+   be scripted from here: it needs the account holder to click.
+
+After both, it is one command:
+
+```bash
+TUNNEL_HOSTNAME=settle.example.com ./scripts/tunnel-named.sh
+```
+
+The script creates the tunnel if it does not exist, routes the hostname, checks the
+app is answering, starts the tunnel detached, and polls `https://<hostname>/api/settle/health`
+until it answers. It then lists the files that still carry the old quick-tunnel
+hostname so the swap is finished rather than half done.
+
+## What still moves if the machine restarts
+
+Nothing here is a service manager. After a reboot the order is: `offckb node`, then
+the Fiber nodes, then the app, then the tunnel. `app/README.md` has those commands.
+That is the honest limit of this deployment and it is stated in the submission.

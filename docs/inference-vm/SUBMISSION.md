@@ -13,6 +13,15 @@ Fiber hold, the invoice is checked against the sheet the two parties signed, and
 the hold is released only when the check passes. Every receipt says what it does
 not prove.
 
+**Where to click:** <https://julian-pool-hitachi-smith.trycloudflare.com/settle>.
+No login, no wallet to install: the two signing keys are generated in the browser.
+Press **Run all eight steps** and the page walks the retention case end to end in
+35–39 seconds and prints what each step produced.
+
+That hostname is a Cloudflare quick tunnel in front of this machine, so it moves if
+the tunnel process restarts. If it does not answer, the recording in section 4 is
+the same run, and `app/README.md` starts the same page locally in three commands.
+
 ## 2. Audience, case and problem
 
 - **Audience in the demo:** the finance or compliance lead at a California direct
@@ -96,6 +105,8 @@ buttons for anyone who wants to drive one step at a time.
   devnet run of the whole thing from the command line.
 - AI allowance claim: below.
 - Mock disclosure: the table in section 3.
+- Hosting: `../../docs/hosting.md` says what serves the page, why the hostname is a
+  quick tunnel, and the one command that replaces it with a durable hostname.
 
 ### Allowance claim
 

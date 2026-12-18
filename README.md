@@ -5,8 +5,9 @@ a term sheet they both sign, commit the money to a Fiber hold, check the invoice
 against the signed sheet, and release the money only when the check passes. Every
 receipt states what it does not prove.
 
-- Hosted page: `/` (`app/public/settle.html`), from this machine through a Cloudflare
-  quick tunnel (`cloudflared tunnel --url http://127.0.0.1:8801`). One button on it
+- Hosted page: <https://julian-pool-hitachi-smith.trycloudflare.com/settle> (a Cloudflare
+  quick tunnel in front of this machine, so the hostname moves if the tunnel restarts;
+  `cloudflared tunnel --url http://127.0.0.1:8801` recreates it). One button on it
   runs the whole flow — compile, both signatures, the hold, the anchor, a refused
   invoice, the matching one, the release, the verified receipt — and prints what each
   step produced. Measured at 35–39 seconds.
