@@ -2,6 +2,9 @@
 // read-back, and a dry run that proves a tampered receipt is rejected.
 // The network (devnet or public testnet) comes from lib/network.mjs.
 import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
 import { ccc } from "@ckb-ccc/core";
 import { network } from "./network.mjs";
 
@@ -19,6 +22,8 @@ const MIN_CHANGE = 100n * SHANNON;
 const FUNDING_CEILING = 500_000n * SHANNON;
 const PROVIDER_KEY_PATH = process.env.PROVIDER_KEY_PATH
   ?? new URL(network.providerKeyPath, import.meta.url);
+const PROVIDER_KEY_FILE =
+  typeof PROVIDER_KEY_PATH === "string" ? PROVIDER_KEY_PATH : fileURLToPath(PROVIDER_KEY_PATH);
 
 export async function makeClient() {
   const base = new ccc.ClientPublicTestnet({ url: RPC_URL });
@@ -28,8 +33,20 @@ export async function makeClient() {
   return new ccc.ClientPublicTestnet({ url: RPC_URL, scripts });
 }
 
+// The devnet provider key is a demo key, so a fresh clone mints one on first use, which
+// is the same rule the buyer and supplier keys follow. A testnet key signs records that
+// cost real capacity from a funded account, so a missing one is an error to read rather
+// than a key to invent.
 export function providerKey() {
-  return fs.readFileSync(PROVIDER_KEY_PATH, "utf8").trim();
+  try {
+    return fs.readFileSync(PROVIDER_KEY_FILE, "utf8").trim();
+  } catch (error) {
+    if (network.name !== "ckb-devnet") throw error;
+    const created = crypto.randomBytes(32).toString("hex");
+    fs.mkdirSync(path.dirname(PROVIDER_KEY_FILE), { recursive: true, mode: 0o700 });
+    fs.writeFileSync(PROVIDER_KEY_FILE, `${created}\n`, { mode: 0o600 });
+    return created;
+  }
 }
 
 export async function providerSigner(client) {
