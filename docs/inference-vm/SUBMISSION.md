@@ -98,7 +98,7 @@ and the check, and a gate that refuses release on nine named grounds.
 | CLI that drives the same engine and stores sessions in the same directory | working; `cli/demo.sh` is a full run |
 | `inference-vm` toolkit package and x402 adapter | **designed only, not built** |
 | Mainnet deployment | **not done**, and Fiber is not mainnet-ready. Testnet is live: verifier cell `0xcc5b6bf3…29e5a`, and the hosted page anchors real testnet records |
-| Capacity for the hosted key | **about nineteen full runs**: each settlement locks 6,173 CKB permanently in two typed cells, so the funded key is finite and a refill is a manual step. Stated here because a judge who runs it ten times will hit it |
+| Capacity for the hosted key | **about thirty full runs** (199,999 CKB funded): each settlement locks 6,173 CKB permanently in two typed cells, and the testnet faucet caps an address at 200,000 CKB, so a refill is a deliberate step. Stated here because a judge who runs it ten times will hit it |
 | Team names | **placeholders** |
 
 This table is the mock disclosure. Do not soften it.
