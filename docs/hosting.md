@@ -54,3 +54,23 @@ hostname so the swap is finished rather than half done.
 Nothing here is a service manager. After a reboot the order is: `offckb node`, then
 the Fiber nodes, then the app, then the tunnel. `app/README.md` has those commands.
 That is the honest limit of this deployment and it is stated in the submission.
+
+## The watchdog
+
+`scripts/keep-alive.sh` polls `http://127.0.0.1:$PORT/api/settle/health` every 45
+seconds while the demo is being judged and restarts the app on the same port, with
+the model key read from `/root/.env` at restart time, so the public hostname does not
+change. It deliberately does **not** restart the Cloudflare quick tunnel: a new tunnel
+would bring a new hostname and silently break the URL in the submission, so a dead
+tunnel is written to the log for a human instead.
+
+```bash
+setsid nohup bash scripts/keep-alive.sh > /dev/null 2>&1 &
+tail -f run/keep-alive.log          # only writes when something was wrong
+```
+
+Tested by killing the app process: the log records the failure, the restart and the
+recovery, and the page answers again within about ten seconds.
+
+The log lives in `run/`, which is gitignored, and the script never prints the key
+it passes to the app.
