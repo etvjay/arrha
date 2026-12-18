@@ -57,6 +57,14 @@ export async function sendPayment(invoiceAddress, { rpc = PAYER_RPC } = {}) {
   return result;
 }
 
+// An invoice can only be cancelled while it is Open, so a withholding decided
+// after the payer has paid cannot shrink that hold. The withheld part travels
+// the other way instead: the payer issues an invoice and the supplier pays it
+// back over the same channel.
+export async function createRefundInvoice({ paymentHash, amountShannons, description, expirySeconds = 900, rpc = PAYER_RPC }) {
+  return createHoldInvoice({ paymentHash, amountShannons, description, expirySeconds, rpc });
+}
+
 export async function paymentStatus(paymentHash, { rpc = PAYER_RPC } = {}) {
   const result = await cli(rpc, ["payment", "get_payment", "--payment-hash", paymentHash], { raw: true });
   return result.status;
