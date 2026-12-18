@@ -53,14 +53,18 @@ refuses to call the move safe until every answer matches:
 # all 15 records answer the same from both sides; the nameserver change is safe
 ```
 
-Once the zone is active, one interactive login is still needed — `cloudflared tunnel
-login` opens a browser and writes `~/.cloudflared/cert.pem`, which authorises the
-tunnel for that zone. It cannot be scripted from here: it needs the account holder to
-click. After that it is one command:
+Once the zone is active, the tunnel itself is created in the dashboard (Zero Trust →
+Networks → Tunnels → create a `cloudflared` tunnel → add the public hostname
+`arrha.stoalabs.xyz` aimed at `http://localhost:8801`), which hands back a token.
+Save that token to `run/tunnel.token` — gitignored, chmod 600 — and start it:
 
 ```bash
-TUNNEL_HOSTNAME=arrha.stoalabs.xyz ./scripts/tunnel-named.sh
+TUNNEL_HOSTNAME=arrha.stoalabs.xyz ./scripts/tunnel-token.sh
 ```
+
+The token flow is used instead of `cloudflared tunnel login` because this box is
+headless: the login flow finishes by redirecting a browser to a port on this machine,
+which a browser elsewhere cannot reach.
 
 The script creates the tunnel if it does not exist, routes the hostname, checks the
 app is answering, starts the tunnel detached, and polls `https://<hostname>/api/settle/health`
@@ -92,9 +96,12 @@ That is the honest limit of this deployment and it is stated in the submission.
 seconds while the demo is being judged and restarts the app on the same port, with
 the model key read from `/root/.env` at spawn time, so the public hostname does not
 change. It stops the previous process by the pid it recorded, never by name pattern,
-and every wait has a timeout. It deliberately does **not** restart the Cloudflare
-quick tunnel: a new tunnel would bring a new hostname and silently break the URL in
-the submission, so a dead tunnel is written to the log for a human instead.
+and every wait has a timeout.
+
+It restarts the tunnel too, but only when `run/tunnel.token` exists — a named tunnel
+keeps its hostname across a restart, so restarting it is safe. With the quick tunnel
+there is no token file, and a new tunnel would bring a new hostname, so a dead quick
+tunnel is written to the log for a human instead.
 
 ```bash
 setsid nohup node scripts/keep-alive.mjs > /dev/null 2>&1 &

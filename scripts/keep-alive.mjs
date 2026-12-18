@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 // Keep the demo answering while it is being judged.
 //
-// Restarts only the app process, on the same port and with the same environment, so
-// the public hostname does not change. The Cloudflare quick tunnel is deliberately not
-// restarted: a new tunnel brings a new hostname, which would silently break the URL in
-// the submission, so a dead tunnel is logged for a human instead.
+// Restarts the app process on the same port and with the same environment, so the
+// public hostname does not change. It also restarts the tunnel, but only when there
+// is a named tunnel to restart: run/tunnel.token means the hostname belongs to the
+// domain and survives a restart. With the quick tunnel there is no token file, and a
+// restart would mint a new hostname, so a dead quick tunnel is logged for a human
+// instead.
 //
 // The shell version this replaces could block waiting on its own children; here every
 // wait has a timeout and nothing is killed by name pattern.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -23,6 +24,9 @@ const PUBLIC_URL = process.env.PUBLIC_URL ?? "https://julian-pool-hitachi-smith.
 const ENV_FILE = process.env.ENV_FILE ?? "/root/.env";
 const LOG = process.env.LOG ?? path.join(ROOT, "run", "keep-alive.log");
 const PID_FILE = path.join(ROOT, "run", "keep-alive.app.pid");
+const TUNNEL_TOKEN_FILE = process.env.TUNNEL_TOKEN_FILE ?? path.join(ROOT, "run", "tunnel.token");
+const TUNNEL_LOG = path.join(ROOT, "run", "cloudflared-named.log");
+const TUNNEL_PID_FILE = path.join(ROOT, "run", "cloudflared.pid");
 
 function say(message) {
   const line = `${new Date().toISOString()} ${message}\n`;
@@ -95,6 +99,43 @@ function startApp() {
   say(`started the app on ${PORT} (pid ${child.pid})`);
 }
 
+function readPid(file) {
+  try {
+    return Number(fs.readFileSync(file, "utf8").trim()) || null;
+  } catch {
+    return null;
+  }
+}
+
+function stopTunnel() {
+  const pid = readPid(TUNNEL_PID_FILE);
+  if (!pid) return;
+  try {
+    process.kill(pid, 0);
+    process.kill(pid, "SIGKILL");
+    say(`stopped the unresponsive tunnel (pid ${pid})`);
+  } catch {
+    // already gone
+  }
+  try {
+    fs.unlinkSync(TUNNEL_PID_FILE);
+  } catch {
+    // nothing to remove
+  }
+}
+
+function startTunnel() {
+  const log = fs.openSync(TUNNEL_LOG, "a");
+  const child = spawn(
+    process.env.CLOUDFLARED ?? "cloudflared",
+    ["tunnel", "run", "--token-file", TUNNEL_TOKEN_FILE],
+    { detached: true, stdio: ["ignore", log, log] },
+  );
+  child.unref();
+  fs.writeFileSync(TUNNEL_PID_FILE, `${child.pid}\n`);
+  say(`started the named tunnel (pid ${child.pid})`);
+}
+
 async function tick(tunnelChecked) {
   const local = `http://127.0.0.1:${PORT}/api/settle/health`;
   if (!(await healthy(local, 5000))) {
@@ -113,7 +154,21 @@ async function tick(tunnelChecked) {
   }
   if (!tunnelChecked) return;
   if (await healthy(`${PUBLIC_URL}/api/settle/health`, 20000)) return;
-  say("the public URL is not answering; a restart would change the hostname, so this needs a hand");
+  if (!fs.existsSync(TUNNEL_TOKEN_FILE)) {
+    say("the public URL is not answering, and a quick-tunnel restart would change the hostname: this needs a hand");
+    return;
+  }
+  say("the public URL is not answering; restarting the named tunnel");
+  stopTunnel();
+  startTunnel();
+  for (let i = 0; i < 10; i++) {
+    await new Promise((r) => setTimeout(r, 6000));
+    if (await healthy(`${PUBLIC_URL}/api/settle/health`, 20000)) {
+      say("the public URL is back");
+      return;
+    }
+  }
+  say("the named tunnel did not recover after 60s; see run/cloudflared-named.log");
 }
 
 say(`watching ${PORT} every ${INTERVAL}s`);
