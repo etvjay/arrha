@@ -265,3 +265,40 @@ Two ways out:
 Option 2 keeps the binding and costs one extra anchored capsule (about 3.7k CKB)
 per disputed run. It is not yet wired: the module and its tests are in place, the
 flow is not.
+
+### 13.3 How the notice is anchored
+
+The notice is a v3 capsule, so the deployed verifier already governs it and no
+redeploy is needed. Its header is not a placeholder claim: the disputed amount
+becomes due ten days after the notice, so the notice is a **dated claim** with
+`invoice_days = notice date`, `terms_days = 10`, `due_days = notice date + 10`
+and `amount_cents = withheld`. The script then enforces the arithmetic
+(`notice + 10 = due`), the 0..365 range and the verdict that matches the as-of
+date, which turns the ten-day window from a promise in prose into a rule the
+chain checks. `verdict` is `within_terms` before the deadline, `due_today` on it
+and `past_due` after it.
+
+Body (`settlement-dispute/1`): the sheet digest and outpoint, the check outpoint
+and its frame hash, the notice (disputed, withheld, cap, reason, statute codes),
+both ratifications, and the forward and refund payment hashes.
+
+### 13.4 Wiring order, when the build resumes
+
+1. `buildDisputeCapsule` / `anchorDispute` / `verifyDisputeRecord` in
+   `app/lib/dispute.mjs`, modelled on `buildCheckCapsule` in `app/lib/check.mjs`.
+2. `POST /api/settle/:id/dispute` in `app/settlement-api.mjs`, refusing unless
+   the settlement gate has released (the money has to have arrived before it can
+   come back): body `{ disputed_cents, withheld_cents, reason, statutory_basis,
+   notice_date }`, run through `evaluateDispute` against the passing check's
+   amount.
+3. Refund leg: `createRefundInvoice` on the payer node, `sendPayment` from the
+   supplier node, `settleInvoice` back on the payer node, each waited on.
+4. Anchor, then read the frame back and re-verify it, exactly as the sheet and
+   the check do.
+5. Panel on `/settle`: the four `disputeLines`, the explorer links for the
+   notice, and the refund payment hash.
+6. Tests: the arithmetic is covered; add the API refusal cases (no settlement,
+   over the cap, expired window) and one live disputed run.
+
+Cost: one settlement (6,173 CKB) plus one notice capsule (about 3.7k CKB), with
+the refund travelling inside the existing channel.
