@@ -392,10 +392,10 @@ const routes = {
 };
 
 const STATIC = {
-  // The settlement compiler is the product; the earlier pay-per-check page keeps
-  // its own address so its links and the recorded run still resolve.
+  // The compiler at /settle is the product. The hero page kept its own address so
+  // its screenshots and the recorded run still resolve.
   "/": ["settle.html", "text/html; charset=utf-8"],
-  "/clauseproof": ["index.html", "text/html; charset=utf-8"],
+  "/arrha": ["index.html", "text/html; charset=utf-8"],
   "/styles.css": ["styles.css", "text/css; charset=utf-8"],
   "/app.js": ["app.js", "text/javascript; charset=utf-8"],
   "/settle": ["settle.html", "text/html; charset=utf-8"],
@@ -548,6 +548,5 @@ const server = http.createServer(async (req, res) => {
 
 loadSessions();
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`ClauseProof running on http://127.0.0.1:${PORT} (${sessions.size} stored requests)`);
-  console.log(`price: ${shannonsToCkb(PRICE_SHANNONS)} ${CURRENCY} per verified answer`);
+  console.log(`Arrha running on http://127.0.0.1:${PORT} on ${NETWORK} (${sessions.size} stored sessions)`);
 });

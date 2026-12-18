@@ -1,5 +1,5 @@
 {
-  "product": "ClauseProof — settlement compiler on CKB + Fiber",
+  "product": "Arrha — settlement compiler on CKB + Fiber",
   "tier": "track",
   "date": "2026-12-18",
   "gate": "submission",
@@ -63,7 +63,7 @@
   },
   "cheapest_lift_per_weak_axis": {
     "3_founder_fit": "The owner supplies three names, one line each on why this crew belongs in construction payments. No engineering. Moves the gate from fix-first to pass-eligible on the zero rule.",
-    "11_distribution": "Push the repository to the owner's account (already named etvjay/clauseproof in SUBMISSION.md) and post one link in the CKB Discord or on X. Lifts 11 to 2 and lets a judge read the workflow, the docs and the checker.",
+    "11_distribution": "Push the repository to the owner's account (already named etvjay/arrha in SUBMISSION.md) and post one link in the CKB Discord or on X. Lifts 11 to 2 and lets a judge read the workflow, the docs and the checker.",
     "4_mechanism": "Run one real pair through it — a contractor and a sub, their own words, their own invoice — and record the delta (days saved, the refusal that fired). Until then the mechanism is proven against fixtures, not against a payer."
   }
 }

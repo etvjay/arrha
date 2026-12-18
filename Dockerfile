@@ -1,4 +1,4 @@
-# ClauseProof as a single image: CKB devnet node, two Fiber nodes and the app
+# Arrha as a single image: CKB devnet node, two Fiber nodes and the app
 # all start from /app/entrypoint.sh, so the container needs no shell steps.
 FROM node:22-bookworm-slim
 

@@ -1,4 +1,4 @@
-# Submission: the settlement compiler
+# Submission: Arrha, the settlement compiler
 
 For "Show Me the Use Case" (Fiber Network Product Hackathon), deadline 18 December
 2026 23:59 UTC. The rules that shape this document: a user-facing product is

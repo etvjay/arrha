@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Brings up the whole ClauseProof stack inside one container: CKB devnet,
+# Brings up the whole Arrha stack inside one container: CKB devnet,
 # the verifier deployment, two Fiber nodes with a channel, a funded provider
 # key, then the app in the foreground.
 set -Eeuo pipefail

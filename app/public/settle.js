@@ -603,7 +603,7 @@ function handoffLink(role, sessionId) {
 
 function signMode(role, sessionId) {
   if (!["buyer", "supplier"].includes(role)) return false;
-  document.title = `Sign as ${role} · ClauseProof`;
+  document.title = `Sign as ${role} · Arrha`;
   state.signerOnly = true;
   const app = el("main", { class: "signer-screen" });
   document.body.replaceChildren(app);

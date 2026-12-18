@@ -10,7 +10,7 @@
 # Usage: TUNNEL_HOSTNAME=settle.example.com ./scripts/tunnel-named.sh
 set -euo pipefail
 
-TUNNEL_NAME=${TUNNEL_NAME:-clauseproof}
+TUNNEL_NAME=${TUNNEL_NAME:-arrha}
 TUNNEL_HOSTNAME=${TUNNEL_HOSTNAME:?set TUNNEL_HOSTNAME, e.g. settle.example.com}
 PORT=${PORT:-8801}
 CLOUDFLARED=${CLOUDFLARED:-cloudflared}

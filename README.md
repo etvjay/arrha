@@ -1,4 +1,4 @@
-# ClauseProof
+# Arrha
 
 [![track](https://img.shields.io/badge/Show%20Me%20the%20Use%20Case-CKB%20%2B%20Fiber-e0321c)](#for-the-judges)
 [![network](https://img.shields.io/badge/network-CKB%20testnet-141413)](#deployed-on-testnet)
@@ -6,15 +6,19 @@
 [![evidence](https://img.shields.io/badge/evidence-65%2F65%20re--read%20from%20chain-1f7a4d)](#check-it-yourself-in-90-seconds)
 [![live](https://img.shields.io/badge/live-brief%20%C2%B7%20settle-141413)](https://julian-pool-hitachi-smith.trycloudflare.com/brief)
 
-**ClauseProof turns the words two parties agreed on into a term sheet they both sign, holds the
+**Arrha turns the words two parties agreed on into a term sheet they both sign, holds the
 money on Fiber, and releases it only when the invoice matches what they signed.**
+
+*Arrha* is the Latin for the earnest money that binds a bargain — the payment that makes an
+agreement stick, and the root of the word *earnest*. This product is that idea with two signatures
+and a check in front of it.
 
 Two people agree what is owed in an ordinary email thread. That agreement is never written in a form
 either side can check a payment against, so when the invoice arrives the payer reconciles a memory
 against a document written by the party getting paid. The money stops, and nobody can point at the
 sentence that decided it.
 
-ClauseProof compiles the thread into a term sheet, gets a signature from each party, commits the
+Arrha compiles the thread into a term sheet, gets a signature from each party, commits the
 amount to a Fiber hold invoice, then checks the arriving invoice against the signed sheet. If the
 check passes, the hold settles and the supplier is paid. If it fails, the page names the reason, no
 capsule is anchored, and no money moves. Both records are anchored on CKB as typed cells a stranger
@@ -23,7 +27,7 @@ a database.
 
 > **What it means for your money.** A California direct contractor receives retention from the owner
 > and has ten days to pay the electrical subcontractor's share (Civ. Code § 8814(a)), or it owes 2% a
-> month on what it withheld without a good faith dispute (B&P Code § 7108.5(b)). ClauseProof holds
+> month on what it withheld without a good faith dispute (B&P Code § 7108.5(b)). Arrha holds
 > the $14,800, checks the invoice against the ten-day term both parties signed, and pays. If the
 > contractor has a real dispute, it withholds up to the § 8814(c) ceiling of 150% of the disputed
 > amount and anchors a notice that dates the clock: the rest is paid now, and the withheld part is
@@ -38,7 +42,7 @@ The verifier is a deployed RISC-V script, not an emulation: code cell
 (128,056 bytes, 128,117 CKB). `make build` in `script-starter/` produces those exact bytes: the
 blake2b256 of the binary this checkout builds is `0xd22c08a0…32fd7`, the code hash the chain holds.
 
-### What only ClauseProof does
+### What only Arrha does
 
 - **It checks the invoice against a sheet both parties signed, not against a contract nobody read.**
   The compiled terms are hashed, ratified by two independent keys over that digest, and anchored as a
