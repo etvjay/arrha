@@ -28,26 +28,57 @@ cloudflared tunnel --url http://127.0.0.1:8801 > /tmp/cloudflared.log 2>&1 &
 
 ## A durable hostname
 
-A named tunnel needs two things the connected Cloudflare account does not have yet:
+The target is `arrha.stoalabs.xyz`, on the domain `stoalabs.xyz` (registered and
+hosted at Namecheap: cPanel shared hosting on `162.0.215.135`, mail on
+`mx1/mx2.privateemail.com`). A Cloudflare named tunnel needs the zone in the
+Cloudflare account, and the name has to be served by Cloudflare's edge, so the
+domain's nameservers must move to Cloudflare. That is a registrar change and it is
+the account holder's to make:
 
-1. **A zone.** The account currently has zero zones, so `cloudflared tunnel route
-   dns` has no hostname to bind. The domain's nameservers have to point at
-   Cloudflare (or the domain has to be added there), and that is done at the
-   registrar.
-2. **One interactive login.** `cloudflared tunnel login` opens a browser and writes
-   `~/.cloudflared/cert.pem`, which authorises the tunnel for that zone. It cannot
-   be scripted from here: it needs the account holder to click.
+| | |
+|---|---|
+| nameservers to remove | `dns1.namecheaphosting.com`, `dns2.namecheaphosting.com` |
+| nameservers to set | `ram.ns.cloudflare.com`, `wanda.ns.cloudflare.com` |
+| where | Namecheap → Domain List → `stoalabs.xyz` → Manage → Nameservers → Custom DNS |
 
-After both, it is one command:
+Nothing else on the domain is supposed to change, so every record that exists today
+was recreated in the new zone first, unproxied, with the same values: the apex `A`,
+`www`, `mail`, `autodiscover` and `autoconfig`, the two cPanel hostnames, the two
+`MX` records, SPF, DKIM at `default._domainkey`, DMARC and the Google verification
+TXT. `scripts/dns-parity.sh` asks both authorities the same fifteen questions and
+refuses to call the move safe until every answer matches:
 
 ```bash
-TUNNEL_HOSTNAME=settle.example.com ./scripts/tunnel-named.sh
+./scripts/dns-parity.sh ram.ns.cloudflare.com
+# all 15 records answer the same from both sides; the nameserver change is safe
+```
+
+Once the zone is active, one interactive login is still needed — `cloudflared tunnel
+login` opens a browser and writes `~/.cloudflared/cert.pem`, which authorises the
+tunnel for that zone. It cannot be scripted from here: it needs the account holder to
+click. After that it is one command:
+
+```bash
+TUNNEL_HOSTNAME=arrha.stoalabs.xyz ./scripts/tunnel-named.sh
 ```
 
 The script creates the tunnel if it does not exist, routes the hostname, checks the
 app is answering, starts the tunnel detached, and polls `https://<hostname>/api/settle/health`
 until it answers. It then lists the files that still carry the old quick-tunnel
 hostname so the swap is finished rather than half done.
+
+### Why not Vercel
+
+Vercel can host a static page or a short function; it cannot host this product. A
+settlement runs for about ninety seconds, keeps three Fiber nodes (`fnn`) with real
+channels and funds, needs a writable directory for the session records and receipts,
+and calls a CKB RPC that answers on chain state. A serverless deployment would have to
+reach Fiber nodes hosted somewhere else, and a Fiber RPC exposed to the internet lets
+anyone who finds it move the channel's money — so the honest deployment is this box
+behind a tunnel, not a serverless rewrite. Vercel also does not hand out a free
+`*.vercel.app` name that can be pointed at an existing subdomain; that would be a
+CNAME, and the app still would not run there.
+
 
 ## What still moves if the machine restarts
 
