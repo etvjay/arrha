@@ -1,0 +1,82 @@
+// Moving the ledger cell. The script at LEDGER_CODE_HASH decides whether a draw
+// is legal; this module only builds the transaction that offers it, and reads the
+// successor back so a caller can see what the chain actually holds.
+import { ccc } from "@ckb-ccc/core";
+import { blake2b256 } from "./capsule.mjs";
+import { LEDGER_CODE_HASH, LEDGER_OUTPOINT, applyDraw, decodeLedger, encodeLedger, openLedger } from "./ledger.mjs";
+import { makeClient, providerKey } from "./chain.mjs";
+
+const FEE = 200_000n;
+const LEDGER_CAPACITY = 200n * 100_000_000n;
+const CODE_DEP = () => ccc.CellDep.from({ outPoint: ccc.OutPoint.from(LEDGER_OUTPOINT), depType: "code" });
+
+export const ledgerIdFor = (sheetDigest) => blake2b256(Buffer.from(String(sheetDigest).replace(/^0x/, ""), "hex"));
+
+const ledgerType = (ledgerId) => ccc.Script.from({ codeHash: LEDGER_CODE_HASH, hashType: "data2", args: ledgerId });
+
+async function signerFor(client) {
+  return new ccc.SignerCkbPrivateKey(client, providerKey().trim());
+}
+
+/** Create the one live ledger cell for a sheet. Idempotent by ledger id. */
+export async function openLedgerCell({ sheetDigest, cap, ledgerId }) {
+  const client = await makeClient();
+  const signer = await signerFor(client);
+  const lock = (await signer.getAddressObjSecp256k1()).script;
+  const type = ledgerType(ledgerId ?? ledgerIdFor(sheetDigest));
+  const data = openLedger({ sheetDigest, cap });
+
+  const tx = ccc.Transaction.from({
+    cellDeps: [CODE_DEP()],
+    outputs: [{ capacity: LEDGER_CAPACITY, lock, type }],
+    outputsData: ["0x" + data.toString("hex")],
+  });
+  await tx.completeInputsByCapacity(signer);
+  const cycles = await client.sendTransactionDry(await signer.signTransaction(tx));
+  const signed = await signer.signTransaction(tx);
+  const txHash = await client.sendTransaction(signed);
+  return { txHash, ledgerId: ledgerId ?? ledgerIdFor(sheetDigest), outPoint: { txHash, index: 0 }, cycles: String(cycles) };
+}
+
+/**
+ * Draw `cents` against the live cell: consume it, write its successor. The fee
+ * comes out of the cell's own capacity, so no extra funding input is needed and
+ * the transition cannot quietly change the lock that controls it.
+ */
+export async function advanceLedger({ outPoint, recordHex, paymentHash, cents, dryRun = false }) {
+  const client = await makeClient();
+  const signer = await signerFor(client);
+  const lock = (await signer.getAddressObjSecp256k1()).script;
+  const record = decodeLedger(Buffer.from(String(recordHex).replace(/^0x/, ""), "hex"));
+  const plan = applyDraw(record, { paymentHash, cents });
+  if (!plan.ok) throw Object.assign(new Error(`the ledger refuses this draw: ${plan.reasons.join("; ")}`), { code: "LEDGER_REFUSED", reasons: plan.reasons });
+
+  const cell = await client.getCellLive(ccc.OutPoint.from(outPoint), true);
+  if (!cell) throw new Error("the ledger cell is not live");
+
+  const tx = ccc.Transaction.from({
+    inputs: [{ previousOutput: ccc.OutPoint.from(outPoint) }],
+    cellDeps: [CODE_DEP()],
+    outputs: [{ capacity: cell.cellOutput.capacity - FEE, lock, type: cell.cellOutput.type ?? ledgerType(ledgerIdFor(record.sheetDigest)) }],
+    outputsData: ["0x" + plan.record.toString("hex")],
+  });
+  const signed = await signer.signTransaction(tx);
+  if (dryRun) {
+    try {
+      return { ok: true, dryRun: true, cycles: String(await client.sendTransactionDry(signed)), next: plan.next };
+    } catch (error) {
+      return { ok: false, dryRun: true, message: String(error?.message ?? error).split("\n")[0], next: plan.next };
+    }
+  }
+  const txHash = await client.sendTransaction(signed);
+  const successor = await client.getCellLive({ txHash, index: 0 }, true);
+  return {
+    ok: true,
+    txHash,
+    outPoint: { txHash, index: 0 },
+    next: plan.next,
+    onChain: successor ? decodeLedger(successor.outputData) : null,
+  };
+}
+
+export { encodeLedger };

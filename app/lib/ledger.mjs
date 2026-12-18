@@ -10,9 +10,9 @@
 // reserved zero bytes, then the drawn payment hashes, 32 bytes each.
 
 export const LEDGER_HEADER_LEN = 72;
-export const LEDGER_CODE_HASH = "0x6d3cd034590de553a3591ff1d12f32cceaf0574da96189d276e5cdf226e477ec";
+export const LEDGER_CODE_HASH = "0x983910790aea65b0867f4298e6adf2a2db025467fa8fa5b09757bdfecd8c21db";
 export const LEDGER_OUTPOINT = {
-  txHash: "0x8905c744458ebbca04e378a281456d653d43ae5319f135d360bba7d34b2c1b23",
+  txHash: "0x4a2da760db0b2ffbfaccc62d86b7f43584b8e01c2fc7ea0d0f3a5bb0a3fbdb78",
   index: 0,
 };
 

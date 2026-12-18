@@ -124,6 +124,50 @@ fn runs(env: &mut Env, parts: &Parts) -> bool {
 }
 
 #[test]
+fn a_new_ledger_opens_holding_the_whole_cap() {
+    let mut env = setup();
+    let type_script = ledger_type(&mut env, &[0x42u8; 32]);
+    let funding = env.context.create_cell(
+        CellOutput::new_builder().capacity(100_000u64 * 100_000_000).lock(env.lock.clone()).build(),
+        Bytes::new(),
+    );
+    let open = TransactionBuilder::default()
+        .input(CellInput::new_builder().previous_output(funding).build())
+        .output(
+            CellOutput::new_builder()
+                .capacity(90_000u64 * 100_000_000)
+                .lock(env.lock.clone())
+                .type_(Some(type_script.clone()).pack())
+                .build(),
+        )
+        .outputs_data([record(DIGEST, CAP, CAP, 0, &[])].pack())
+        .build();
+    let open = env.context.complete_tx(open);
+    let cycles = env.context.verify_tx(&open, 200_000_000).expect("creation must pass");
+    println!("ledger creation cycles: {cycles}");
+
+    // Opening with a balance that is not the cap would mint a retention right.
+    let funding2 = env.context.create_cell(
+        CellOutput::new_builder().capacity(100_000u64 * 100_000_000).lock(env.lock.clone()).build(),
+        Bytes::new(),
+    );
+    let minted = TransactionBuilder::default()
+        .input(CellInput::new_builder().previous_output(funding2).build())
+        .output(
+            CellOutput::new_builder()
+                .capacity(90_000u64 * 100_000_000)
+                .lock(env.lock.clone())
+                .type_(Some(type_script).pack())
+                .build(),
+        )
+        .outputs_data([record(DIGEST, CAP, CAP + 1, 0, &[])].pack())
+        .build();
+    let minted = env.context.complete_tx(minted);
+    let error = format!("{:?}", env.context.verify_tx(&minted, 200_000_000).unwrap_err());
+    assert!(error.contains("error code 12"), "a balance above the cap at creation must be refused: {error}");
+}
+
+#[test]
 fn draws_that_must_pass() {
     let mut env = setup();
     let first = Parts::first(250_000);

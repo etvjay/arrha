@@ -168,6 +168,19 @@ fn run() -> Result<(), Error> {
     let script = load_script()?;
     let inputs = find_cell(&script, Source::Input)?;
     let outputs = find_cell(&script, Source::Output)?;
+    // Creation writes the first record: no cell carries the type yet, so the
+    // script has to judge the opening balances instead of a transition.
+    if inputs.is_empty() {
+        if outputs.len() != 1 {
+            return Err(Error::IdentityChanged);
+        }
+        let opening_data = load_cell_data(outputs[0], Source::Output)?;
+        let opening = parse(&opening_data, Error::OutputRecord)?;
+        if opening.balance != opening.cap || opening.released != 0 || !opening.drawn.is_empty() {
+            return Err(Error::IdentityChanged);
+        }
+        return Ok(());
+    }
     if inputs.len() != 1 || outputs.len() != 1 {
         return Err(Error::IdentityChanged);
     }

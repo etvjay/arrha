@@ -226,10 +226,19 @@ the right response is to stop.
 ### The retention ledger
 
 Deployed on testnet as a plain data cell (43,520 bytes, 43,581 CKB), code hash
-`0x6d3cd034590de553a3591ff1d12f32cceaf0574da96189d276e5cdf226e477ec` at
-`0x8905c744458ebbca04e378a281456d653d43ae5319f135d360bba7d34b2c1b23:0`,
+`0x983910790aea65b0867f4298e6adf2a2db025467fa8fa5b09757bdfecd8c21db` at
+`0x4a2da760db0b2ffbfaccc62d86b7f43584b8e01c2fc7ea0d0f3a5bb0a3fbdb78:0`,
 referenced with `data2`. Identity is the code hash plus the 32-byte ledger id in
 the type args, which is stable without Type ID: the rules are not meant to
 change, so an upgrade is a new script and a new id rather than a mutable one.
 **Not yet wired**: `settle()` does not require the transition, so the balance is
 deployed and tested but not yet part of a settlement.
+
+
+Two deployments were needed. The first, `0x6d3cd034…:0` (43,581 CKB), only
+judged transitions: it refused the transaction that creates a ledger cell at all,
+which the tests missed because they only exercised draws. The script now judges
+creation too — a new record must hold the whole cap, nothing released and no
+drawn hashes, so a ledger cannot be opened with a balance it was never granted —
+and it is redeployed at the hash above (43,680 bytes, 43,741 CKB). The first cell
+is stranded; it proves nothing and nothing references it.
