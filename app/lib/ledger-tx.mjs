@@ -50,7 +50,7 @@ export async function openLedgerCell({ sheetDigest, cap, ledgerId }) {
  * comes out of the cell's own capacity, so no extra funding input is needed and
  * the transition cannot quietly change the lock that controls it.
  */
-export async function advanceLedger({ outPoint, recordHex, paymentHash, cents, dryRun = false, inputCapacity }) {
+export async function advanceLedger({ outPoint, recordHex, paymentHash, cents, frameOutPoint, dryRun = false, inputCapacity }) {
   const client = await makeClient();
   const signer = await signerFor(client);
   const lock = (await signer.getAddressObjSecp256k1()).script;
@@ -58,17 +58,23 @@ export async function advanceLedger({ outPoint, recordHex, paymentHash, cents, d
   const plan = applyDraw(record, { paymentHash, cents });
   if (!plan.ok) throw Object.assign(new Error(`the ledger refuses this draw: ${plan.reasons.join("; ")}`), { code: "LEDGER_REFUSED", reasons: plan.reasons });
 
-  // A freshly created cell is pending, not live, so its capacity comes from the
-  // caller when it is newer than the indexer.
   const cell = dryRun && inputCapacity ? { cellOutput: { capacity: inputCapacity, type: null } } : await client.getCellLive(ccc.OutPoint.from(outPoint), true);
   if (!cell) throw new Error("the ledger cell is not live");
+  const type = cell.cellOutput.type ?? ledgerType(ledgerIdFor(record.sheetDigest));
 
+  // Build the successor at its occupied size and let CCC pay the fee and return
+  // the change, the way every other transaction here does. Hand-subtracting the
+  // fee from the cell is what the pool rejected as an overflow.
+  const shape = ccc.CellOutput.from({ capacity: 0n, lock, type });
+  const capacity = BigInt(shape.occupiedSize + 8) + BigInt(plan.record.length);
   const tx = ccc.Transaction.from({
     inputs: [{ previousOutput: ccc.OutPoint.from(outPoint) }],
-    cellDeps: [CODE_DEP()],
-    outputs: [{ capacity: cell.cellOutput.capacity - FEE, lock, type: cell.cellOutput.type ?? ledgerType(ledgerIdFor(record.sheetDigest)) }],
+    cellDeps: [CODE_DEP(), ...(frameOutPoint ? [ccc.CellDep.from({ outPoint: ccc.OutPoint.from(frameOutPoint), depType: "code" })] : [])],
+    outputs: [{ capacity, lock, type }],
     outputsData: ["0x" + plan.record.toString("hex")],
   });
+  await tx.completeInputsByCapacity(signer);
+  await tx.completeFeeBy(signer);
   const signed = await signer.signTransaction(tx);
   if (dryRun) {
     try {
