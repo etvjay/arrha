@@ -1,0 +1,10 @@
+{
+  "name": "arrha-demo",
+  "private": true,
+  "type": "module",
+  "description": "Scripts that produced the recorded runs. app/test imports capsule-lib.mjs, so these two packages have to be declared here: without them a fresh clone cannot run the test suite, which is exactly what the first CI run proved.",
+  "dependencies": {
+    "@ckb-ccc/core": "1.25.0",
+    "@noble/curves": "2.5.0"
+  }
+}

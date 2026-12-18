@@ -21,8 +21,12 @@ browser. Press **Run all eight steps** and the page walks the retention case end
 end in 35–44 seconds and prints what each step produced (50 and 63 seconds when two
 runs share the devnet).
 
-That hostname is a Cloudflare quick tunnel in front of this machine, so it moves if
-the tunnel process restarts. If it does not answer, the recording in section 4 is
+**The code is public:** <https://github.com/etvjay/arrha>, default branch `main`, with
+both test suites and the CKB-VM contract build in CI.
+
+The public name is stable; the origin behind it is a Cloudflare quick tunnel in front
+of this machine, so a tunnel restart needs one redeploy (`scripts/vercel-deploy.sh`,
+disclosed in `docs/hosting.md`). If it does not answer, the recording in section 4 is
 the same run, and `app/README.md` starts the same page locally in three commands.
 
 ## 2. Audience, case and problem
@@ -92,7 +96,7 @@ and the check, and a gate that refuses release on nine named grounds.
 | Money is not committed unless the anchored record can follow it | working; a funding-capacity preflight refuses before the hold opens, after a real failure where the anchor ran out of capacity with the payment in flight |
 | HTTP API for the same flow, so the mechanism is usable without a browser | working; nine routes documented in `../../docs/settle-api.md` with the refusal codes |
 | CI gate | **written, not yet run on GitHub**: `.github/workflows/ci.yml` runs the syntax check, the 92 engine tests, a relative-link check over 33 markdown files, and the contract gate: every script builds through the Makefile with the flags CKB-VM requires, then the 14 contract tests run against those binaries. Both recipes pass on this machine (`make build && make test CARGO_ARGS="--release"`); the workflow itself has not executed until the repository has a remote |
-| Hosted page at `/` (`/settle`), served from this machine through a Cloudflare quick tunnel | live; the tunnel URL is **ephemeral** and moves if the process restarts |
+| Hosted page at `/` (`/settle`) | live at <https://arrha.vercel.app>: a Vercel project holding one catch-all rewrite in front of the engine on this machine. The public name is stable; the tunnel behind it is ephemeral, so a restart needs one redeploy, disclosed in `docs/hosting.md` |
 | Judge-facing brief at `/brief`: the case with its statutes, the eight-step diagram, the recorded run playable in place, what the chain proves and does not, the measured cost, the limits | working; the call to action lands on the working page, the diagram decodes at full size, the video streams with range support; checked in a browser on localhost and through the tunnel |
 | Cost per settlement, measured from the run's own transactions | 0.002 CKB per anchor transaction (inputs minus outputs); capacity locked **6,201 CKB** for the two records (3,756 for a 3,356-byte sheet, 2,445 for its 2,045-byte check), never reclaimed; a ledger draw costs 0.000154 CKB (15,420 shannons). The submission states the design consequence rather than hiding it: 1 CKB per byte makes the record the largest cost item, so the next version anchors a digest of the body |
 | CLI that drives the same engine and stores sessions in the same directory | working; `cli/demo.sh` is a full run |

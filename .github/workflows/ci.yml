@@ -33,8 +33,14 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
       - run: npm ci
+      # app/test imports demo/capsule-lib.mjs, which imports @ckb-ccc/core and
+      # @noble/curves from demo/. Node resolves those from the importing file, so the
+      # demo tree needs its own install: the first run of this workflow failed here.
+      - run: npm ci --prefix ../demo
       - name: syntax
         run: npm run check
+      - name: page assets can be assembled from a clone
+        run: npm run vendor
       - name: unit tests
         run: npm test
       - name: relative links in the docs resolve
@@ -50,9 +56,10 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: riscv64imac-unknown-none-elf
-      # ckb-std's C dependencies are built with the bare-metal riscv gcc, which the
-      # riscv target alone does not provide.
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gcc-riscv64-unknown-elf
+      # ckb-std's C dependencies are built with the bare-metal riscv gcc, and its build
+      # script compiles them with clang, which the riscv target alone does not provide.
+      # scripts/find_clang locates clang and derives llvm-ar and llvm-objcopy from it.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gcc-riscv64-unknown-elf clang llvm lld
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: script-starter

@@ -5,6 +5,7 @@
 [![tests](https://img.shields.io/badge/tests-92%20javascript%20%C2%B7%2014%20rust-1f7a4d)](#run-it-yourself)
 [![evidence](https://img.shields.io/badge/evidence-79%2F79%20re--read%20from%20chain-1f7a4d)](#check-it-yourself-in-90-seconds)
 [![live](https://img.shields.io/badge/live-brief%20%C2%B7%20settle-141413)](https://arrha.vercel.app/brief)
+[![repo](https://img.shields.io/badge/github-etvjay%2Farrha-141413)](https://github.com/etvjay/arrha)
 
 **Arrha turns the words two parties agreed on into a term sheet they both sign, holds the
 money on Fiber, and releases it only when the invoice matches what they signed.**
@@ -119,7 +120,7 @@ The hackathon lists ten. This is where each one is.
 | Technical breakdown of Fiber use | [docs/settlement-compiler.md](docs/settlement-compiler.md), [docs/inference-vm/DESIGN.md](docs/inference-vm/DESIGN.md) |
 | Roadmap and go-to-market | [docs/inference-vm/SUBMISSION.md](docs/inference-vm/SUBMISSION.md) § 5–7, [docs/inference-vm/ECONOMICS.md](docs/inference-vm/ECONOMICS.md) |
 | AI allowance claim | Model spend is one JSON-mode call per compile on `zai-org/GLM-5.3-Flash`; the provider is named in the receipt |
-| Code available to judges | This repository. **It has no remote yet** — publishing is the owner's call, and it is listed in the limits |
+| Code available to judges | [github.com/etvjay/arrha](https://github.com/etvjay/arrha) — public, default branch `main`, with the CI workflow that builds every contract and runs both test suites |
 | Functional demo, mocked parts stated | Live demo above; mocks and simulations are enumerated in the limits below and in the submission's disclosure table |
 
 ### Measured
@@ -304,6 +305,8 @@ pointing at the same cell with `data` made CKB testnet reject every anchor with
 
 ### Repository
 
+Public at [github.com/etvjay/arrha](https://github.com/etvjay/arrha). Default branch `main`.
+
 | Path | What is there |
 |---|---|
 | `app/` | the engine, the HTTP API, the page script, and `app/cli/` — the verification and demo CLIs |
@@ -313,9 +316,10 @@ pointing at the same cell with `data` made CKB testnet reject every anchor with
 | `script-starter/contracts/retention-ledger/` | the ledger script and `SPEC.md`: seven rules, error codes, fifteen cases |
 | `script-starter/tests/` | `ckb-testtool` tests: 9 for the verifier, 5 for the ledger |
 | `docs/` | [problem](docs/settlement-problem.md) · [engine](docs/settlement-compiler.md) · [API](docs/settle-api.md) · [verify](docs/verify.md) · [design](docs/inference-vm/DESIGN.md) · [submission](docs/inference-vm/SUBMISSION.md) · [hosting](docs/hosting.md) |
-| `docs/evidence/` | the committed transcripts and the five testnet settlement records the checker reads |
+| `docs/evidence/` | the committed transcripts and the six testnet settlement records the checker reads |
 | `docs/quality/winner-scorecard.json` | the 13-axis score with its evidence, including the zeros |
-| `scripts/` | node bring-up, verifier deploy, tunnelling, doc-link check, keep-alive |
+| `hosting/arrha/` | the Vercel rewrite that serves [arrha.vercel.app](https://arrha.vercel.app), and why it is a front door rather than a host |
+| `scripts/` | node bring-up, verifier deploy, tunnelling, the Vercel redeploy, the hostname swap, the DNS parity check, doc links, keep-alive |
 | `.github/workflows/ci.yml` | two gates: syntax + 92 tests + doc links, and the CKB-VM build |
 | `resources/` | the CKB and Fiber reference pack this build started from, kept because it is useful |
 
@@ -328,8 +332,9 @@ pointing at the same cell with `data` made CKB testnet reject every anchor with
   next piece of work, not a thing this build has.
 - **The team section is empty.** `TEAM_NAME` and the member list are still placeholders because the
   owner has not supplied them. Judges cannot score founder fit, and the scorecard says so.
-- **The repository has no remote.** It runs locally and the workflow has never executed on GitHub.
-  Publishing is the owner's decision; until then, Axes 9 and 11 of the scorecard stay capped.
+- **The repository is public, and the history is honest.** [etvjay/arrha](https://github.com/etvjay/arrha)
+  was pushed with its commit messages intact, including the ones that record a stranded deploy, an
+  unreproducible ledger binary and a name that did not survive scrutiny.
 - **The public name is stable; the origin behind it is not.** `arrha.vercel.app` is a Vercel
   rewrite, and that rewrite points at a Cloudflare quick tunnel whose hostname changes when the
   tunnel restarts. `scripts/vercel-deploy.sh` repoints it in one command, but that is a redeploy,

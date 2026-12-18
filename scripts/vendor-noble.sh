@@ -4,9 +4,12 @@
 # in settle.html, so bare specifiers work without a bundler.
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
-src="$here/sandbox/node_modules/@noble"
+# app/package.json pins @noble/curves and @noble/hashes, so a clone only needs the
+# app's own install. An earlier version read them out of sandbox/node_modules, which
+# no install command regenerates.
+src="$here/app/node_modules/@noble"
 dest="$here/app/public/vendor/noble"
-[ -d "$src" ] || { echo "no node_modules at $src"; exit 1; }
+[ -d "$src" ] || { echo "no node_modules at $src; run npm install in app/ first"; exit 1; }
 mkdir -p "$dest/curves" "$dest/hashes"
 for pkg in curves hashes; do
   (cd "$src/$pkg" && find . -name '*.js' -type f | tar -cf - -T - package.json | tar -xf - -C "$dest/$pkg")
