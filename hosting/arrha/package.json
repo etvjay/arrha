@@ -1,0 +1,8 @@
+{
+  "name": "arrha",
+  "private": true,
+  "description": "The public hostname for Arrha: a Vercel rewrite that proxies to the engine running on the demo box.",
+  "scripts": {
+    "deploy": "vercel deploy --prod"
+  }
+}

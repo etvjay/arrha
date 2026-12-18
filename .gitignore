@@ -21,6 +21,10 @@ data/shot-*.png
 # local hosting artefacts: logs, tunnel key, current URL
 run/
 
+# the Vercel rewrite is generated from hosting/arrha/vercel.json.tmpl at deploy time
+hosting/arrha/vercel.json
+hosting/arrha/.vercel/
+
 # video scratch: keep only the finished cut
 app/data/demo-raw.mp4
 app/data/intro.mp4
