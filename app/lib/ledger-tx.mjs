@@ -114,20 +114,30 @@ export async function findLedger({ sheetDigest, ledgerId }) {
  * balance nobody opened, so the first one opens it at the full cap.
  */
 export async function ensureLedger({ sheetDigest, cap }) {
-  const existing = await findLedger({ sheetDigest });
-  if (existing) return existing;
-  const opened = await openLedgerCell({ sheetDigest, cap });
-  const ledger = await findLedger({ sheetDigest });
-  if (ledger) return ledger;
-  // The cell is in the pool, not yet indexed; the caller can still use the
-  // outpoint it just created with the opening record it signed.
-  return {
-    outPoint: opened.outPoint,
-    record: decodeLedger(openLedger({ sheetDigest, cap })),
-    recordHex: "0x" + openLedger({ sheetDigest, cap }).toString("hex"),
-    ledgerId: opened.ledgerId,
-    pending: true,
+  const poll = async (tries) => {
+    for (let attempt = 0; attempt < tries; attempt += 1) {
+      const found = await findLedger({ sheetDigest });
+      if (found) return found;
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+    }
+    return undefined;
   };
+
+  // A cell that was just opened sits in the pool before the indexer sees it, and
+  // a dry run needs a live input, so wait rather than opening a second one.
+  const existing = await poll(4);
+  if (existing) return existing;
+
+  try {
+    await openLedgerCell({ sheetDigest, cap });
+  } catch (error) {
+    // The same sheet produces the same opening transaction; a duplicate means it
+    // is already on its way, not that opening failed.
+    if (!/DuplicatedTransaction|already exists/.test(String(error?.message))) throw error;
+  }
+  const opened = await poll(20);
+  if (!opened) throw new Error("the ledger cell was opened but never became live");
+  return opened;
 }
 
 export { encodeLedger };
